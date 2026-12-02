@@ -10,6 +10,7 @@
 // shift a session by an hour the way a time-zone conversion can.
 
 import type { Booking } from '@/data/bookings';
+import { istToday } from './timezone';
 
 /** `480` → `08:00 AM`. */
 export function clockOf(minute: number): string {
@@ -74,15 +75,21 @@ export function sessionWindow(booking: Booking): { start: number; end: number } 
 export const byStart = (a: Booking, b: Booking) =>
   sessionWindow(a).start - sessionWindow(b).start;
 
-/** The next `count` calendar days as YYYY-MM-DD, starting today. */
+/**
+ * The next `count` calendar days as YYYY-MM-DD, starting **today in India**.
+ *
+ * Counted in IST, not in whatever zone the renderer sits in: this runs on the
+ * Next.js server as well as in the browser, and on a UTC host the strip would
+ * have opened on yesterday until 05:30 every morning.
+ */
 export function nextDays(count: number): string[] {
   const days: string[] = [];
-  const cursor = new Date();
+  // Walk in UTC from IST midnight, so no host zone and no DST can touch it.
+  const cursor = new Date(`${istToday()}T00:00:00Z`);
 
   for (let index = 0; index < count; index += 1) {
-    const month = String(cursor.getMonth() + 1).padStart(2, '0');
-    days.push(`${cursor.getFullYear()}-${month}-${String(cursor.getDate()).padStart(2, '0')}`);
-    cursor.setDate(cursor.getDate() + 1);
+    days.push(cursor.toISOString().slice(0, 10));
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
   }
 
   return days;

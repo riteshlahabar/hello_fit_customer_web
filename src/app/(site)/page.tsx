@@ -2,14 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { HeroSearch } from '@/components/HeroSearch';
 import { TrainerCard } from '@/components/TrainerCard';
-import {
-  aboutPoints,
-  heroAvatars,
-  steps,
-  testimonials,
-  trustItems,
-} from '@/data/home';
+import { HeroBanner } from './HeroBanner';
+import { aboutPoints, steps, testimonials, trustItems } from '@/data/home';
 import { getApiCategories, getCategories, getServices } from '@/lib/catalog';
+import { getHomeBanner } from '@/lib/content';
 import { topProviders } from '@/lib/providers';
 
 // Server component: the category grid is fetched before render, so the
@@ -23,68 +19,24 @@ export default async function Home() {
   // PDF 6.5 requires to appear on customer-facing platforms.
   // `featured` is the three highest-rated providers — the band that showed
   // three invented people until 13 Nov 2026 (Phase 5).
-  const [categories, searchCategories, services, featured] = await Promise.all([
-    getCategories(),
-    getApiCategories(),
-    getServices(),
-    topProviders(3),
-  ]);
+  // `banner` is the hero copy the admin panel edits (PDF 6.11, 02-12-2026);
+  // it falls back to `data/home.ts` so a content outage cannot blank the page.
+  const [categories, searchCategories, services, featured, banner] =
+    await Promise.all([
+      getCategories(),
+      getApiCategories(),
+      getServices(),
+      topProviders(3),
+      getHomeBanner(),
+    ]);
 
   return (
     <main id="home">
       {/* Hero ------------------------------------------------------------------ */}
+      {/* The banner is editable in the admin panel (Settings → Home Banner,
+          PDF 6.11). The search panel below it is not, and is unchanged. */}
       <section className="hero hero-banner">
-        <div className="hero-banner-image" aria-hidden="true" />
-        <div className="hero-banner-overlay" />
-
-        <div className="container hero-banner-content">
-          <div className="hero-copy-wrap">
-            <div className="eyebrow">Fitness that fits your life</div>
-            <h1>
-              Your goals.
-              <br />
-              Your space.
-              <br />
-              <em>Your HelloFit.</em>
-            </h1>
-            <p className="hero-copy">
-              Meet the right fitness professional for your goals, your routine, and your
-              space. From personal training to yoga, make every session work for you.
-            </p>
-
-            <div className="hero-buttons">
-              <Link className="btn btn-primary" href="/find-a-trainer">
-                Find your trainer <span>↗</span>
-              </Link>
-              <a className="btn btn-light" href="#categories">
-                <span>▶</span> Explore fitness
-              </a>
-            </div>
-
-            <div className="micro-proof">
-              <div className="avatar-stack">
-                {heroAvatars.map((src) => (
-                  <Image key={src} src={src} alt="" width={30} height={30} />
-                ))}
-              </div>
-              <div>
-                <div className="stars">★★★★★</div>
-                <span>Built around your time and your place</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-banner-side-note">
-            <span className="banner-kicker">YOUR TIME, YOUR PLACE</span>
-            <strong>
-              Move better.
-              <br />
-              Feel stronger.
-            </strong>
-            <span>Find a fitness professional who fits your lifestyle.</span>
-          </div>
-        </div>
-
+        <HeroBanner banner={banner} />
         <HeroSearch categories={searchCategories} services={services} />
       </section>
 

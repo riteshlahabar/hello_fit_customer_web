@@ -1,0 +1,77 @@
+/* HelloFit_How_It_Works_Desktop_Website.html — the client's stylesheet, copied as-is and
+ * scoped to this route. Scoped because the demo pages define 15 different :root blocks
+ * and redefine shared class names per page (.btn, .brand, h1). Do not unscope.
+ *
+ * The design's own header and footer rules are NOT here: the root layout carries the one
+ * announcement bar, header and footer for every route (client, 13 Nov 2026, restated
+ * 02-12-2026), so this file styles the page body only.
+ */
+
+[data-hf-page="how-it-works"] {--ivory:#FFF6EC;--orange:#E33E29;--taupe:#C1B19E;--ink:#161614;--muted:#71685f;--sand:#F3EAE0;--cream:#FFF9F2}
+[data-hf-page="how-it-works"] * {box-sizing:border-box}
+[data-hf-page="how-it-works"] {scroll-behavior:smooth}
+[data-hf-page="how-it-works"] {margin:0;background:var(--ivory);color:var(--ink);font-family:Poppins,Arial,sans-serif}
+[data-hf-page="how-it-works"] a {text-decoration:none;color:inherit}
+[data-hf-page="how-it-works"] .wrap {width:min(1180px,calc(100% - 64px));margin:auto}
+[data-hf-page="how-it-works"] .btn {display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:999px;background:var(--orange);color:white;font-size:12px;font-weight:600;transition:.2s}
+[data-hf-page="how-it-works"] .btn:hover {transform:translateY(-2px);box-shadow:0 10px 24px #e33e2930}
+[data-hf-page="how-it-works"] .btn.outline {background:transparent;color:var(--ink);border:1px solid #c9b9a8}
+[data-hf-page="how-it-works"] .hero {padding:86px 0 74px;position:relative;overflow:hidden}
+[data-hf-page="how-it-works"] .hero:after {content:"";position:absolute;width:430px;height:430px;border:1px solid #e5d5c4;border-radius:50%;right:-100px;top:-165px;box-shadow:0 0 0 45px #f3eae055,0 0 0 90px #f3eae033;pointer-events:none}
+[data-hf-page="how-it-works"] .eyebrow {display:inline-flex;align-items:center;gap:9px;color:var(--orange);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+[data-hf-page="how-it-works"] .eyebrow:before {content:"";width:26px;height:2px;background:var(--orange)}
+[data-hf-page="how-it-works"] h1, [data-hf-page="how-it-works"] h2, [data-hf-page="how-it-works"] h3, [data-hf-page="how-it-works"] p {margin-top:0}
+[data-hf-page="how-it-works"] .hero h1 {font-family:Anton,sans-serif;font-size:clamp(56px,7vw,94px);font-weight:400;line-height:.99;letter-spacing:.2px;max-width:850px;margin:22px 0 24px;text-transform:uppercase}
+[data-hf-page="how-it-works"] .hero h1 span {color:var(--orange)}
+[data-hf-page="how-it-works"] .hero-copy {font-size:15px;line-height:1.9;color:var(--muted);max-width:630px;margin-bottom:30px}
+[data-hf-page="how-it-works"] .hero-bottom {display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+[data-hf-page="how-it-works"] .hero-note {font-size:11px;color:var(--muted);margin-left:8px}
+[data-hf-page="how-it-works"] .intro {background:var(--sand);padding:70px 0}
+[data-hf-page="how-it-works"] .intro-grid {display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+[data-hf-page="how-it-works"] .intro h2, [data-hf-page="how-it-works"] .section-head h2 {font-family:Anton,sans-serif;font-weight:400;font-size:clamp(38px,4vw,55px);line-height:1.08;text-transform:uppercase;margin:15px 0}
+[data-hf-page="how-it-works"] .intro h2 span, [data-hf-page="how-it-works"] .section-head h2 span {color:var(--orange)}
+[data-hf-page="how-it-works"] .intro p {font-size:14px;line-height:1.9;color:var(--muted);max-width:540px;margin-bottom:0}
+[data-hf-page="how-it-works"] .side-note {background:var(--ivory);padding:32px;border-radius:24px;display:flex;gap:20px;align-items:flex-start}
+[data-hf-page="how-it-works"] .side-icon {width:48px;height:48px;border-radius:16px;background:#f9ded5;color:var(--orange);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+[data-hf-page="how-it-works"] .side-note strong {display:block;font-size:14px;margin-bottom:7px}
+[data-hf-page="how-it-works"] .side-note p {font-size:12px;line-height:1.8;margin:0}
+[data-hf-page="how-it-works"] .steps {padding:88px 0 96px}
+[data-hf-page="how-it-works"] .section-head {text-align:center;max-width:700px;margin:0 auto 52px}
+[data-hf-page="how-it-works"] .section-head .eyebrow {justify-content:center}
+[data-hf-page="how-it-works"] .section-head p {font-size:14px;line-height:1.9;color:var(--muted);max-width:590px;margin:16px auto 0}
+[data-hf-page="how-it-works"] .step-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+[data-hf-page="how-it-works"] .step-card {background:var(--cream);border:1px solid #eadfd2;border-radius:24px;padding:30px 28px 32px;min-height:330px;position:relative;overflow:hidden;transition:.25s}
+[data-hf-page="how-it-works"] .step-card:hover {transform:translateY(-6px);box-shadow:0 18px 40px #4c382012}
+[data-hf-page="how-it-works"] .step-card:after {content:attr(data-number);position:absolute;right:18px;top:6px;font-family:Anton,sans-serif;font-size:100px;line-height:1;color:#f2e8dc}
+[data-hf-page="how-it-works"] .step-top {display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+[data-hf-page="how-it-works"] .step-number {font-family:Anton,sans-serif;color:var(--orange);font-size:16px;letter-spacing:1px}
+[data-hf-page="how-it-works"] .step-icon {width:58px;height:58px;border-radius:19px;background:#f8e2d9;color:var(--orange);display:grid;place-items:center;font-size:25px}
+[data-hf-page="how-it-works"] .step-card h3 {position:relative;z-index:1;font-size:19px;line-height:1.45;margin:34px 0 13px;max-width:260px}
+[data-hf-page="how-it-works"] .step-card p {position:relative;z-index:1;color:var(--muted);font-size:12px;line-height:1.9;margin:0;max-width:300px}
+[data-hf-page="how-it-works"] .step-foot {margin-top:25px;padding-top:18px;border-top:1px solid #eee2d6;color:#8b7b6c;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+[data-hf-page="how-it-works"] .banner {padding:0 0 88px}
+[data-hf-page="how-it-works"] .banner-inner {background:var(--ink);color:white;border-radius:28px;padding:54px 60px;display:flex;justify-content:space-between;align-items:center;gap:30px;position:relative;overflow:hidden}
+[data-hf-page="how-it-works"] .banner-inner:after {content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:180px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+[data-hf-page="how-it-works"] .banner h2 {font-family:Anton,sans-serif;font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.1;text-transform:uppercase;margin:0 0 12px;position:relative;z-index:1}
+[data-hf-page="how-it-works"] .banner p {color:#c9c2bb;font-size:13px;margin:0;position:relative;z-index:1}
+[data-hf-page="how-it-works"] .banner .btn {position:relative;z-index:1;white-space:nowrap}
+@media(max-width:900px) {
+  [data-hf-page="how-it-works"] .intro-grid {gap:35px}
+  [data-hf-page="how-it-works"] .step-grid {gap:14px}
+  [data-hf-page="how-it-works"] .step-card {padding:24px 20px}
+}
+@media(max-width:640px) {
+  [data-hf-page="how-it-works"] .wrap {width:min(100% - 36px,1180px)}
+  [data-hf-page="how-it-works"] .hero {padding:65px 0 58px}
+  [data-hf-page="how-it-works"] .hero h1 {font-size:58px}
+  [data-hf-page="how-it-works"] .hero-copy {font-size:13px}
+  [data-hf-page="how-it-works"] .intro {padding:55px 0}
+  [data-hf-page="how-it-works"] .intro-grid {grid-template-columns:1fr;gap:28px}
+  [data-hf-page="how-it-works"] .steps {padding:65px 0}
+  [data-hf-page="how-it-works"] .section-head {margin-bottom:32px}
+  [data-hf-page="how-it-works"] .step-grid {grid-template-columns:1fr}
+  [data-hf-page="how-it-works"] .step-card {min-height:260px}
+  [data-hf-page="how-it-works"] .step-card h3 {margin-top:25px}
+  [data-hf-page="how-it-works"] .banner {padding-bottom:60px}
+  [data-hf-page="how-it-works"] .banner-inner {padding:36px 26px;align-items:flex-start;flex-direction:column}
+}

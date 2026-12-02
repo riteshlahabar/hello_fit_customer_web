@@ -33,7 +33,7 @@ const columns: { heading: string; links: FooterLink[] }[] = [
       { href: '/#categories', label: 'Fitness categories', section: true },
       { href: '/find-a-trainer', label: 'Find a trainer' },
       { href: '/packages', label: 'Packages' },
-      { href: '/#how', label: 'How it works', section: true },
+      { href: '/how-it-works', label: 'How it works' },
     ],
   },
   {
@@ -48,7 +48,7 @@ const columns: { heading: string; links: FooterLink[] }[] = [
   {
     heading: 'Support',
     links: [
-      { href: '/#about-hellofit', label: 'About us', section: true },
+      { href: '/about-us', label: 'About us' },
       { href: '/support-tickets', label: 'Contact us' },          
       { href: '/refunds', label: 'Refunds & cancellations' },      
       { href: '/privacy-policy', label: 'Privacy policy' },

@@ -26,14 +26,20 @@ import { Brand } from './Brand';
  * all — the mobile menu just closed and the visitor saw no reaction.
  * `sectionHref` prefixes them with `/` everywhere except the homepage, where
  * a bare hash is kept so the browser smooth-scrolls instead of navigating.
+ *
+ * **How It Works and About Us became real pages on 02-12-2026**, on the two
+ * desktop designs the client supplied that day — `/how-it-works` and
+ * `/about-us`. They were `#how` and `#about-hellofit`, bands of the homepage
+ * reached by scrolling; the homepage bands stay where they are, the menu just
+ * no longer points at them. Only `Explore Fitness` is still a section link.
  */
 const links = [
   { href: '/', label: 'Home', page: true },
   { href: '#categories', label: 'Explore Fitness', page: false },
   { href: '/packages', label: 'Packages', page: true },
   { href: '/find-a-trainer', label: 'Find a Trainer', page: true },
-  { href: '#how', label: 'How It Works', page: false },
-  { href: '#about-hellofit', label: 'About Us', page: false },
+  { href: '/how-it-works', label: 'How It Works', page: true },
+  { href: '/about-us', label: 'About Us', page: true },
   { href: '/support-tickets', label: 'Contact', page: true },
 ];
 

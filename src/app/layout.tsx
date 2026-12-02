@@ -46,6 +46,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             the header would leak all 271 of home's rules into every other page —
             `[data-hf-page="home"] h1` would restyle every heading on Billing.
             As siblings, each scope styles only its own subtree.
+
+            **There is no exception, and /about-us and /how-it-works are not one**
+            (client, 02-12-2026). Both designs were supplied with a top strip, nav
+            and footer of their own; those were dropped, not converted, and the two
+            pages render as body content inside this shell like every other route.
           */}
           <div data-hf-page="home" data-hf-shell>
             <div className="announcement">

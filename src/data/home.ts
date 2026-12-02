@@ -139,6 +139,63 @@ export const testimonials: Testimonial[] = [
 ];
 
 /** The three faces in the hero's social-proof stack. */
+/**
+ * The hero banner's wording, and what the page falls back to.
+ *
+ * Administered in the panel since 02-12-2026 (Settings → Home Banner,
+ * PDF 6.11): `lib/content.ts` fetches the live copy and uses this when the
+ * API is unreachable, the same way the category grid falls back.
+ *
+ * **It must stay word-for-word identical to the API's own defaults** in
+ * `hello_fit_backend/src/modules/cms/home-banner.defaults.ts`, so a visitor
+ * cannot tell whether the API answered. `npm run smoke:admin-cms` fails if
+ * the two drift.
+ *
+ * `imageUrl` is null here on purpose: with no uploaded image the hero keeps
+ * the built-in photograph that `site.css` has always carried.
+ */
+export type HomeBanner = {
+  subTitle: string;
+  titleLine1: string;
+  titleLine2: string | null;
+  titleHighlight: string | null;
+  description: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel: string | null;
+  secondaryHref: string | null;
+  reviewText: string | null;
+  reviewStars: number;
+  sideSubTitle: string | null;
+  sideTitleLine1: string | null;
+  sideTitleLine2: string | null;
+  sideDescription: string | null;
+  imageUrl: string | null;
+  isActive: boolean;
+};
+
+export const homeBanner: HomeBanner = {
+  subTitle: 'Fitness that fits your life',
+  titleLine1: 'Your goals.',
+  titleLine2: 'Your space.',
+  titleHighlight: 'Your HelloFit.',
+  description:
+    'Meet the right fitness professional for your goals, your routine, and ' +
+    'your space. From personal training to yoga, make every session work for you.',
+  primaryLabel: 'Find your trainer',
+  primaryHref: '/find-a-trainer',
+  secondaryLabel: 'Explore fitness',
+  secondaryHref: '#categories',
+  reviewText: 'Built around your time and your place',
+  reviewStars: 5,
+  sideSubTitle: 'Your time, your place',
+  sideTitleLine1: 'Move better.',
+  sideTitleLine2: 'Feel stronger.',
+  sideDescription: 'Find a fitness professional who fits your lifestyle.',
+  imageUrl: null,
+  isActive: true,
+};
+
 export const heroAvatars = [
   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80',
   'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80',

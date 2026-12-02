@@ -18,6 +18,7 @@
 
 import { apiGetResult } from './api';
 import { tokenStore } from './auth';
+import { IST_ZONE } from './timezone';
 
 export interface Invoice {
   id: string;
@@ -80,12 +81,19 @@ export async function listRefunds(): Promise<Refund[] | null> {
 export const rupees = (value: number) =>
   `₹${value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-/** `2026-10-12T…` → `12 Oct 2026`, as every table on this site writes a date. */
+/**
+ * `2026-10-12T…` → `12 Oct 2026`, as every table on this site writes a date.
+ *
+ * Pinned to Asia/Kolkata (02-12-2026): an invoice timestamped after 18:30 IST
+ * is already the next UTC day, so a server render and a browser in another
+ * zone each printed a different date for the same invoice.
+ */
 export const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
+    timeZone: IST_ZONE,
   });
 
 /** `MORE_THAN_24H` → `More than 24h`. The slab names are SCREAMING_SNAKE. */

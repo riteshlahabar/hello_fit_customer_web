@@ -102,7 +102,7 @@
 @media(max-width:1000px) {
 [data-hf-page="workout-plans"] .navlinks {display:none}
 [data-hf-page="workout-plans"] .stats {grid-template-columns:repeat(2,1fr)}
-[data-hf-page="workout-plans"] .layout {grid-template-columns:1fr}
+[data-hf-page="workout-plans"] .layout {grid-template-columns:minmax(0,1fr)}
 [data-hf-page="workout-plans"] .hero {align-items:flex-start;flex-direction:column}
 [data-hf-page="workout-plans"] .calendar {gap:5px}
 [data-hf-page="workout-plans"] .day {min-height:100px}

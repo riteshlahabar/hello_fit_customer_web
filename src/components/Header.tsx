@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useIdentity } from '@/lib/identity';
 import { AvatarMenu } from './AvatarMenu';
-import { SidebarToggle } from './SidebarToggle';
 import { Brand } from './Brand';
 
 /**
@@ -101,7 +100,6 @@ export function Header() {
             </>
           )}
           <AvatarMenu />
-          <SidebarToggle />
           <button
             className="menu-toggle"
             aria-label="Toggle menu"

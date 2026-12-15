@@ -68,6 +68,8 @@ const DIVIDER: React.CSSProperties = {
 const ACCOUNT_LINKS: string[][] = [
   ['/dashboard', 'Dashboard'],
   ['/my-bookings', 'My Bookings'],
+  ['/saved-trainers', 'Saved Trainers'],
+  ['/goals', 'Fitness Goals'],
   ['/profile', 'My Profile'],
   ['/notifications', 'Notifications'],
   ['/billing', 'Billing History'],

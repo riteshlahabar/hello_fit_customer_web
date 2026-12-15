@@ -22,7 +22,7 @@ export function UpcomingCard() {
     let cancelled = false;
 
     void (async () => {
-      const result = await getMyBookings();
+      const result = await getMyBookings('end');
       if (cancelled) return;
 
       // The list is newest first; the soonest upcoming session is the one

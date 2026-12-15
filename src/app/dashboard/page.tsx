@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './page.css';
 import { LiveSections } from './LiveSections';
-import { DashboardNav } from './DashboardNav';
 import { LiveGoalCard, LiveGreeting, LiveStats } from './LiveIdentity';
 import { BookSessionButton } from './BookSessionButton';
 import { AccountSidebar } from '@/components/AccountSidebar';
@@ -37,7 +36,6 @@ export default function DashboardPage() {
   return (
     <div data-hf-page="dashboard">
       <RequireSignIn />
-      <DashboardNav />
 
       <div className="layout">
         <div className="hf-account-shell">

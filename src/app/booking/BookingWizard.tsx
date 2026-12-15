@@ -153,6 +153,10 @@ export function BookingWizard() {
             ) : null}
           </section>
 
+          {raw.error ? (
+            <p className="step-error" role="alert">{raw.error}</p>
+          ) : null}
+
           <div className="bottom-actions">
             <button
               className="back-link"
@@ -179,8 +183,6 @@ export function BookingWizard() {
               </button>
             )}
           </div>
-
-          {raw.error ? <p className="step-error">{raw.error}</p> : null}
         </div>
 
         <SummaryCard

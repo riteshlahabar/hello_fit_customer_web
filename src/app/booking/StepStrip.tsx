@@ -24,7 +24,8 @@ export function StepStrip({
     <div className="steps">
       {STEPS.map((entry) => {
         const n = entry.n as StepNumber;
-        const done = n !== step && isAnswered(n, draft);
+        // Review asks for nothing, so "answered" never means it was done.
+        const done = n !== step && n !== 4 && isAnswered(n, draft);
         const open = canReach(n, draft);
 
         return (

@@ -25,6 +25,7 @@
 [data-hf-page="find-a-trainer"] .nav-links a.active:after {content:"";position:absolute;bottom:17px;left:0;right:0;height:3px;background:var(--orange);border-radius:5px}
 [data-hf-page="find-a-trainer"] .nav-actions {display:flex;align-items:center;gap:9px}
 [data-hf-page="find-a-trainer"] .btn {border:0;border-radius:999px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:700;transition:.2s;white-space:nowrap}
+[data-hf-page="find-a-trainer"] .btn.dark {background:var(--ink);color:white}
 [data-hf-page="find-a-trainer"] .btn:hover {transform:translateY(-2px)}
 [data-hf-page="find-a-trainer"] .primary {background:var(--orange);color:white;box-shadow:0 7px 18px #e33e2920}
 [data-hf-page="find-a-trainer"] .primary:hover {background:#c93220}
@@ -61,6 +62,7 @@
 [data-hf-page="find-a-trainer"] .reset {border:0;background:transparent;color:var(--orange);font-size:10px;font-weight:700}
 [data-hf-page="find-a-trainer"] .filter-group {padding:16px 0;border-top:1px solid #f0e7de}
 [data-hf-page="find-a-trainer"] .filter-group h3 {font-size:11px;margin:0 0 12px}
+[data-hf-page="find-a-trainer"] .filter-group select {width:100%;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:10px;color:var(--ink)}
 [data-hf-page="find-a-trainer"] .checkline {display:flex;align-items:center;gap:9px;margin:10px 0;font-size:10px;color:#5d5852}
 [data-hf-page="find-a-trainer"] .checkline input {accent-color:var(--orange);width:14px;height:14px}
 [data-hf-page="find-a-trainer"] .price-range {width:100%;accent-color:var(--orange)}
@@ -224,18 +226,12 @@
 
 /* Two actions where the design drew one, once the service and package are
  * already chosen: select this trainer, or read the profile first. */
-[data-hf-page="find-a-trainer"] .card-actions {
-  display: grid;
-  gap: 5px;
-  justify-items: end;
-}
-
-[data-hf-page="find-a-trainer"] .card-actions .text-link {
-  font-size: 9px;
+[data-hf-page="find-a-trainer"] .card-bottom .text-link {
+  font-size: 10px;
   font-weight: 700;
   color: #83796e;
 }
 
-[data-hf-page="find-a-trainer"] .card-actions .text-link:hover {
+[data-hf-page="find-a-trainer"] .card-bottom .text-link:hover {
   color: var(--orange);
 }

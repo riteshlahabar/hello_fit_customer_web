@@ -15,6 +15,7 @@
 import { apiGetResult } from './api';
 import { tokenStore } from './auth';
 import { sessionCode } from './session-code';
+import { istToday, istWallClock } from './timezone';
 import type { Booking, BookingStatus } from '@/data/bookings';
 
 interface ApiSession {
@@ -50,7 +51,13 @@ const DEAD = new Set([
   'NO_SHOW_TEACHER',
 ]);
 
-type Occurrence = Pick<ApiSession, 'status' | 'sessionDate' | 'fromMinute'>;
+type Occurrence = Pick<ApiSession, 'status' | 'sessionDate' | 'fromMinute' | 'toMinute'>;
+
+/**
+ * How long a session stays "the next one". `day`: until its day is out, since
+ * its code is read out once it has ended. `end`: until it ends, for countdowns.
+ */
+export type ShownUntil = 'day' | 'end';
 
 const over = (session: Occurrence) => DONE.has(session.status) || DEAD.has(session.status);
 
@@ -58,18 +65,34 @@ const over = (session: Occurrence) => DONE.has(session.status) || DEAD.has(sessi
 const byWhen = (a: Occurrence, b: Occurrence) =>
   a.sessionDate.localeCompare(b.sessionDate) || a.fromMinute - b.fromMinute;
 
+/** Judged in IST, like every session date. */
+function ahead(session: Occurrence, until: ShownUntil): boolean {
+  const now = new Date();
+  const day = session.sessionDate.slice(0, 10);
+  const today = istToday(now);
+  if (day !== today) return day > today;
+
+  const ist = istWallClock(now);
+  return until === 'day' || session.toMinute > ist.getUTCHours() * 60 + ist.getUTCMinutes();
+}
+
 /**
- * The occurrence a booking row should be drawn from: its earliest session
- * that is still live, or — when every one is done or dead — the last that
- * ran.
+ * The occurrence a booking row should be drawn from: its earliest unfinished
+ * session still ahead. A session nobody closed stays unfinished after its
+ * date, so the status alone is not enough (15-12-2026). With none ahead, the
+ * last unfinished one, then the last that ran.
  *
  * `sessions[0]` was wrong for a package (23-11-2026): the dashboard kept
  * showing session 1, with a countdown stuck at zero, for the whole month
  * after that session finished.
  */
-export function shownSession<T extends Occurrence>(sessions: T[]): T | undefined {
+export function shownSession<T extends Occurrence>(
+  sessions: T[],
+  until: ShownUntil = 'day',
+): T | undefined {
   const ordered = [...sessions].sort(byWhen);
-  return ordered.find((session) => !over(session)) ?? ordered[ordered.length - 1];
+  const open = ordered.filter((session) => !over(session));
+  return open.find((session) => ahead(session, until)) ?? open.at(-1) ?? ordered.at(-1);
 }
 
 function rollUpStatus(sessions: ApiSession[]): BookingStatus {
@@ -108,8 +131,8 @@ const EMOJI: [RegExp, string][] = [
 const emojiFor = (service: string) =>
   EMOJI.find(([pattern]) => pattern.test(service))?.[1] ?? '🏃';
 
-function toBooking(row: ApiBooking): Booking {
-  const shown = shownSession(row.sessions);
+function toBooking(row: ApiBooking, until: ShownUntil): Booking {
+  const shown = shownSession(row.sessions, until);
   const trainer = shown?.instructor?.name ?? 'Awaiting assignment';
   const service = row.service?.name ?? 'Session';
   const code = shown ? sessionCode(shown) : null;
@@ -153,7 +176,7 @@ export interface BookingsResult {
 }
 
 /** The customer's bookings. Needs a token — call from a client component. */
-export async function getMyBookings(): Promise<BookingsResult> {
+export async function getMyBookings(until: ShownUntil = 'day'): Promise<BookingsResult> {
   const token = tokenStore.access;
   if (!token) return { bookings: [], unauthorised: true };
 
@@ -167,5 +190,5 @@ export async function getMyBookings(): Promise<BookingsResult> {
     };
   }
 
-  return { bookings: result.data.map(toBooking) };
+  return { bookings: result.data.map((row) => toBooking(row, until)) };
 }

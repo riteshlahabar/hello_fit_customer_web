@@ -47,10 +47,15 @@ export function LiveSections() {
   const [bookings, setBookings] = useState<Booking[] | null>(null);
   const now = useNow();
 
+  // Read again when a shown session ends, so a package moves to its next one.
+  const ended = (bookings ?? []).filter(
+    (b) => b.status === 'upcoming' && sessionWindow(b).end <= now,
+  ).length;
+
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const result = await getMyBookings();
+      const result = await getMyBookings('end');
       if (cancelled) return;
 
       // A refused read means the session is over and a redirect to /login is
@@ -65,7 +70,7 @@ export function LiveSections() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [ended]);
 
   if (bookings === null) return <div className="upcoming">Loading your sessions…</div>;
 

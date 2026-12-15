@@ -88,8 +88,8 @@
   text-decoration: none;
 }
 
-/* Below the breakpoint the sidebar hides and the shared header's ☰ opens it,
-   which is the behaviour `SidebarToggle` already expects from `#sidebar`. */
+/* Below the breakpoint the sidebar hides. The header's avatar menu carries the
+   same eight links, so there is no second ☰ for it (client, 15-12-2026). */
 @media (max-width: 980px) {
   .hf-account-shell {
     display: block;
@@ -100,10 +100,6 @@
     position: static;
     max-height: none;
     margin-bottom: 20px;
-  }
-
-  .hf-account-sidebar.open {
-    display: block;
   }
 }
 

@@ -95,7 +95,7 @@
 [data-hf-page="billing"] .modal-actions {display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
 @media(max-width:900px) {
 [data-hf-page="billing"] .nav {display:none}
-[data-hf-page="billing"] .grid {grid-template-columns:1fr}
+[data-hf-page="billing"] .grid {grid-template-columns:minmax(0,1fr)}
 [data-hf-page="billing"] .hero-art {width:105px;height:105px;flex-basis:105px;font-size:45px}
 }
 @media(max-width:560px) {

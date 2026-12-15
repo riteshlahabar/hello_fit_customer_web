@@ -21,6 +21,7 @@ import type { Package } from '@/lib/packages';
 
 export function ServiceStep({
   trainerId,
+  categoryId,
   changeTrainerHref,
   loading,
   service,
@@ -29,6 +30,8 @@ export function ServiceStep({
   onPackage,
 }: {
   trainerId: string;
+  /** Set inside the category flow, blank otherwise. */
+  categoryId: string;
   changeTrainerHref: string;
   loading: boolean;
   service: ApiService | null;
@@ -39,7 +42,13 @@ export function ServiceStep({
   return (
     <>
       {trainerId ? (
-        <ChosenTrainer trainerId={trainerId} changeHref={changeTrainerHref} />
+        <ChosenTrainer
+          trainerId={trainerId}
+          changeHref={changeTrainerHref}
+          // Inside the flow the profile must lead back into it, so it takes
+          // the same service, package and category as the trainer list.
+          profileQuery={categoryId ? changeTrainerHref.split('?')[1] : undefined}
+        />
       ) : (
         <p className="muted">
           No trainer chosen — HelloFit will assign one after payment.
@@ -51,6 +60,7 @@ export function ServiceStep({
       ) : (
         <ChosenService
           service={service}
+          categoryId={categoryId}
           packages={packages}
           packageId={packageId}
           onPackage={onPackage}

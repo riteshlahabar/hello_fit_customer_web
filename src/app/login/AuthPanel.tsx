@@ -27,6 +27,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
+import { afterLoginPath } from '@/lib/category-flow';
 import { refreshIdentity } from '@/lib/identity';
 import { loadProfile } from '@/lib/profile';
 import { DetailsForm } from './DetailsForm';
@@ -102,8 +103,14 @@ export function AuthPanel() {
     // stale answer and show a dash until a manual refresh.
     refreshIdentity();
 
-    show('Signed in. Taking you to your dashboard…');
-    router.push('/dashboard');
+    // Back to the booking they came from, when there was one.
+    const next = afterLoginPath(window.location.search);
+    show(
+      next === '/dashboard'
+        ? 'Signed in. Taking you to your dashboard…'
+        : 'Signed in. Taking you back to your booking…',
+    );
+    router.push(next);
   };
 
   return (

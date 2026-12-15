@@ -29,16 +29,20 @@
 // page after it, all the way to `POST /bookings`.
 
 import { useRouter } from 'next/navigation';
+import { categoryParam } from '@/lib/category-flow';
 import type { Package } from '@/lib/packages';
 import { caption, plural, rupees, terms } from './package-card.text';
 
 export function PackageCards({
   packages,
+  categoryId,
   serviceId,
   serviceName,
   serviceBasePrice,
 }: {
   packages: Package[];
+  /** Keeps the booking inside the category flow. */
+  categoryId?: string;
   /** The picked service, handed on to the trainer search and the booking. */
   serviceId?: string;
   /** Set once a service is picked — the rate the percent was applied to. */
@@ -124,7 +128,7 @@ export function PackageCards({
             onClick={() =>
               router.push(
                 serviceId
-                  ? `/find-a-trainer?service=${serviceId}&package=${pack.id}`
+                  ? `/find-a-trainer?service=${serviceId}&package=${pack.id}${categoryParam(categoryId)}`
                   : '/find-a-trainer',
               )
             }

@@ -38,6 +38,8 @@ export type Booking = {
    */
   fromMinute?: number;
   toMinute?: number;
+  /** The shown session's code for the trainer. Absent once it is over. */
+  sessionCode?: string;
   duration: string;
   location: string;
   price: number;

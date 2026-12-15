@@ -24,6 +24,7 @@
 //    the reviews and the full service list are.
 
 import Link from 'next/link';
+import { categoryParam } from '@/lib/category-flow';
 import type { ProviderCard } from '@/lib/providers';
 import { TrainerPhoto } from '@/components/TrainerPhoto';
 import { SaveHeart } from './SaveHeart';
@@ -33,6 +34,8 @@ export interface BookingContextProps {
   serviceId: string;
   serviceName: string;
   packageId?: string;
+  /** Set inside the category flow. */
+  categoryId?: string;
 }
 
 export function ProviderResultCard({
@@ -53,12 +56,14 @@ export function ProviderResultCard({
 
   const profileHref = booking
     ? `/trainer-profile?id=${provider.id}&service=${booking.serviceId}` +
-      (booking.packageId ? `&package=${booking.packageId}` : '')
+      (booking.packageId ? `&package=${booking.packageId}` : '') +
+      categoryParam(booking.categoryId)
     : `/trainer-profile?id=${provider.id}`;
 
   const bookHref = booking
     ? `/booking?trainer=${provider.id}&service=${booking.serviceId}` +
-      (booking.packageId ? `&package=${booking.packageId}` : '')
+      (booking.packageId ? `&package=${booking.packageId}` : '') +
+      categoryParam(booking.categoryId)
     : null;
 
   return (

@@ -28,6 +28,7 @@
 
 import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { packagesHref } from '@/lib/category-flow';
 import type { ApiAddress } from '@/lib/profile';
 import { ServiceStep } from './ServiceStep';
 import { WhenPanel } from './WhenPanel';
@@ -105,6 +106,7 @@ export function BookingWizard() {
             {raw.step === 1 ? (
               <ServiceStep
                 trainerId={raw.trainerId}
+                categoryId={raw.categoryId}
                 changeTrainerHref={resolved.changeTrainerHref}
                 loading={data.services === null}
                 service={resolved.service}
@@ -155,7 +157,9 @@ export function BookingWizard() {
             <button
               className="back-link"
               onClick={() =>
-                raw.step === 1 ? router.push('/packages') : go((raw.step - 1) as StepNumber)
+                raw.step === 1
+                  ? router.push(packagesHref(raw.categoryId))
+                  : go((raw.step - 1) as StepNumber)
               }
             >
               ← {raw.step === 1 ? 'Back to packages' : 'Back'}

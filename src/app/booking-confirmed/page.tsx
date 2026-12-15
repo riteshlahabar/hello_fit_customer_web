@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { AfterBookingQuestions } from './AfterBookingQuestions';
 import { Confirmed } from './Confirmed';
 import './page.css';
 
@@ -29,6 +30,9 @@ export default function BookingConfirmedPage() {
           <div className="success-wrap">
             <Suspense fallback={<section className="success-card"><div className="card-body"><div className="section-title">Loading…</div></div></section>}>
               <Confirmed />
+            </Suspense>
+            <Suspense fallback={null}>
+              <AfterBookingQuestions />
             </Suspense>
 
             <div className="next-steps">

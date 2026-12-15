@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { categoryParam } from '@/lib/category-flow';
 import { getProvider, getProviderReviews } from '@/lib/provider-profile';
 import { ProfileHero } from './ProfileHero';
 import { ProfileTabs } from './ProfileTabs';
@@ -53,9 +54,14 @@ function NotFound({ reason }: { reason: string }) {
 export default async function TrainerProfilePage({
   searchParams,
 }: {
-  searchParams: Promise<{ id?: string; service?: string; package?: string }>;
+  searchParams: Promise<{
+    id?: string;
+    service?: string;
+    package?: string;
+    category?: string;
+  }>;
 }) {
-  const { id, service, package: packageId } = await searchParams;
+  const { id, service, package: packageId, category } = await searchParams;
 
   if (!id) return <NotFound reason="No trainer selected" />;
 
@@ -82,7 +88,10 @@ export default async function TrainerProfilePage({
   // The package rides along; the service does not, because the profile's own
   // service list links to a *different* service per row and a second
   // `?service=` would be ignored in favour of the first.
-  const bookBase = `/booking?trainer=${provider.id}` + (packageId ? `&package=${packageId}` : '');
+  const bookBase =
+    `/booking?trainer=${provider.id}` +
+    (packageId ? `&package=${packageId}` : '') +
+    categoryParam(category);
 
   /** One row of the profile's service list — that service, this trainer. */
   const serviceHref = (serviceId: string) => `${bookBase}&service=${serviceId}`;
@@ -90,7 +99,12 @@ export default async function TrainerProfilePage({
   const bookHref = service ? serviceHref(service) : bookBase;
 
   const carried =
-    (service ? `&service=${service}` : '') + (packageId ? `&package=${packageId}` : '');
+    (service ? `&service=${service}` : '') +
+    (packageId ? `&package=${packageId}` : '') +
+    categoryParam(category);
+  // Inside the category flow, back to the list the health answers narrowed.
+  const listHref =
+    category && service ? `/find-a-trainer?${carried.slice(1)}` : '/find-a-trainer';
   const savedHref = `/trainer-profile?id=${provider.id}${carried}`;
 
   return (
@@ -99,7 +113,7 @@ export default async function TrainerProfilePage({
         <div className="container">
           <div className="breadcrumb">
             <Link href="/">Home</Link> /{' '}
-            <Link href="/find-a-trainer">Find a Trainer</Link> /{' '}
+            <Link href={listHref}>Find a Trainer</Link> /{' '}
             <span>{provider.name}</span>
           </div>
 
@@ -150,7 +164,7 @@ export default async function TrainerProfilePage({
               </section>
             </div>
 
-            <ProfileSide provider={provider} bookHref={bookHref} />
+            <ProfileSide provider={provider} bookHref={bookHref} listHref={listHref} />
           </div>
 
           <section className="cta">
@@ -158,7 +172,7 @@ export default async function TrainerProfilePage({
               <h2>Ready to make your move?</h2>
               <p>Explore trainers and find a session that fits your life.</p>
             </div>
-            <Link className="btn" href="/find-a-trainer">
+            <Link className="btn" href={listHref}>
               Explore Trainers ↗
             </Link>
           </section>

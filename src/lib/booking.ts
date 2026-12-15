@@ -27,6 +27,7 @@
 
 import { apiGetResult, apiSend } from './api';
 import { tokenStore } from './auth';
+import type { QuestionAnswer } from './answer-rules';
 
 export interface Quote {
   unitPrice: number;
@@ -108,6 +109,8 @@ export interface CreateInput extends QuoteInput {
    * and `GET /bookings/:id` in the trainer app surface the goal and the notes.
    */
   preferences?: Record<string, unknown>;
+  /** The BEFORE_TRAINER answers, when booking through the category flow. */
+  answers?: QuestionAnswer[];
 }
 
 export interface CreateResult {
@@ -134,6 +137,7 @@ export async function createBooking(input: CreateInput): Promise<CreateResult> {
       ...(input.addonIds?.length ? { addonIds: input.addonIds } : {}),
       ...(input.couponCode ? { couponCode: input.couponCode } : {}),
       ...(input.preferences ? { preferences: input.preferences } : {}),
+      ...(input.answers ? { answers: input.answers } : {}),
       // Files the booking under the right channel for the admin screens and
       // §6.12 reports; the API defaults to APP_CUSTOMER without it.
       source: 'WEBSITE',
@@ -163,9 +167,12 @@ export interface BookingDetail {
     fromMinute: number;
     toMinute: number;
     status: string;
+    /** Read through `sessionCode()`, which knows when it still matters. */
+    checkInOtp: string | null;
     instructor: { id: string; name: string; ratingAvg: string | null } | null;
   }[];
   addons: { addon: { name: string } }[];
+  afterBookingAnswered?: boolean;
 }
 
 /** One booking, for the confirmation page. 404s are the caller's to report. */

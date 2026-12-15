@@ -14,9 +14,8 @@ import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getBookingDetail } from '@/lib/booking';
-import { clockOf } from '@/lib/clock';
+import { clockOf, ddMmYyyy } from '@/lib/clock';
 import type { BookingDetail } from '@/lib/booking';
-import { formatBookingDate } from '@/data/bookings';
 
 const money = (n: number | string) => `₹${Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
 
@@ -159,7 +158,7 @@ export function Confirmed() {
           </div>
           <div className="detail">
             <div className="label">Date &amp; time</div>
-            <div className="value">{first ? formatBookingDate(first.sessionDate.slice(0, 10)) : '—'}</div>
+            <div className="value">{first ? ddMmYyyy(first.sessionDate.slice(0, 10)) : '—'}</div>
             <div className="sub">
               {first ? `${clockOf(first.fromMinute)} – ${clockOf(first.toMinute)}` : ''}
             </div>

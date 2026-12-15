@@ -116,3 +116,7 @@
 [data-hf-page="my-bookings"] .section-head {margin-bottom:18px}
 [data-hf-page="my-bookings"] .section-head h2 {font-size:17px;letter-spacing:-.3px;margin:0 0 4px}
 [data-hf-page="my-bookings"] .section-head p {font-size:12px;color:var(--muted);margin:0}
+
+/* The next session's code, for the trainer (client, 15-12-2026). */
+[data-hf-page="my-bookings"] .booking-code {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin-top:15px;padding:10px 14px;border-radius:12px;background:var(--softorange);font-size:11px}
+[data-hf-page="my-bookings"] .booking-code strong {font-size:17px;letter-spacing:3px}

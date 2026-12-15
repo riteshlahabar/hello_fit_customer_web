@@ -147,8 +147,13 @@ export async function getCategories(): Promise<Category[]> {
  * services instead would silently hide a category an administrator had just
  * created and activated but not yet had a service published under.
  */
-export async function getApiCategories(): Promise<ApiCategory[]> {
-  return (await apiGet<ApiCategory[]>('/categories')) ?? [];
+export async function getApiCategories(revalidate?: number): Promise<ApiCategory[]> {
+  return (
+    (await apiGet<ApiCategory[]>(
+      '/categories',
+      revalidate === undefined ? undefined : { revalidate },
+    )) ?? []
+  );
 }
 
 /**

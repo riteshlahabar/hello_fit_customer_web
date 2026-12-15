@@ -60,6 +60,12 @@ export interface ProviderFilters {
   minRating?: number;
   sort?: ProviderSort;
   page?: number;
+  limit?: number;
+  /**
+   * Health questions answered "Yes" that restrict trainers. The API works out
+   * who qualifies — the same rule it enforces on `POST /bookings`.
+   */
+  questionIds?: string[];
 }
 
 /**
@@ -84,6 +90,8 @@ export function toQueryString(filters: ProviderFilters): string {
   }
   if (filters.sort && filters.sort !== 'recommended') params.set('sort', filters.sort);
   if (filters.page && filters.page > 1) params.set('page', String(filters.page));
+  if (filters.limit) params.set('limit', String(filters.limit));
+  if (filters.questionIds?.length) params.set('questionIds', filters.questionIds.join(','));
 
   const query = params.toString();
   return query ? `?${query}` : '';

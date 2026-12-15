@@ -14,6 +14,7 @@
 
 import { apiGetResult } from './api';
 import { tokenStore } from './auth';
+import { sessionCode } from './session-code';
 import type { Booking, BookingStatus } from '@/data/bookings';
 
 interface ApiSession {
@@ -23,6 +24,7 @@ interface ApiSession {
   fromMinute: number;
   toMinute: number;
   status: string;
+  checkInOtp?: string | null;
   instructor?: { id: string; name: string } | null;
 }
 
@@ -48,10 +50,12 @@ const DEAD = new Set([
   'NO_SHOW_TEACHER',
 ]);
 
-const over = (session: ApiSession) => DONE.has(session.status) || DEAD.has(session.status);
+type Occurrence = Pick<ApiSession, 'status' | 'sessionDate' | 'fromMinute'>;
+
+const over = (session: Occurrence) => DONE.has(session.status) || DEAD.has(session.status);
 
 /** Chronological, the way the customer reads a package. */
-const byWhen = (a: ApiSession, b: ApiSession) =>
+const byWhen = (a: Occurrence, b: Occurrence) =>
   a.sessionDate.localeCompare(b.sessionDate) || a.fromMinute - b.fromMinute;
 
 /**
@@ -63,7 +67,7 @@ const byWhen = (a: ApiSession, b: ApiSession) =>
  * showing session 1, with a countdown stuck at zero, for the whole month
  * after that session finished.
  */
-function shownSession(sessions: ApiSession[]): ApiSession | undefined {
+export function shownSession<T extends Occurrence>(sessions: T[]): T | undefined {
   const ordered = [...sessions].sort(byWhen);
   return ordered.find((session) => !over(session)) ?? ordered[ordered.length - 1];
 }
@@ -108,6 +112,7 @@ function toBooking(row: ApiBooking): Booking {
   const shown = shownSession(row.sessions);
   const trainer = shown?.instructor?.name ?? 'Awaiting assignment';
   const service = row.service?.name ?? 'Session';
+  const code = shown ? sessionCode(shown) : null;
 
   // `sessionDate` is a date column; the API serialises it as an ISO instant,
   // so only the day part is taken. Never `new Date(...)` on it — that is the
@@ -130,6 +135,7 @@ function toBooking(row: ApiBooking): Booking {
     date,
     time: shown ? clock(shown.fromMinute) : '—',
     ...(shown ? { fromMinute: shown.fromMinute, toMinute: shown.toMinute } : {}),
+    ...(code ? { sessionCode: code } : {}),
     duration: `${minutes} min`,
     location: row.address?.label ?? 'At your home',
     price: Number(row.payable),

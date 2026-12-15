@@ -1,0 +1,28 @@
+/* The health questionnaire. Shared by two pages that each scope their own
+ * stylesheet, so every class carries the `hfq-` prefix and the colours come
+ * from the variables both pages define. */
+
+.hfq-panel {max-width:760px;margin:0 auto 34px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.hfq-panel > h3 {margin:0 0 5px;font-size:18px}
+.hfq-note {margin:0 0 18px;font-size:12px;line-height:1.7;color:var(--muted)}
+.hfq-form {display:grid;gap:14px}
+.hfq-field {min-width:0;margin:0;padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:#fffdfa}
+.hfq-field legend {float:left;width:100%;padding:0;margin:0 0 10px;font-size:13px;font-weight:600;line-height:1.6}
+.hfq-field legend + * {clear:both}
+.hfq-field.invalid {border-color:#c4281a;background:#fff6f4}
+.hfq-star {color:#c4281a}
+.hfq-options {display:flex;flex-wrap:wrap;gap:9px}
+.hfq-option {display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:12px;cursor:pointer}
+.hfq-option:has(input:checked) {border-color:var(--orange);background:#fff0e8;font-weight:700}
+.hfq-option:focus-within {outline:2px solid var(--orange);outline-offset:2px}
+.hfq-option input {accent-color:var(--orange);margin:0}
+.hfq-field textarea {display:block;width:100%;margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:13px;resize:vertical}
+.hfq-field.invalid textarea {border-color:#c4281a}
+.hfq-error {margin:8px 0 0;font-size:11px;font-weight:600;color:#c4281a}
+.hfq-actions {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:4px}
+/* Two classes, to outrank the pages' own `button {font:inherit}`. */
+.hfq-panel .hfq-submit, .hfq-panel .hfq-plain {padding:13px 24px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer}
+.hfq-submit {border:1px solid var(--orange);background:var(--orange);color:#fff}
+.hfq-submit:disabled {opacity:.6;cursor:default}
+.hfq-plain {border:1px solid var(--line);background:#fff;color:var(--ink)}
+.hfq-after {margin:22px auto 0}

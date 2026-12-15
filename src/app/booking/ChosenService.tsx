@@ -17,6 +17,7 @@
 
 import Link from 'next/link';
 import type { ApiService } from '@/lib/catalog';
+import { packagesHref } from '@/lib/category-flow';
 import type { Package } from '@/lib/packages';
 
 const rupees = (value: number) => `₹${Math.round(value).toLocaleString('en-IN')}`;
@@ -40,11 +41,14 @@ function terms(pack: Package): string {
 
 export function ChosenService({
   service,
+  categoryId,
   packages,
   packageId,
   onPackage,
 }: {
   service: ApiService | null;
+  /** Set inside the category flow, blank otherwise. */
+  categoryId: string;
   /** Packages sold on this service — `GET /packages?serviceId=`. */
   packages: Package[];
   packageId: string;
@@ -71,7 +75,7 @@ export function ChosenService({
             {service.category?.name ?? 'Session'} · {service.durationMin} minutes per session
           </small>
         </div>
-        <Link className="text-link" href="/packages">
+        <Link className="text-link" href={packagesHref(categoryId)}>
           Change service
         </Link>
       </div>
@@ -94,7 +98,7 @@ export function ChosenService({
             </>
           )}
         </div>
-        <Link className="text-link" href={`/packages?service=${service.slug}`}>
+        <Link className="text-link" href={packagesHref(categoryId, service.slug)}>
           Change package
         </Link>
       </div>
@@ -102,7 +106,7 @@ export function ChosenService({
       {packages.length === 0 ? (
         <p className="muted">
           No package is published for {service.name} yet, so it cannot be booked.{' '}
-          <Link href="/packages">Choose another service</Link>.
+          <Link href={packagesHref(categoryId)}>Choose another service</Link>.
         </p>
       ) : (
         <div className="package-options">

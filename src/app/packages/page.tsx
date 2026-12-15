@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PackageCards } from './PackageCards';
-import { ServicePicker } from './ServicePicker';
-import { getServices } from '@/lib/catalog';
+import { CategoryFlow } from './CategoryFlow';
+import { CategoryPicker } from './CategoryPicker';
+import { getApiCategories, getServices } from '@/lib/catalog';
 import { listPackages } from '@/lib/packages';
 import './page.css';
 
@@ -24,6 +25,10 @@ import './page.css';
  *
  * Writing fresh copy for those would be inventing content the client has not
  * supplied, so the page stops at what is true. → state/pricing-rules.md
+ *
+ * **Category first since 15-12-2026** (client): category → health questions →
+ * the services the answers allow → packages. A link carrying only a service
+ * enters at its category, so no link reaches the packages past the questions.
  */
 
 export const metadata: Metadata = {
@@ -33,13 +38,26 @@ export const metadata: Metadata = {
 export default async function PackagesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ category?: string; service?: string }>;
 }) {
-  const { service: slug } = await searchParams;
+  const { category: categoryId, service: slug } = await searchParams;
 
-  // revalidate 0: a service added in the panel must be pickable at once.
-  const services = await getServices(undefined, 0);
-  const picked = slug ? services.find((row) => row.slug === slug) : undefined;
+  // revalidate 0: a category or service added in the panel must be pickable
+  // at once.
+  const [categories, allServices] = await Promise.all([
+    getApiCategories(0),
+    getServices(undefined, 0),
+  ]);
+
+  const asked = slug ? allServices.find((row) => row.slug === slug) : undefined;
+  const category = categories.find(
+    (row) => row.id === (categoryId ?? asked?.category?.id),
+  );
+  const services = category
+    ? allServices.filter((row) => row.category?.id === category.id)
+    : [];
+  // Only a service of the chosen category counts as picked.
+  const picked = services.find((row) => row.id === asked?.id);
 
   // Server-rendered so the cards are never briefly empty. No service picked
   // means no cards at all (client, 18 Nov 2026), so there is nothing to
@@ -76,21 +94,31 @@ export default async function PackagesPage({
           <p>Flexible options for every stage of your fitness journey.</p>
         </section>
 
-        <ServicePicker services={services} selected={picked?.slug} />
+        <CategoryPicker categories={categories} selected={category?.id} />
 
-        {picked ? (
-          <PackageCards
-            packages={packages}
-            serviceId={picked.id}
-            serviceName={picked.name}
-            // The rate the percent was applied to, stated on the card
-            // (client, 18 Nov 2026). `basePrice` arrives as a decimal string.
-            serviceBasePrice={Number(picked.basePrice)}
-          />
+        {category ? (
+          <CategoryFlow
+            key={category.id}
+            categoryId={category.id}
+            categoryName={category.name}
+            services={services}
+            pickedSlug={picked?.slug}
+          >
+            {picked ? (
+              <PackageCards
+                packages={packages}
+                categoryId={category.id}
+                serviceId={picked.id}
+                serviceName={picked.name}
+                // The rate the percent was applied to, stated on the card
+                // (client, 18 Nov 2026). `basePrice` arrives as a decimal string.
+                serviceBasePrice={Number(picked.basePrice)}
+              />
+            ) : null}
+          </CategoryFlow>
         ) : (
-          // Client, 18 Nov 2026: cards stay hidden until a service is picked.
           <p className="pick-first">
-            Choose a service above — packages and pricing appear once you do.
+            Choose a category above — services and packages appear once you do.
           </p>
         )}
 

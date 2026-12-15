@@ -18,6 +18,7 @@
 'use client';
 
 import { apiSend } from './api';
+import { clearAnswers } from './booking-answers';
 import { setSessionRefresher } from './session-expiry';
 
 const ACCESS_KEY = 'hf_customer_access_token';
@@ -67,6 +68,8 @@ export const tokenStore = {
   },
 
   clear() {
+    // Health answers belong to whoever was signed in.
+    clearAnswers();
     try {
       localStorage.removeItem(ACCESS_KEY);
       localStorage.removeItem(REFRESH_KEY);

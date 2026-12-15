@@ -5,6 +5,7 @@ import { TrainerCard } from '@/components/TrainerCard';
 import { HeroBanner } from './HeroBanner';
 import { aboutPoints, steps, testimonials, trustItems } from '@/data/home';
 import { getApiCategories, getCategories, getServices } from '@/lib/catalog';
+import { packagesHref } from '@/lib/category-flow';
 import { getHomeBanner } from '@/lib/content';
 import { topProviders } from '@/lib/providers';
 
@@ -131,7 +132,7 @@ export default async function Home() {
                 className="category-card"
                 href={
                   category.id
-                    ? `/find-a-trainer?categoryId=${category.id}`
+                    ? packagesHref(category.id)
                     : '/find-a-trainer'
                 }
                 key={category.title}

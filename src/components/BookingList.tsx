@@ -160,6 +160,13 @@ export function BookingList({ bookings = allBookings }: { bookings?: Booking[] }
                   <strong>{b.duration}</strong>
                 </div>
               </div>
+
+              {b.sessionCode ? (
+                <div className="booking-code">
+                  <span>Session code · give it to your trainer at the end of the session</span>
+                  <strong>{b.sessionCode}</strong>
+                </div>
+              ) : null}
             </div>
 
             <BookingActions b={b} />

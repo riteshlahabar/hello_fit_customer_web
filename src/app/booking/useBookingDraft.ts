@@ -28,6 +28,8 @@ export interface RawDraft {
   trainerId: string;
   serviceId: string;
   packageId: string;
+  /** Set inside the category flow, blank otherwise. */
+  categoryId: string;
   step: StepNumber;
   days: string[];
   date: string;
@@ -42,6 +44,7 @@ export function useBookingDraft() {
 
   const trainerId = params.get('trainer') ?? '';
   const serviceId = params.get('service') ?? '';
+  const categoryId = params.get('category') ?? '';
 
   const [step, setStep] = useState<StepNumber>(1);
   const [packageId, setPackageId] = useState(params.get('package') ?? '');
@@ -69,6 +72,7 @@ export function useBookingDraft() {
     trainerId,
     serviceId,
     packageId,
+    categoryId,
     step,
     days,
     date: date || days[0] || '',

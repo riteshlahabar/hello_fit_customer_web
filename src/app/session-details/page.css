@@ -130,3 +130,11 @@
 [data-hf-page="session-details"] .trainer .btn {margin-left:0}
 [data-hf-page="session-details"] .bottom-actions .btn {min-width:100%}
 }
+
+/* The code the trainer asks for at the end (client, 15-12-2026). */
+[data-hf-page="session-details"] .session-codes {border-color:var(--orange);background:#fff8f2}
+[data-hf-page="session-details"] .session-codes h2 {margin:0}
+[data-hf-page="session-details"] .session-code {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+[data-hf-page="session-details"] .session-code small {font-size:11px;color:var(--muted)}
+[data-hf-page="session-details"] .code-digits {display:flex;gap:7px}
+[data-hf-page="session-details"] .code-digits span {width:38px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:20px;font-weight:800}

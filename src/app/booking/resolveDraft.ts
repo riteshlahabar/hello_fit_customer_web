@@ -15,6 +15,7 @@
 //     `GET /slots`.
 
 import type { ApiService } from '@/lib/catalog';
+import { categoryParam } from '@/lib/category-flow';
 import type { Package } from '@/lib/packages';
 import type { ApiAddress } from '@/lib/profile';
 import { isAnswered, type Draft, type StepNumber } from './steps';
@@ -60,7 +61,8 @@ export function resolveDraft(
     complete: ([1, 2, 3] as StepNumber[]).every((n) => isAnswered(n, draft)),
     changeTrainerHref: raw.serviceId
       ? `/find-a-trainer?service=${raw.serviceId}` +
-        (livePackageId ? `&package=${livePackageId}` : '')
+        (livePackageId ? `&package=${livePackageId}` : '') +
+        categoryParam(raw.categoryId)
       : '/find-a-trainer',
   };
 }
@@ -81,5 +83,6 @@ export function checkoutQuery(raw: RawDraft, resolved: Resolved): string {
     // survive the hand-off: dropped here, the customer would pick a trainer,
     // see only that trainer's times, and then be assigned somebody else.
     ...(raw.trainerId ? { trainer: raw.trainerId } : {}),
+    ...(raw.categoryId ? { category: raw.categoryId } : {}),
   }).toString();
 }

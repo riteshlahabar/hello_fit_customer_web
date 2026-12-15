@@ -13,9 +13,11 @@ import type { ProviderProfile } from '@/lib/provider-profile';
 export function ProfileSide({
   provider,
   bookHref,
+  listHref,
 }: {
   provider: ProviderProfile;
   bookHref: string;
+  listHref: string;
 }) {
   const cities = [
     ...new Set(
@@ -107,7 +109,7 @@ export function ProfileSide({
           Choose a service, review the session details and continue when you’re
           ready.
         </p>
-        <Link href="/find-a-trainer">← Back to all trainers</Link>
+        <Link href={listHref}>← Back to all trainers</Link>
       </div>
     </aside>
   );

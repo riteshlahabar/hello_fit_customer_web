@@ -50,7 +50,15 @@ export function redirectToLogin(): void {
   if (window.location.pathname === '/login') return;
 
   leaving = true;
-  window.location.replace(LOGIN_URL);
+  // The packages page asks for a sign-in half way through a booking, so the
+  // customer comes back to it. `/login` accepts no other page.
+  const { pathname, search } = window.location;
+  const back =
+    pathname === '/packages' && search
+      ? `&next=${encodeURIComponent(pathname + search)}`
+      : '';
+
+  window.location.replace(LOGIN_URL + back);
 }
 
 /**

@@ -28,6 +28,8 @@
 import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createBooking } from '@/lib/booking';
+import { clearAnswers, heldAnswers } from '@/lib/booking-answers';
+import { categoryParam, packagesHref } from '@/lib/category-flow';
 import {
   createOrder,
   devSettle,
@@ -46,6 +48,8 @@ export interface PayInput {
   fromMinute: number;
   toMinute: number;
   trainerId: string;
+  /** Set inside the category flow, blank otherwise. */
+  categoryId: string;
   coupon: string;
   notes: string;
   method: Method;
@@ -58,8 +62,15 @@ export function usePay(input: PayInput) {
   const [status, setStatus] = useState<string | null>(null);
 
   const confirmed = useCallback(
-    (bookingId: string) => router.push(`/booking-confirmed?booking=${bookingId}`),
-    [router],
+    (bookingId: string) => {
+      // Here, not after the create: a cancelled payment is retried from this
+      // page and the retry needs the answers again.
+      clearAnswers();
+      router.push(
+        `/booking-confirmed?booking=${bookingId}${categoryParam(input.categoryId)}`,
+      );
+    },
+    [router, input.categoryId],
   );
 
   const pay = useCallback(async () => {
@@ -67,6 +78,14 @@ export function usePay(input: PayInput) {
       return setStatus(
         'Your booking details are incomplete. Start again from the booking page.',
       );
+    }
+
+    // In the category flow the booking never goes without its answers: they
+    // are what the API checks the trainer against.
+    const held = input.categoryId ? heldAnswers(input.categoryId) : null;
+    if (input.categoryId && !held) {
+      setStatus('Please answer the health questions again to continue.');
+      return router.push(packagesHref(input.categoryId));
     }
 
     setPaying(true);
@@ -84,6 +103,7 @@ export function usePay(input: PayInput) {
       ...(input.notes
         ? { preferences: { note: input.notes } }
         : {}),
+      ...(held ? { answers: held.answers } : {}),
     });
 
     if (!created.booking) {
@@ -160,7 +180,7 @@ export function usePay(input: PayInput) {
         cause instanceof Error ? cause.message : 'The payment gateway could not be reached.',
       );
     }
-  }, [input, confirmed]);
+  }, [input, confirmed, router]);
 
   return { pay, paying, status };
 }

@@ -12,6 +12,7 @@
 
 import Link from 'next/link';
 import type { ApiService } from '@/lib/catalog';
+import { packagesHref } from '@/lib/category-flow';
 import type { Package } from '@/lib/packages';
 
 const rupees = (value: number) => `₹${Math.round(value).toLocaleString('en-IN')}`;
@@ -19,9 +20,11 @@ const rupees = (value: number) => `₹${Math.round(value).toLocaleString('en-IN'
 export function BookingContext({
   service,
   pack,
+  categoryId,
 }: {
   service?: ApiService;
   pack?: Package;
+  categoryId?: string;
 }) {
   if (!service) return null;
 
@@ -37,7 +40,7 @@ export function BookingContext({
         </small>
       </div>
       <div className="booking-context-links">
-        <Link href="/packages">Change service or package</Link>
+        <Link href={packagesHref(categoryId)}>Change service or package</Link>
       </div>
     </section>
   );

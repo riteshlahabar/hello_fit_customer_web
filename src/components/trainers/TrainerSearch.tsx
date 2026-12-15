@@ -45,6 +45,8 @@ interface Props {
    * the booking wizard (client, 21 Nov 2026).
    */
   booking?: BookingContextProps;
+  /** The server sent no rows; search as soon as the page opens. */
+  fetchFirst?: boolean;
 }
 
 const EMPTY: ProviderFilters = { page: 1 };
@@ -57,6 +59,7 @@ export function TrainerSearch({
   cities,
   initialFilters,
   booking,
+  fetchFirst = false,
 }: Props) {
   const [filters, setFilters] = useState<ProviderFilters>(
     initialFilters ?? EMPTY,
@@ -64,11 +67,11 @@ export function TrainerSearch({
   const [rows, setRows] = useState(initialRows);
   const [meta, setMeta] = useState(initialMeta);
   const [error, setError] = useState(initialError);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(fetchFirst);
 
   // The first render already has the server's rows; re-fetching them would
   // make the page flash for no reason.
-  const firstRun = useRef(true);
+  const firstRun = useRef(!fetchFirst);
 
   const run = useCallback(async (next: ProviderFilters) => {
     setLoading(true);
@@ -109,7 +112,11 @@ export function TrainerSearch({
           // Reset clears what the visitor chose, not what they are booking:
           // dropping the service here would list trainers who do not teach it.
           onReset={() =>
-            setFilters(booking ? { ...EMPTY, serviceId: booking.serviceId } : EMPTY)
+            setFilters({
+              ...EMPTY,
+              serviceId: booking?.serviceId,
+              questionIds: initialFilters?.questionIds,
+            })
           }
         />
 

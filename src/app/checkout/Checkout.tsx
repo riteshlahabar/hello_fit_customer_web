@@ -43,6 +43,8 @@ export function Checkout() {
    * API auto-assigns as every website booking did before Phase 5.
    */
   const trainerId = params.get('trainer') ?? '';
+  /** Set when the customer answered the health questions on the way here. */
+  const categoryId = params.get('category') ?? '';
 
   const [method, setMethod] = useState<Method>('upi');
   const [coupon, setCoupon] = useState('');
@@ -69,6 +71,7 @@ export function Checkout() {
     fromMinute,
     toMinute,
     trainerId,
+    categoryId,
     coupon: applied,
     notes,
     method,

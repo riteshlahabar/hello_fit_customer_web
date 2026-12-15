@@ -17,8 +17,10 @@ import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getBookingDetail } from '@/lib/booking';
+import { shownSession } from '@/lib/bookings';
 import { clockOf } from '@/lib/clock';
 import type { BookingDetail } from '@/lib/booking';
+import { SessionCodes } from './SessionCodes';
 import { WorkoutGuide, ReadinessChecklist, EquipmentAndSafety } from './WorkoutGuide';
 import { formatBookingDate } from '@/data/bookings';
 
@@ -77,8 +79,10 @@ export function SessionDetails() {
     };
   }, [bookingId, router]);
 
+  // No session in the link: the next unfinished one, as My Bookings shows, or
+  // the last when all are over (client, 15-12-2026).
   const session =
-    booking?.sessions.find((s) => s.id === sessionId) ?? booking?.sessions[0] ?? null;
+    booking?.sessions.find((s) => s.id === sessionId) ?? shownSession(booking?.sessions ?? []) ?? null;
 
   const service = booking?.service;
   const trainer = session?.instructor;
@@ -153,6 +157,8 @@ export function SessionDetails() {
         <div className="stat"><small>Location</small><strong style={{ fontSize: '17px' }}>{booking?.address?.label ?? '—'}</strong><em>{booking?.address?.pincode ?? ''}</em></div>
         <div className="stat"><small>Session status</small><strong id="sessionStatus" style={{ fontSize: '17px' }}>{session ? STATUS_WORDS[session.status] ?? session.status : '—'}</strong><em id="statusNote">{booking?.paymentStatus === 'PAID' ? 'Payment received' : 'Awaiting payment'}</em></div>
       </section>
+
+      <SessionCodes sessions={booking?.sessions ?? []} />
 
       <div className="layout">
         <div>

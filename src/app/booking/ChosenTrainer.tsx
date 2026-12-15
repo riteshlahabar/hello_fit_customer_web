@@ -19,9 +19,11 @@ export function ChosenTrainer({
   trainerId,
   /** Where "Change trainer" goes — the list, still narrowed to this service. */
   changeHref,
+  profileQuery,
 }: {
   trainerId: string;
   changeHref: string;
+  profileQuery?: string;
 }) {
   const [provider, setProvider] = useState<ProviderProfile | null>(null);
   const [missing, setMissing] = useState(false);
@@ -74,7 +76,11 @@ export function ChosenTrainer({
             .join(' · ')}
         </small>
         <span className="chosen-links">
-          <Link href={`/trainer-profile?id=${provider.id}`}>View profile</Link>
+          <Link
+            href={`/trainer-profile?id=${provider.id}${profileQuery ? `&${profileQuery}` : ''}`}
+          >
+            View profile
+          </Link>
           {' · '}
           <Link href={changeHref}>Change trainer</Link>
         </span>

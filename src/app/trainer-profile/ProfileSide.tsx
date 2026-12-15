@@ -1,22 +1,16 @@
-// The profile's right-hand column — trainer information and the second
-// "Book a Session" button.
+// The profile's right-hand column — trainer information.
 //
-// The demo's middle card here was "Sample availability": three day buttons
-// and three times, all invented. Deleted with the Availability tab's grid for
-// the same reason — no public route can produce a slot without a signed-in
-// customer's address. The card is now the trainer's areas, which is real, and
-// keeps the button the design put at the bottom of it.
+// The "Areas served" card and its "Book a Session" button were removed
+// (client, 15-12-2026). The design had invented sample availability there.
 
 import Link from 'next/link';
 import type { ProviderProfile } from '@/lib/provider-profile';
 
 export function ProfileSide({
   provider,
-  bookHref,
   listHref,
 }: {
   provider: ProviderProfile;
-  bookHref: string;
   listHref: string;
 }) {
   const cities = [
@@ -71,32 +65,6 @@ export function ProfileSide({
             </div>
           </div>
         ) : null}
-      </section>
-
-      <section className="side-card">
-        <h3>Areas served</h3>
-        {provider.areas.length === 0 ? (
-          <div className="info-line">
-            <span className="info-icon">⌖</span>
-            <div>
-              <strong>Not published yet</strong>
-              <small>This trainer has no service areas listed.</small>
-            </div>
-          </div>
-        ) : (
-          provider.areas.map((area) => (
-            <div className="info-line" key={area.id}>
-              <span className="info-icon">⌖</span>
-              <div>
-                <strong>{area.name}</strong>
-                <small>{area.city?.name ?? 'Service area'}</small>
-              </div>
-            </div>
-          ))
-        )}
-        <Link className="btn primary full" href={bookHref}>
-          Book a Session ↗
-        </Link>
       </section>
 
       <div className="tip">

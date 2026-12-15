@@ -164,7 +164,7 @@ export default async function TrainerProfilePage({
               </section>
             </div>
 
-            <ProfileSide provider={provider} bookHref={bookHref} listHref={listHref} />
+            <ProfileSide provider={provider} listHref={listHref} />
           </div>
 
           <section className="cta">

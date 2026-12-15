@@ -15,6 +15,8 @@
 //     "★★★★★ 0.0 · Based on 0 reviews" to launch a new provider is worse
 //     than showing nothing.
 //   * **"↗ Share" is deleted.** No endpoint and no design behind it.
+//   * **"Book a Session" is deleted**, here and in the side column (client,
+//     15-12-2026). Booking starts from Check Availability or a service row.
 
 import Link from 'next/link';
 import { TrainerPhoto } from '@/components/TrainerPhoto';
@@ -101,9 +103,6 @@ export function ProfileHero({
         </div>
 
         <div className="profile-actions">
-          <Link className="btn primary" href={bookHref}>
-            Book a Session ↗
-          </Link>
           <SaveHeart
             instructorId={provider.id}
             name={provider.name}

@@ -21,15 +21,16 @@
 // another.
 //
 // **Availability is the backend's answer.** `GET /slots` already applies the
-// institute window, the lead time, the 30-minute granularity, approved leave,
-// the daily cap and every existing session widened by the travel buffer. An
-// empty answer is a fact, not an error — US-W08.
+// institute window, the lead time, the trainer's own slots, approved leave,
+// the daily cap and every existing session. An empty answer is a fact, not an
+// error — US-W08.
 
-import { clockOf, dateParts, weekdayOf } from '@/lib/clock';
+import { clockOf, dateParts } from '@/lib/clock';
 import type { Slot } from '@/lib/slots';
 
 export function WhenPanel({
   days,
+  openDays,
   date,
   onDate,
   slots,
@@ -37,10 +38,10 @@ export function WhenPanel({
   onSlot,
   loading,
   note,
-  /** Weekdays the chosen package allows; empty means any. */
-  allowedWeekdays,
 }: {
   days: string[];
+  /** The days that can be booked; null while they are being read. */
+  openDays: string[] | null;
   date: string;
   onDate: (iso: string) => void;
   slots: Slot[];
@@ -48,18 +49,16 @@ export function WhenPanel({
   onSlot: (slot: Slot) => void;
   loading: boolean;
   note: string | null;
-  allowedWeekdays: number[];
 }) {
   return (
     <>
       <div className="date-grid" id="dateGrid">
         {days.map((day) => {
           const parts = dateParts(day);
-          // A package may be sold for certain weekdays only. Disabled rather
-          // than hidden: a gap in the strip with no reason given reads as a
-          // bug, and the API would refuse the booking anyway.
-          const blocked =
-            allowedWeekdays.length > 0 && !allowedWeekdays.includes(weekdayOf(day));
+          // Greyed unless the trainer is available for every session of the
+          // package starting that day (client, 15-12-2026). Disabled rather
+          // than hidden, and the API refuses the booking anyway.
+          const blocked = !openDays?.includes(day);
 
           return (
             <button
@@ -68,7 +67,7 @@ export function WhenPanel({
               className={`date-option${day === date ? ' selected' : ''}`}
               data-date={parts.long}
               disabled={blocked}
-              title={blocked ? 'Your package does not cover this weekday' : undefined}
+              title={blocked && openDays ? 'Your trainer is not available for this date' : undefined}
               onClick={() => onDate(day)}
             >
               <small>{parts.weekday}</small>

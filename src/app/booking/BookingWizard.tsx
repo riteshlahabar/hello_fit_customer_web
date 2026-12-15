@@ -26,7 +26,7 @@
 // `useBookingData` does the reading, `resolveDraft` turns the two into what
 // the panels render. This file is the panels.
 
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { packagesHref } from '@/lib/category-flow';
 import type { ApiAddress } from '@/lib/profile';
@@ -53,15 +53,8 @@ const HEADS: Record<StepNumber, { title: string; blurb: string }> = {
 export function BookingWizard() {
   const router = useRouter();
   const draft = useBookingDraft();
-  const { raw } = draft;
-
-  const data = useBookingData({
-    serviceId: raw.serviceId,
-    packageId: raw.packageId,
-    date: raw.date,
-    preferredAddressId: raw.addressId,
-    trainerId: raw.trainerId,
-  });
+  const data = useBookingData({ ...draft.raw, preferredAddressId: draft.raw.addressId });
+  const raw = useMemo(() => ({ ...draft.raw, date: data.date }), [draft.raw, data.date]);
 
   const resolved = resolveDraft(raw, data);
 
@@ -112,7 +105,7 @@ export function BookingWizard() {
                 service={resolved.service}
                 packages={data.packages}
                 packageId={resolved.livePackageId}
-                onPackage={draft.setPackageId}
+                onPackage={draft.choosePackage}
               />
             ) : null}
 
@@ -130,6 +123,7 @@ export function BookingWizard() {
             {raw.step === 3 ? (
               <WhenPanel
                 days={raw.days}
+                openDays={data.openDays}
                 date={raw.date}
                 onDate={draft.chooseDate}
                 slots={data.slots}
@@ -137,7 +131,6 @@ export function BookingWizard() {
                 onSlot={draft.setSlot}
                 loading={data.slotsLoading}
                 note={data.slotsNote}
-                allowedWeekdays={resolved.pack?.allowedWeekdays ?? []}
               />
             ) : null}
 

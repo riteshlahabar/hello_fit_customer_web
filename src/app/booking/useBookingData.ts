@@ -16,6 +16,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useOpenDates } from './useOpenDates';
 import { getServices, type ApiService } from '@/lib/catalog';
 import { listPackages, type Package } from '@/lib/packages';
 import { getAddresses } from '@/lib/addresses';
@@ -35,7 +36,9 @@ export interface Who {
 export function useBookingData(params: {
   serviceId: string;
   packageId: string;
+  /** The day clicked; blank means the first open one in `days`. */
   date: string;
+  days: string[];
   /**
    * The address the customer picked, if any. Blank falls back to their first
    * saved one **inside this hook**, which is what breaks the cycle: the slot
@@ -103,9 +106,7 @@ export function useBookingData(params: {
     };
   }, [params.serviceId]);
 
-  // Tagged with the service it answers, like the grid and the quote below: no
-  // service means no packages without an effect having to write that, and a
-  // changed service cannot briefly show the previous one's packages.
+  // Tagged with the service it answers, like the grid and the quote below.
   const packages = useMemo(
     () => (packs?.key === params.serviceId ? packs.rows : EMPTY_PACKAGES),
     [packs, params.serviceId],
@@ -113,8 +114,23 @@ export function useBookingData(params: {
 
   const addressId = params.preferredAddressId || addresses[0]?.id || '';
 
-  const slotKey = `${params.serviceId}|${params.date}|${addressId}|${params.trainerId}`;
-  const canQuerySlots = Boolean(params.serviceId && params.date && addressId);
+  const packageId = packages.some((row) => row.id === params.packageId) ? params.packageId : '';
+  const open = useOpenDates({
+    // Waits for the packages, so it is not asked once without one first.
+    serviceId: packs?.key === params.serviceId ? params.serviceId : '',
+    packageId,
+    addressId,
+    trainerId: params.trainerId,
+  });
+
+  // A day clicked earlier is dropped if the package or address closed it.
+  const openDays = open.dates;
+  const date = openDays?.includes(params.date)
+    ? params.date
+    : (params.days.find((day) => openDays?.includes(day)) ?? '');
+
+  const slotKey = `${params.serviceId}|${date}|${addressId}|${params.trainerId}|${packageId}`;
+  const canQuerySlots = Boolean(params.serviceId && date && addressId);
 
   useEffect(() => {
     if (!canQuerySlots) return;
@@ -124,9 +140,10 @@ export function useBookingData(params: {
     void (async () => {
       const result = await getSlots(
         params.serviceId,
-        params.date,
+        date,
         addressId,
         params.trainerId || undefined,
+        packageId || undefined,
       );
 
       if (!cancelled) {
@@ -137,7 +154,7 @@ export function useBookingData(params: {
     return () => {
       cancelled = true;
     };
-  }, [params.serviceId, params.date, addressId, params.trainerId, canQuerySlots, slotKey]);
+  }, [params.serviceId, date, addressId, params.trainerId, packageId, canQuerySlots, slotKey]);
 
   const quoteKey = `${params.serviceId}|${params.packageId}`;
 
@@ -160,9 +177,7 @@ export function useBookingData(params: {
     };
   }, [params.serviceId, params.packageId, quoteKey]);
 
-  // Only the answer to the question being asked counts — comparing the tag
-  // with the current key is what makes "loading" derived rather than a second
-  // piece of state an effect has to reset on its way in.
+  // Only the answer to the question being asked counts, so "loading" is derived.
   const showing = grid?.key === slotKey ? grid : null;
 
   return useMemo(
@@ -173,11 +188,13 @@ export function useBookingData(params: {
       who,
       packages,
       slots: showing?.slots ?? [],
-      slotsNote: showing?.note ?? null,
+      slotsNote: open.error ?? showing?.note ?? null,
+      openDays,
+      date,
       slotsLoading: canQuerySlots && showing === null,
       canQuerySlots,
       quote: quote?.key === quoteKey ? quote.value : null,
     }),
-    [services, addresses, who, packages, showing, canQuerySlots, quote, quoteKey],
+    [services, addresses, who, packages, showing, open.error, openDays, date, canQuerySlots, quote, quoteKey],
   );
 }

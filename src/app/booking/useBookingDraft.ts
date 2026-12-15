@@ -32,6 +32,7 @@ export interface RawDraft {
   categoryId: string;
   step: StepNumber;
   days: string[];
+  /** The day clicked, or blank: `useBookingData` settles which day shows. */
   date: string;
   slot: Slot | null;
   addressId: string;
@@ -63,6 +64,12 @@ export function useBookingDraft() {
     setSlot(null);
   }, []);
 
+  // The times offered are the ones that fit the whole package.
+  const choosePackage = useCallback((id: string) => {
+    setPackageId(id);
+    setSlot(null);
+  }, []);
+
   const chooseAddress = useCallback((id: string) => {
     setAddressId(id);
     setSlot(null);
@@ -75,7 +82,7 @@ export function useBookingDraft() {
     categoryId,
     step,
     days,
-    date: date || days[0] || '',
+    date,
     slot,
     addressId,
     notes,
@@ -85,7 +92,7 @@ export function useBookingDraft() {
   return {
     raw,
     setStep,
-    setPackageId,
+    choosePackage,
     setSlot,
     setNotes,
     setError,

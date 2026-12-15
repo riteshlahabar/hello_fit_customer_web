@@ -43,18 +43,47 @@ export async function getSlots(
   addressId: string,
   /** Narrows the grid to the one trainer the customer chose, PDF §3.6. */
   instructorId?: string,
+  /** Only starts that fit **every** session of the package come back. */
+  packageId?: string,
 ): Promise<SlotsResult> {
   const token = auth();
   if (!token) return { slots: [], error: 'Please sign in to see available times' };
 
   const query = new URLSearchParams({ serviceId, date, addressId });
   if (instructorId) query.set('instructorId', instructorId);
+  if (packageId) query.set('packageId', packageId);
 
   const result = await apiGetResult<Slot[]>(`/app/customer/slots?${query}`, { token });
 
   if (!result.ok) return { slots: [], error: result.error.message };
 
   return { slots: result.data };
+}
+
+/**
+ * The days that can be booked, as `yyyy-mm-dd` — what the date strip keys on.
+ * The wire is `dd-mm-yyyy` (rule 4), so each one is turned round here.
+ */
+export async function getOpenDates(params: {
+  serviceId: string;
+  addressId: string;
+  trainerId: string;
+  packageId: string;
+}): Promise<{ dates: string[]; error?: string }> {
+  const token = auth();
+  if (!token) return { dates: [], error: 'Please sign in to see available dates' };
+
+  const query = new URLSearchParams({
+    serviceId: params.serviceId,
+    addressId: params.addressId,
+  });
+  if (params.trainerId) query.set('instructorId', params.trainerId);
+  if (params.packageId) query.set('packageId', params.packageId);
+
+  const result = await apiGetResult<string[]>(`/app/customer/slots/dates?${query}`, { token });
+  if (!result.ok) return { dates: [], error: result.error.message };
+
+  return { dates: result.data.map((day) => day.split('-').reverse().join('-')) };
 }
 
 /**

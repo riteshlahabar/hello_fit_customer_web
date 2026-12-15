@@ -17,6 +17,12 @@ import type { ApiAddress } from '@/lib/profile';
 import type { Package } from '@/lib/packages';
 import type { Quote } from '@/lib/booking';
 
+/** "1 + 1 free sessions" — the same count the booking page shows. */
+const sessionsOf = (pack: Package) =>
+  pack.freeSessionCount > 0
+    ? `${pack.sessionCount} + ${pack.freeSessionCount} free sessions`
+    : `${pack.sessionCount} ${pack.sessionCount === 1 ? 'session' : 'sessions'}`;
+
 const money = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
 export function OrderSummary({
@@ -64,7 +70,7 @@ export function OrderSummary({
           <span>Package</span>
           <strong>
             {pack
-              ? `${pack.name} · ${pack.sessionCount} ${pack.sessionCount === 1 ? 'session' : 'sessions'}`
+              ? `${pack.name} · ${sessionsOf(pack)}`
               : '—'}
           </strong>
         </div>

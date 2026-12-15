@@ -79,7 +79,11 @@ export function WhenPanel({
         })}
       </div>
 
-      <div className="subheading">Session start time</div>
+      {/* A day with no free time shows no heading and no message, only the
+          days (client, 15-12-2026). */}
+      {loading || slots.length > 0 ? (
+        <div className="subheading">Session start time</div>
+      ) : null}
 
       {loading ? (
         <p className="muted">Checking availability…</p>

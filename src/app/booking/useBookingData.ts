@@ -130,7 +130,7 @@ export function useBookingData(params: {
       );
 
       if (!cancelled) {
-        setGrid({ key: slotKey, slots: result.slots, note: result.error ?? result.message ?? null });
+        setGrid({ key: slotKey, slots: result.slots, note: result.error ?? null });
       }
     })();
 

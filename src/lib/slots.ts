@@ -32,8 +32,6 @@ export interface Slot {
 
 export interface SlotsResult {
   slots: Slot[];
-  /** The API's own message — "no times available on this day". */
-  message?: string;
   error?: string;
 }
 
@@ -56,15 +54,7 @@ export async function getSlots(
 
   if (!result.ok) return { slots: [], error: result.error.message };
 
-  const meta = result.meta as { count?: number } | undefined;
-
-  return {
-    slots: result.data,
-    message:
-      (meta?.count ?? result.data.length) === 0
-        ? 'No times available on this day'
-        : undefined,
-  };
+  return { slots: result.data };
 }
 
 /**

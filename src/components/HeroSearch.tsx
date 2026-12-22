@@ -1,6 +1,6 @@
 'use client';
 
-// Hero search panel: service tabs plus the three fields.
+// Hero search panel: service tabs plus the service and location fields.
 //
 // **The tabs and the service suggestions are administered, not hardcoded.**
 // They were a fixed array in `src/data/home.ts` naming services that did not
@@ -38,7 +38,6 @@ export function HeroSearch({ categories, services }: Props) {
   const [activeId, setActiveId] = useState(ALL.id);
   const [service, setService] = useState('');
   const [location, setLocation] = useState('');
-  const [session, setSession] = useState('');
 
   /**
    * One tab per active category, straight from `GET /categories` — the table
@@ -73,7 +72,6 @@ export function HeroSearch({ categories, services }: Props) {
     const params = new URLSearchParams();
     if (matched) params.set('service', matched.id);
     if (location.trim()) params.set('area', location.trim());
-    if (session) params.set('session', session);
 
     const query = params.toString();
     router.push(query ? `/booking?${query}` : '/booking');
@@ -142,23 +140,6 @@ export function HeroSearch({ categories, services }: Props) {
                   if (e.key === 'Enter') search();
                 }}
               />
-            </div>
-          </div>
-
-          <div className="search-field">
-            <span className="field-icon">◷</span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <label htmlFor="sessionInput">Session preference</label>
-              <select
-                id="sessionInput"
-                value={session}
-                onChange={(e) => setSession(e.target.value)}
-              >
-                <option value="">Any session type</option>
-                <option>At my home</option>
-                <option>At trainer&apos;s location</option>
-                <option>Online</option>
-              </select>
             </div>
           </div>
 

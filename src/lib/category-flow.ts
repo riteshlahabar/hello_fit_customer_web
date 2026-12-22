@@ -22,6 +22,10 @@ export function packagesHref(categoryId?: string, serviceSlug?: string): string 
   return query ? `/packages?${query}` : '/packages';
 }
 
+/** A booking's confirmation, with the category its health questions need. */
+export const confirmedHref = (bookingId: string, categoryId?: string): string =>
+  `/booking-confirmed?booking=${bookingId}${categoryParam(categoryId)}`;
+
 /** The login page, set to bring the customer back to `path` afterwards. */
 export const loginHref = (path: string): string =>
   `/login?next=${encodeURIComponent(path)}`;

@@ -40,6 +40,8 @@ export type Booking = {
   toMinute?: number;
   /** The shown session's code for the trainer. Absent once it is over. */
   sessionCode?: string;
+  /** Where the unanswered health questions are. Absent when none are due. */
+  questionsHref?: string;
   duration: string;
   location: string;
   price: number;

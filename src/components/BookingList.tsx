@@ -10,6 +10,7 @@ import {
   type BookingStatus,
 } from "@/data/bookings";
 import { BookingActions } from './BookingActions';
+import { QuestionsDue } from './QuestionsDue';
 
 type Filter = 'all' | BookingStatus;
 type Sort = 'newest' | 'oldest' | 'priceHigh' | 'priceLow';
@@ -160,6 +161,8 @@ export function BookingList({ bookings = allBookings }: { bookings?: Booking[] }
                   <strong>{b.duration}</strong>
                 </div>
               </div>
+
+              <QuestionsDue href={b.questionsHref} />
 
               {b.sessionCode ? (
                 <div className="booking-code">

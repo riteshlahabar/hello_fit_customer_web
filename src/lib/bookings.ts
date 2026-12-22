@@ -14,6 +14,7 @@
 
 import { apiGetResult } from './api';
 import { tokenStore } from './auth';
+import { confirmedHref } from './category-flow';
 import { sessionCode } from './session-code';
 import { istToday, istWallClock } from './timezone';
 import type { Booking, BookingStatus } from '@/data/bookings';
@@ -36,7 +37,8 @@ interface ApiBooking {
   payable: string;
   paymentStatus: string;
   createdAt: string;
-  service?: { id: string; name: string; durationMin: number } | null;
+  service?: { id: string; name: string; durationMin: number; categoryId: string } | null;
+  afterBookingDue?: boolean;
   address?: { label: string; city?: { name: string } | null } | null;
   sessions: ApiSession[];
 }
@@ -136,6 +138,8 @@ function toBooking(row: ApiBooking, until: ShownUntil): Booking {
   const trainer = shown?.instructor?.name ?? 'Awaiting assignment';
   const service = row.service?.name ?? 'Session';
   const code = shown ? sessionCode(shown) : null;
+  const status = rollUpStatus(row.sessions);
+  const asks = status === 'upcoming' && row.afterBookingDue && row.service;
 
   // `sessionDate` is a date column; the API serialises it as an ISO instant,
   // so only the day part is taken. Never `new Date(...)` on it — that is the
@@ -159,10 +163,11 @@ function toBooking(row: ApiBooking, until: ShownUntil): Booking {
     time: shown ? clock(shown.fromMinute) : '—',
     ...(shown ? { fromMinute: shown.fromMinute, toMinute: shown.toMinute } : {}),
     ...(code ? { sessionCode: code } : {}),
+    ...(asks ? { questionsHref: `${confirmedHref(row.id, asks.categoryId)}#health-questions` } : {}),
     duration: `${minutes} min`,
     location: row.address?.label ?? 'At your home',
     price: Number(row.payable),
-    status: rollUpStatus(row.sessions),
+    status,
     payment: row.paymentStatus === 'PAID' ? 'Paid' : row.paymentStatus === 'REFUNDED' ? 'Refunded' : 'Unpaid',
     emoji: emojiFor(service),
   };

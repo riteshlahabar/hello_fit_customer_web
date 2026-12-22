@@ -120,3 +120,5 @@
 /* The next session's code, for the trainer (client, 15-12-2026). */
 [data-hf-page="my-bookings"] .booking-code {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin-top:15px;padding:10px 14px;border-radius:12px;background:var(--softorange);font-size:11px}
 [data-hf-page="my-bookings"] .booking-code strong {font-size:17px;letter-spacing:3px}
+[data-hf-page="my-bookings"] .questions-due {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin-top:15px;padding:12px 14px;border-radius:12px;border:2px solid var(--orange);background:var(--softorange);font-size:11px}
+[data-hf-page="my-bookings"] .questions-due strong {display:block;font-size:14px}

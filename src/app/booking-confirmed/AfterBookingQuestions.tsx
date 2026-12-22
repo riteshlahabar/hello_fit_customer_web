@@ -12,6 +12,7 @@ import { useQuestions } from '@/components/questionnaire/useQuestions';
 import { previousValues, toAnswers, type AnswerValues } from '@/lib/answer-rules';
 import { getBookingDetail } from '@/lib/booking';
 import { submitAfterBooking } from '@/lib/questionnaire';
+import { stayAt } from '@/lib/stay-at';
 
 export function AfterBookingQuestions() {
   const params = useSearchParams();
@@ -42,6 +43,14 @@ function Questions({ bookingId, categoryId }: { bookingId: string; categoryId: s
       cancelled = true;
     };
   }, [bookingId]);
+
+  // My Bookings' "Answer now" links to `#health-questions`, which the browser
+  // cannot scroll to by itself: the section is not there until it has loaded.
+  const ready = due && Boolean(questions?.length);
+  useEffect(() => {
+    const section = document.getElementById('health-questions');
+    if (ready && section && window.location.hash === '#health-questions') return stayAt(section);
+  }, [ready]);
 
   if (!due || state === 'skipped') return null;
 
@@ -86,7 +95,7 @@ function Questions({ bookingId, categoryId }: { bookingId: string; categoryId: s
   };
 
   return (
-    <section className="hfq-panel hfq-after">
+    <section className="hfq-panel hfq-after" id="health-questions">
       <h3>A few more health questions</h3>
       <p className="hfq-note">These help your trainer prepare for your session.</p>
       <QuestionForm

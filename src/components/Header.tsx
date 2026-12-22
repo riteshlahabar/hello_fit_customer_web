@@ -17,8 +17,9 @@ import { Brand } from './Brand';
  * pages drew six (Home / Find a Trainer / Categories / How It Works / About /
  * Contact). Clicking Home therefore landed you on a header missing half its
  * items, with Categories renamed. Client's call, 13 Nov 2026: one menu,
- * "Explore Fitness" as the wording, and Contact pointing at the real
- * /support-tickets page rather than the demo's dead #footer anchor.
+ * "Explore Fitness" as the wording (renamed "Explore Services" by the client,
+ * 22-12-2026), and Contact pointing at the real /support-tickets page rather
+ * than the demo's dead #footer anchor.
  *
  * `page` links navigate; the rest scroll to a section of the homepage.
  * Those section IDs exist only here, so off the homepage they did nothing at
@@ -30,11 +31,11 @@ import { Brand } from './Brand';
  * desktop designs the client supplied that day — `/how-it-works` and
  * `/about-us`. They were `#how` and `#about-hellofit`, bands of the homepage
  * reached by scrolling; the homepage bands stay where they are, the menu just
- * no longer points at them. Only `Explore Fitness` is still a section link.
+ * no longer points at them. Only `Explore Services` is still a section link.
  */
 const links = [
   { href: '/', label: 'Home', page: true },
-  { href: '#categories', label: 'Explore Fitness', page: false },
+  { href: '#categories', label: 'Explore Services', page: false },
   { href: '/packages', label: 'Packages', page: true },
   { href: '/find-a-trainer', label: 'Find a Trainer', page: true },
   { href: '/how-it-works', label: 'How It Works', page: true },

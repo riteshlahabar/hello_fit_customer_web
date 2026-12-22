@@ -9,19 +9,22 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { QuestionForm } from '@/components/questionnaire/QuestionForm';
 import { useQuestions } from '@/components/questionnaire/useQuestions';
-import { toAnswers, type AnswerValues } from '@/lib/answer-rules';
+import { previousValues, toAnswers, type AnswerValues } from '@/lib/answer-rules';
 import { getBookingDetail } from '@/lib/booking';
 import { submitAfterBooking } from '@/lib/questionnaire';
 
 export function AfterBookingQuestions() {
   const params = useSearchParams();
   const bookingId = params.get('booking') ?? '';
+  const categoryId = params.get('category') ?? '';
 
-  return bookingId && params.get('category') ? <Questions bookingId={bookingId} /> : null;
+  return bookingId && categoryId ? (
+    <Questions bookingId={bookingId} categoryId={categoryId} />
+  ) : null;
 }
 
-function Questions({ bookingId }: { bookingId: string }) {
-  const { questions, error, retry } = useQuestions('AFTER_BOOKING');
+function Questions({ bookingId, categoryId }: { bookingId: string; categoryId: string }) {
+  const { questions, error, retry } = useQuestions('AFTER_BOOKING', categoryId);
   const [due, setDue] = useState(false);
   const [state, setState] = useState<'asking' | 'saving' | 'saved' | 'skipped'>('asking');
   const [problem, setProblem] = useState<string | null>(null);
@@ -88,6 +91,7 @@ function Questions({ bookingId }: { bookingId: string }) {
       <p className="hfq-note">These help your trainer prepare for your session.</p>
       <QuestionForm
         questions={questions}
+        initialValues={previousValues(questions)}
         submitLabel="Save my answers"
         busy={state === 'saving'}
         onSubmit={(values) => void save(values)}

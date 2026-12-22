@@ -5,7 +5,13 @@
 import { useEffect } from 'react';
 import { QuestionForm } from '@/components/questionnaire/QuestionForm';
 import { useQuestions } from '@/components/questionnaire/useQuestions';
-import { allowedTiers, restricting, toAnswers, type AnswerValues } from '@/lib/answer-rules';
+import {
+  allowedTiers,
+  previousValues,
+  restricting,
+  toAnswers,
+  type AnswerValues,
+} from '@/lib/answer-rules';
 import { holdAnswers, type HeldAnswers } from '@/lib/booking-answers';
 
 export function BeforeTrainerStep({
@@ -22,7 +28,7 @@ export function BeforeTrainerStep({
   onCancel?: () => void;
   onDone: () => void;
 }) {
-  const { questions, error, retry } = useQuestions('BEFORE_TRAINER');
+  const { questions, error, retry } = useQuestions('BEFORE_TRAINER', categoryId);
 
   // The administrator has switched every question off: nothing to ask, and
   // an empty set is a complete one.
@@ -67,7 +73,7 @@ export function BeforeTrainerStep({
       </p>
       <QuestionForm
         questions={questions}
-        initialValues={held?.values}
+        initialValues={held?.values ?? previousValues(questions)}
         submitLabel="Show my services"
         onSubmit={save}
         secondary={

@@ -6,6 +6,15 @@
 
 export type AnswerType = 'YES_NO' | 'YES_NO_DETAILS' | 'TEXT' | 'MULTI_CHOICE';
 
+/** What the customer answered the last time they booked in the category. */
+export interface PreviousAnswer {
+  /** `Yes` / `No`, or TEXT's answer. */
+  answer: string;
+  /** MULTI_CHOICE's options, null on every other type. */
+  choices: string[] | null;
+  details: string | null;
+}
+
 /** One row of `GET /app/questions?stage=`. */
 export interface Question {
   id: string;
@@ -14,6 +23,8 @@ export interface Question {
   options: string[];
   /** Trainer tiers a "Yes" narrows to. Empty = the question restricts nobody. */
   allowedExperienceOptions: string[];
+  /** Null on a first booking, and when the old answer no longer fits. */
+  previousAnswer?: PreviousAnswer | null;
 }
 
 /** One element of `answers: [...]` — `AnswerDto` on the server. */
@@ -35,6 +46,25 @@ export interface AnswerValue {
 export type AnswerValues = Record<string, AnswerValue>;
 
 export const BLANK: AnswerValue = { text: '', picked: [] };
+
+/**
+ * What the form opens with: the previous answers, for the customer to check
+ * and edit. A question without one stays blank and must be answered.
+ */
+export function previousValues(questions: Question[]): AnswerValues {
+  const values: AnswerValues = {};
+  for (const { id, answerType, previousAnswer: previous } of questions) {
+    if (!previous) continue;
+    const { answer, choices, details } = previous;
+
+    if (answerType === 'MULTI_CHOICE') values[id] = { text: '', picked: choices ?? [] };
+    else if (answerType === 'TEXT') values[id] = { text: answer, picked: [] };
+    else if (answer === 'Yes' || answer === 'No') {
+      values[id] = { choice: answer, text: details ?? '', picked: [] };
+    }
+  }
+  return values;
+}
 
 const isNone = (option: string) => option.trim().toLowerCase().startsWith('none');
 

@@ -6,8 +6,9 @@ import type { ApiService } from './catalog';
 import { searchProviders } from './providers';
 
 /**
- * A service carries no tier field; the administrator names it
- * "Yoga – Premium Trainer". Keys are the API's `experienceOption` values.
+ * A service carries no tier field; the administrator may name one in it
+ * ("Yoga – Premium Trainer") or not ("Yoga – Single"). Keys are the API's
+ * `experienceOption` values.
  */
 const TIER_WORD: Record<string, string> = {
   PT_UPTO_2Y: 'basic',
@@ -16,17 +17,22 @@ const TIER_WORD: Record<string, string> = {
   PT_SP_3Y_PLUS: 'elite',
 };
 
-/** A name with no tier word is not tiered, so a restricting answer hides it. */
+/**
+ * Whether the name fits the allowed tiers. A name with no tier word is not
+ * tiered, so it always does — its trainers decide, in `matchServices`.
+ */
 function inTiers(name: string, tiers: string[]): boolean {
   const words = name.toLowerCase().split(/[^a-z]+/);
+  if (!Object.values(TIER_WORD).some((word) => words.includes(word))) return true;
   return tiers.some((tier) => words.includes(TIER_WORD[tier]));
 }
 
 /**
  * With no restricting answer, every service. Otherwise those of an allowed
- * tier that at least one allowed trainer offers, so a service shown here
- * never opens an empty trainer list. A failed search keeps its service: the
- * trainer page reports the fault, rather than a service silently vanishing.
+ * tier or of no tier that at least one allowed trainer offers, so a service
+ * shown here never opens an empty trainer list. A failed search keeps its
+ * service: the trainer page reports the fault, rather than a service silently
+ * vanishing.
  */
 export async function matchServices(
   services: ApiService[],
@@ -35,9 +41,9 @@ export async function matchServices(
   const { tiers, restrictIds } = held;
   if (tiers === null) return services;
 
-  const tiered = services.filter((service) => inTiers(service.name, tiers));
+  const fitting = services.filter((service) => inTiers(service.name, tiers));
   const offered = await Promise.all(
-    tiered.map(async (service) => {
+    fitting.map(async (service) => {
       const found = await searchProviders({
         serviceId: service.id,
         questionIds: restrictIds,
@@ -46,5 +52,5 @@ export async function matchServices(
       return Boolean(found.error) || found.rows.length > 0;
     }),
   );
-  return tiered.filter((_, index) => offered[index]);
+  return fitting.filter((_, index) => offered[index]);
 }

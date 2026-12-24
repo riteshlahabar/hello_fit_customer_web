@@ -131,7 +131,7 @@
 [data-hf-page="session-details"] .bottom-actions .btn {min-width:100%}
 }
 
-/* The code the trainer asks for at the end (client, 15-12-2026). */
+/* The Start OTP or End OTP the trainer asks for (client, 24-12-2026). */
 [data-hf-page="session-details"] .session-codes {border-color:var(--orange);background:#fff8f2}
 [data-hf-page="session-details"] .session-codes h2 {margin:0}
 [data-hf-page="session-details"] .session-code {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:14px}

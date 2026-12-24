@@ -36,7 +36,7 @@ export function PolicyPage({
   sections: string[];
 }) {
   return (
-    <main className="container" style={{ padding: '40px 20px 60px', maxWidth: '860px' }}>
+    <main className="container" style={{ padding: '40px 20px 60px', maxWidth: '860px', margin: '0 auto' }}>
       <div className="breadcrumb" style={{ marginBottom: '14px' }}>
         <Link href="/">Home</Link> / <span>{title}</span>
       </div>

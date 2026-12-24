@@ -1,7 +1,5 @@
 // Live bookings, mapped into the `Booking` shape `src/data/bookings.ts`
-// already defines — so `BookingList` and the session-details page render
-// unchanged. `bookings.ts` itself said this was the plan: "swap the import
-// for a fetch".
+// already defines — so `BookingList` renders unchanged.
 //
 // The API is session-shaped and the design is booking-shaped, so two things
 // are derived here rather than read:
@@ -38,6 +36,7 @@ interface ApiBooking {
   type: string;
   payable: string;
   paymentStatus: string;
+  invoices?: { id: string }[];
   createdAt: string;
   service?: { id: string; name: string; durationMin: number; categoryId: string } | null;
   afterBookingDue?: boolean;
@@ -161,6 +160,7 @@ function toBooking(row: ApiBooking, until: ShownUntil): Booking {
     sessionCounts: countSessions(row.sessions),
     sessionStatus: shown?.status,
     payment: row.paymentStatus === 'PAID' ? 'Paid' : row.paymentStatus === 'REFUNDED' ? 'Refunded' : 'Unpaid',
+    hasReceipt: Boolean(row.invoices?.length),
     emoji: emojiFor(service),
   };
 }

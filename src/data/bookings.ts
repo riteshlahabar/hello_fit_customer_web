@@ -55,6 +55,8 @@ export type Booking = {
   /** The shown session's own API status. Absent on the static rows below. */
   sessionStatus?: string;
   payment: string;
+  /** An invoice was raised for it. Absent on the static rows below. */
+  hasReceipt?: boolean;
   emoji: string;
 };
 

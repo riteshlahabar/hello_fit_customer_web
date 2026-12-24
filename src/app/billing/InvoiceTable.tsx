@@ -15,6 +15,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ReceiptButton } from '@/components/ReceiptButton';
 import {
   listInvoices,
   rupees,
@@ -139,20 +140,17 @@ export function InvoiceTable() {
                   <span className="status paid">Paid</span>
                 </td>
                 <td>
-                  {row.pdfUrl ? (
-                    <a
-                      className="receipt"
-                      href={row.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View
-                    </a>
-                  ) : (
-                    <Link className="receipt" href={`/session-details?id=${row.bookingId}`}>
-                      Booking
-                    </Link>
-                  )}
+                  <ReceiptButton
+                    className="receipt"
+                    action="download"
+                    bookingId={row.bookingId}
+                    label={`Download receipt ${row.invoiceNo}`}
+                  >
+                    Download
+                  </ReceiptButton>{' '}
+                  <Link className="receipt" href={`/session-details?booking=${row.bookingId}`}>
+                    Booking
+                  </Link>
                 </td>
               </tr>
             ))}

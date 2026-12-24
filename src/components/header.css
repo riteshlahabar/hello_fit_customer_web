@@ -1,0 +1,18 @@
+/* Ours, on top of the client's nav rules in (site)/site.css.
+ *
+ * "Become a Partner" is desktop-only (client, 24-12-2026). Below 1024px the row has no
+ * room for an eighth item, and from 700px down the same element is the mobile menu. */
+
+@media(max-width:1023px) {
+  [data-hf-page="home"] .nav-links a.desktop-only {display:none}
+}
+
+/* Eight items plus Log in / Get Started fill the full 1180px row, so on narrower
+ * desktops the spacing gives way instead of the labels wrapping. */
+@media(min-width:1024px) and (max-width:1239px) {
+  [data-hf-page="home"] .container.nav {width:min(1180px,calc(100% - 24px));gap:12px}
+  [data-hf-page="home"] .nav .nav-links {gap:clamp(9px,calc((100vw - 957px) / 7),30px);white-space:nowrap}
+  [data-hf-page="home"] .nav .nav-actions {gap:6px;white-space:nowrap}
+  [data-hf-page="home"] .nav .btn-ghost {padding-inline:6px}
+  [data-hf-page="home"] .nav .btn-primary {padding-inline:14px}
+}

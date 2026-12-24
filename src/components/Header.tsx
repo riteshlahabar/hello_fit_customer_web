@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useIdentity } from '@/lib/identity';
 import { AvatarMenu } from './AvatarMenu';
 import { Brand } from './Brand';
+import './header.css';
 
 /**
  * The one marketing menu, identical here and on the four converted pages that
@@ -32,8 +33,11 @@ import { Brand } from './Brand';
  * `/about-us`. They were `#how` and `#about-hellofit`, bands of the homepage
  * reached by scrolling; the homepage bands stay where they are, the menu just
  * no longer points at them. Only `Explore Services` is still a section link.
+ *
+ * **Become a Partner is desktop-only** (client, 24-12-2026): the same element is
+ * the ☰ menu on a phone, so `header.css` hides `desktopOnly` below 1024px.
  */
-const links = [
+const links: { href: string; label: string; page: boolean; desktopOnly?: boolean }[] = [
   { href: '/', label: 'Home', page: true },
   { href: '#categories', label: 'Explore Services', page: false },
   { href: '/packages', label: 'Packages', page: true },
@@ -41,6 +45,7 @@ const links = [
   { href: '/how-it-works', label: 'How It Works', page: true },
   { href: '/about-us', label: 'About Us', page: true },
   { href: '/support-tickets', label: 'Contact', page: true },
+  { href: '/become-a-partner', label: 'Become a Partner', page: true, desktopOnly: true },
 ];
 
 export function Header() {
@@ -60,7 +65,12 @@ export function Header() {
         <nav className={open ? 'nav-links open' : 'nav-links'} id="navLinks">
           {links.map((link) =>
             link.page ? (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={link.desktopOnly ? 'desktop-only' : undefined}
+                onClick={() => setOpen(false)}
+              >
                 {link.label}
               </Link>
             ) : (

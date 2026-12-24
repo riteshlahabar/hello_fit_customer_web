@@ -8,8 +8,8 @@
 // buttons are the part with the rules worth reading on their own.
 //
 // Three now go somewhere real — View details to `/session-details`, View
-// receipt to `/billing`, Book again to `/booking` with the same service and
-// trainer preselected. **Reschedule and Cancel are deliberately still
+// receipt to that booking's own PDF (24-12-2026), Book again to `/booking`
+// with the same service and trainer preselected. **Reschedule and Cancel are deliberately still
 // inert**: cancelling computes a refund against the slab in `app_settings`,
 // so it moves money, and the client's design has no confirmation step for
 // either. A one-click cancel behind no confirmation is worse than a button
@@ -17,6 +17,7 @@
 
 import Link from 'next/link';
 import { money, type Booking } from '@/data/bookings';
+import { ReceiptButton } from './ReceiptButton';
 import { useToast } from './Toast';
 
 /**
@@ -87,9 +88,13 @@ export function BookingActions({ b }: { b: Booking }) {
         </>
       ) : (
         <>
-          <Link className="btn btn-light" href="/billing">
-            View receipt
-          </Link>
+          {/* No invoice (never paid, or paid outside the gateway) means
+              no receipt to open, so no button. */}
+          {b.bookingId && b.hasReceipt && (
+            <ReceiptButton className="btn btn-light" action="view" bookingId={b.bookingId}>
+              View receipt
+            </ReceiptButton>
+          )}
           {b.status === 'completed' && (
             <Link
               className="btn btn-primary"

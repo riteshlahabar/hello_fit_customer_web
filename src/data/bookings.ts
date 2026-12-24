@@ -47,6 +47,8 @@ export type Booking = {
   price: number;
   status: BookingStatus;
   payment: string;
+  /** An invoice was raised for it. Absent on the static rows below. */
+  hasReceipt?: boolean;
   emoji: string;
 };
 

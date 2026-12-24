@@ -1,0 +1,87 @@
+/* The confirmation page's layout, approved by the client 24-12-2026.
+ * Wide: the booking card on the left, the questions on the right, the next
+ * steps below. Narrow: the message, the questions, the booking, the next steps.
+ * Without questions (`.ask`) the booking card stands alone, centred. */
+
+[data-hf-page="booking-confirmed"] :focus-visible {outline:2px solid var(--orange);outline-offset:2px}
+[data-hf-page="booking-confirmed"] .container {width:min(1180px,calc(100% - 44px));margin:auto}
+[data-hf-page="booking-confirmed"] .hero {padding:36px 0 70px;background:radial-gradient(ellipse at 50% 0%,#f7d8c9 0,transparent 55%)}
+[data-hf-page="booking-confirmed"] .crumb {font-size:12px;color:var(--muted);margin-bottom:20px}
+[data-hf-page="booking-confirmed"] .crumb a {text-decoration:underline;text-underline-offset:3px}
+[data-hf-page="booking-confirmed"] .cols {display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:28px}
+[data-hf-page="booking-confirmed"] .cols:has(.ask) {grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:auto 1fr}
+
+/* `--card-h` is measured in Confirmed.tsx. A card taller than the window sticks
+ * by its bottom edge instead of its top, so all of it can be scrolled to. */
+[data-hf-page="booking-confirmed"] .success-card {background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+[data-hf-page="booking-confirmed"] .cols:has(.ask) .success-card {position:sticky;top:min(100px,calc(100vh - var(--card-h,0px) - 16px))}
+[data-hf-page="booking-confirmed"] .success-top {padding:24px 26px 18px;background:linear-gradient(180deg,#fffaf5,#fff)}
+[data-hf-page="booking-confirmed"] .success-row {display:flex;align-items:center;gap:14px}
+[data-hf-page="booking-confirmed"] .checkmark {width:58px;height:58px;flex:none;border-radius:50%;background:#e7f5e8;color:#238447;display:grid;place-items:center;border:5px solid #f2faf1}
+[data-hf-page="booking-confirmed"] .checkmark svg {width:25px;height:25px}
+[data-hf-page="booking-confirmed"] .eyebrow {color:#c93220;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
+[data-hf-page="booking-confirmed"] .success-top h1 {font:400 34px/1.08 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.015em;margin:3px 0 0}
+[data-hf-page="booking-confirmed"] .success-top p {color:var(--muted);margin:12px 0 0;font-size:13px;line-height:1.55}
+[data-hf-page="booking-confirmed"] .ref-pill {display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;margin-top:12px;background:var(--ivory);border:1px dashed #d9c8b6;border-radius:12px;padding:3px 14px;font-size:12px}
+[data-hf-page="booking-confirmed"] .ref-pill strong {font-size:13px;letter-spacing:.05em}
+[data-hf-page="booking-confirmed"] .ref-pill button {border:0;background:none;color:#c93220;font-size:12px;font-weight:800;min-height:36px;margin-left:auto;padding:0}
+
+[data-hf-page="booking-confirmed"] .card-body {padding:0 26px 22px}
+[data-hf-page="booking-confirmed"] .card-body:first-child {padding-top:12px}
+[data-hf-page="booking-confirmed"] .notice {display:flex;gap:11px;background:#f0f8ef;border:1px solid #d9ead6;border-radius:13px;padding:10px 14px;color:#285b34;font-size:12px;line-height:1.5}
+[data-hf-page="booking-confirmed"] .notice .symbol {font-size:17px;line-height:1.1}
+[data-hf-page="booking-confirmed"] .notice strong {display:block}
+[data-hf-page="booking-confirmed"] .notice p {margin:0}
+[data-hf-page="booking-confirmed"] .section-title {font-size:13px;font-weight:800;margin:14px 0 8px}
+[data-hf-page="booking-confirmed"] .details {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[data-hf-page="booking-confirmed"] .detail {min-width:0;border:1px solid var(--line);border-radius:13px;padding:9px 12px;background:#fffdfa;line-height:1.45}
+[data-hf-page="booking-confirmed"] .detail .label {font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+[data-hf-page="booking-confirmed"] .detail .value {font-size:13px;font-weight:700;overflow-wrap:anywhere}
+[data-hf-page="booking-confirmed"] .detail .sub {font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+[data-hf-page="booking-confirmed"] .trainer-row {display:flex;align-items:center;gap:9px;margin-top:2px}
+[data-hf-page="booking-confirmed"] .trainer-row > div {min-width:0}
+[data-hf-page="booking-confirmed"] .avatar {width:36px;height:36px;flex:none;border-radius:11px;background:linear-gradient(135deg,#f0c4af,#d6b5a0);display:grid;place-items:center;font-size:13px;font-weight:800;color:#783b2b}
+[data-hf-page="booking-confirmed"] .price-row {display:flex;justify-content:space-between;gap:14px;padding:2px 0;color:var(--muted);font-size:12.5px}
+[data-hf-page="booking-confirmed"] .price-row .amount {color:var(--ink);font-weight:700}
+[data-hf-page="booking-confirmed"] .price-row.total {border-top:1px solid var(--line);margin-top:5px;padding-top:6px;color:var(--ink);font-weight:800;font-size:15px;align-items:center}
+[data-hf-page="booking-confirmed"] .payment-badge {display:inline-block;border-radius:99px;background:#f1eee8;padding:2px 9px;font-size:11px;font-weight:700;margin-left:4px}
+[data-hf-page="booking-confirmed"] .actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+[data-hf-page="booking-confirmed"] .btn {display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--orange);border-radius:999px;background:var(--orange);color:#fff;min-height:42px;padding:0 14px;font-weight:700;font-size:12px;flex:1 1 100%;transition:.2s}
+[data-hf-page="booking-confirmed"] .btn.outline {background:none;color:var(--ink);border-color:var(--line);flex:1 1 130px;white-space:nowrap}
+[data-hf-page="booking-confirmed"] .help {text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}
+[data-hf-page="booking-confirmed"] .help a {color:#c93220;font-weight:700}
+
+[data-hf-page="booking-confirmed"] .next-steps {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+[data-hf-page="booking-confirmed"] .step {background:#fffaf5;border:1px solid var(--line);border-radius:15px;padding:18px}
+[data-hf-page="booking-confirmed"] .step .n {width:28px;height:28px;background:var(--ink);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;margin-bottom:10px}
+[data-hf-page="booking-confirmed"] .step strong {display:block;font-size:14px}
+[data-hf-page="booking-confirmed"] .step p {margin:3px 0 0;color:var(--muted);font-size:13px}
+
+/* A short panel (thank you, could not load) leaves room under it for the steps. */
+@media(min-width:861px) {
+[data-hf-page="booking-confirmed"] .cols:has(.ask.brief) .side {grid-row:1/3}
+[data-hf-page="booking-confirmed"] .cols:has(.ask.brief) .next-steps {grid-column:2;grid-template-columns:1fr;align-content:start}
+[data-hf-page="booking-confirmed"] .cols:has(.ask.brief) .step {display:grid;grid-template-columns:28px 1fr;column-gap:16px}
+[data-hf-page="booking-confirmed"] .cols:has(.ask.brief) .step .n {grid-row:1/3;margin:0}
+}
+@media(max-width:860px) {
+[data-hf-page="booking-confirmed"] .container {width:calc(100% - 26px)}
+[data-hf-page="booking-confirmed"] .hero {padding:14px 0 44px}
+[data-hf-page="booking-confirmed"] .crumb {margin-bottom:10px}
+[data-hf-page="booking-confirmed"] .cols, [data-hf-page="booking-confirmed"] .cols:has(.ask) {grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}
+[data-hf-page="booking-confirmed"] .side, [data-hf-page="booking-confirmed"] .success-card {display:contents}
+[data-hf-page="booking-confirmed"] .success-top, [data-hf-page="booking-confirmed"] .card-body {border:1px solid var(--line);border-radius:22px;background:#fff}
+[data-hf-page="booking-confirmed"] .success-top {order:1;padding:14px 16px}
+[data-hf-page="booking-confirmed"] .ask {order:2}
+[data-hf-page="booking-confirmed"] .card-body, [data-hf-page="booking-confirmed"] .card-body:first-child {order:3;padding:16px}
+[data-hf-page="booking-confirmed"] .card-body > .section-title:first-child {margin-top:0}
+[data-hf-page="booking-confirmed"] .next-steps {order:4;grid-template-columns:minmax(0,1fr)}
+[data-hf-page="booking-confirmed"] .checkmark {width:48px;height:48px;border-width:4px}
+[data-hf-page="booking-confirmed"] .success-top h1 {font-size:29px}
+[data-hf-page="booking-confirmed"] .success-top p {margin-top:8px}
+[data-hf-page="booking-confirmed"] .ref-pill {margin-top:9px}
+}
+/* On paper the booking follows its own message, before the questions. */
+@media print {
+[data-hf-page="booking-confirmed"] .card-body, [data-hf-page="booking-confirmed"] .card-body:first-child {order:1}
+}

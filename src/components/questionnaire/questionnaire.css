@@ -25,4 +25,3 @@
 .hfq-submit {border:1px solid var(--orange);background:var(--orange);color:#fff}
 .hfq-submit:disabled {opacity:.6;cursor:default}
 .hfq-plain {border:1px solid var(--line);background:#fff;color:var(--ink)}
-.hfq-after {margin:22px auto 0;scroll-margin-top:100px}

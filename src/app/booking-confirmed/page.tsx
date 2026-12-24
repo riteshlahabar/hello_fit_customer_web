@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { AfterBookingQuestions } from './AfterBookingQuestions';
 import { Confirmed } from './Confirmed';
 import './page.css';
+import './layout.css';
 
 /**
  * Converted from the demo's hellofit-booking-confirmed.html.
@@ -27,8 +28,8 @@ export default function BookingConfirmedPage() {
       <main className="hero">
         <div className="container">
           <div className="crumb"><Link href="/">Home</Link>  /  Booking confirmation</div>
-          <div className="success-wrap">
-            <Suspense fallback={<section className="success-card"><div className="card-body"><div className="section-title">Loading…</div></div></section>}>
+          <div className="cols">
+            <Suspense fallback={<div className="side"><section className="success-card"><div className="card-body"><div className="section-title">Loading…</div></div></section></div>}>
               <Confirmed />
             </Suspense>
             <Suspense fallback={null}>

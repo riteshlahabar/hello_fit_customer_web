@@ -19,6 +19,7 @@ export function QuestionForm({
   initialValues = {},
   submitLabel,
   busy = false,
+  onChange,
   onSubmit,
   secondary,
 }: {
@@ -26,6 +27,8 @@ export function QuestionForm({
   initialValues?: AnswerValues;
   submitLabel: string;
   busy?: boolean;
+  /** Every edit, for a page that shows how far the customer has got. */
+  onChange?: (values: AnswerValues) => void;
   /** Called only when every question is answered. */
   onSubmit: (values: AnswerValues) => void;
   /** A second button beside submit — Skip, or Cancel. */
@@ -35,7 +38,9 @@ export function QuestionForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const change = (id: string, value: AnswerValue) => {
-    setValues((current) => ({ ...current, [id]: value }));
+    const next = { ...values, [id]: value };
+    setValues(next);
+    onChange?.(next);
     // Answering a question clears its own message and no other.
     setErrors((current) => {
       const rest = { ...current };

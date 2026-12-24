@@ -1,0 +1,5 @@
+/* Ours, on top of the client's search panel in (site)/site.css: the line under
+ * a field that could not be matched. The design has no error state here. */
+
+[data-hf-page="home"] .search-error {display:block;margin-top:5px;color:#a52c1d;font-size:11px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+[data-hf-page="home"] .search-field.invalid {box-shadow:inset 0 0 0 1px #a52c1d;border-radius:12px}

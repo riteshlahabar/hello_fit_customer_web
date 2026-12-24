@@ -13,16 +13,21 @@
 // nothing left to do by the time it is clicked.
 
 import type { ProviderFilters } from '@/lib/providers';
+import type { Place } from '@/lib/places';
+import { PlaceSelect } from './PlaceSelect';
+import { ServiceSelect } from './ServiceSelect';
 import type { FilterOption } from './TrainerFilters';
 
 interface Props {
   filters: ProviderFilters;
   categories: FilterOption[];
-  cities: FilterOption[];
+  places: Place[];
+  /** Offered beside the categories, except while booking one service. */
+  services?: FilterOption[];
   onChange: (next: ProviderFilters) => void;
 }
 
-export function TrainerSearchPanel({ filters, categories, cities, onChange }: Props) {
+export function TrainerSearchPanel({ filters, categories, places, services, onChange }: Props) {
   return (
     <form
       className="search-panel"
@@ -40,45 +45,22 @@ export function TrainerSearchPanel({ filters, categories, cities, onChange }: Pr
 
       <label className="field">
         <span className="sym">⌖</span>
-        <select
-          aria-label="City"
-          value={filters.cityId ?? ''}
-          onChange={(e) =>
-            onChange({ ...filters, cityId: e.target.value || undefined, page: 1 })
-          }
-        >
-          <option value="">All locations</option>
-          {cities.map((city) => (
-            <option key={city.id} value={city.id}>
-              {city.name}
-            </option>
-          ))}
-        </select>
+        <PlaceSelect
+          label="City or area"
+          filters={filters}
+          places={places}
+          onChange={onChange}
+        />
       </label>
 
       <label className="field">
         <span className="sym">✳</span>
-        <select
-          aria-label="Category"
-          // The sidebar allows several categories; this picker is one. It shows
-          // the single selection and clears the rest, which is what someone
-          // choosing from a one-value dropdown expects.
-          value={filters.categoryId?.length === 1 ? filters.categoryId[0] : ''}
-          onChange={(e) =>
-            onChange({
-              ...filters,
-              categoryId: e.target.value ? [e.target.value] : undefined,
-              page: 1,
-            })
-          }
-        >
-          <option value="">All categories</option>
-          {categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
+        <ServiceSelect
+          filters={filters}
+          categories={categories}
+          services={services}
+          onChange={onChange}
+        />
       </label>
 
       <button className="btn primary" type="submit">

@@ -9,6 +9,7 @@ import { getApiCategories, getCategories, getServices } from '@/lib/catalog';
 import { packagesHref } from '@/lib/category-flow';
 import { getHomeBanner } from '@/lib/content';
 import { getHomeReviews } from '@/lib/home-reviews';
+import { listPlaces } from '@/lib/places';
 import { topProviders } from '@/lib/providers';
 
 // Server component: the category grid is fetched before render, so the
@@ -24,7 +25,8 @@ export default async function Home() {
   // three invented people until 13 Nov 2026 (Phase 5).
   // `banner` is the hero copy the admin panel edits (PDF 6.11, 02-12-2026);
   // it falls back to `data/home.ts` so a content outage cannot blank the page.
-  const [categories, searchCategories, services, featured, banner, reviews] =
+  // `places` is what the search box's "Where?" suggests and accepts.
+  const [categories, searchCategories, services, featured, banner, reviews, places] =
     await Promise.all([
       getCategories(),
       getApiCategories(),
@@ -32,6 +34,7 @@ export default async function Home() {
       topProviders(3),
       getHomeBanner(),
       getHomeReviews(),
+      listPlaces(),
     ]);
 
   return (
@@ -41,7 +44,7 @@ export default async function Home() {
           PDF 6.11). The search panel below it is not, and is unchanged. */}
       <section className="hero hero-banner">
         <HeroBanner banner={banner} />
-        <HeroSearch categories={searchCategories} services={services} />
+        <HeroSearch categories={searchCategories} services={services} places={places} />
       </section>
 
       {/* Trust strip ---------------------------------------------------------- */}

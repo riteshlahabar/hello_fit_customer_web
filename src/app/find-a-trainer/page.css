@@ -102,7 +102,7 @@
 [data-hf-page="find-a-trainer"] .price {font-size:15px;font-weight:700}
 [data-hf-page="find-a-trainer"] .price small {font-size:9px;font-weight:400;color:var(--muted)}
 [data-hf-page="find-a-trainer"] .card-bottom .btn {padding:9px 12px;font-size:10px}
-[data-hf-page="find-a-trainer"] .empty {display:none;grid-column:1/-1;text-align:center;background:white;border:1px dashed var(--taupe);padding:35px;border-radius:16px;color:var(--muted)}
+[data-hf-page="find-a-trainer"] .empty {grid-column:1/-1;text-align:center;background:white;border:1px dashed var(--taupe);padding:35px;border-radius:16px;color:var(--muted)}
 [data-hf-page="find-a-trainer"] .pagination {display:flex;justify-content:center;align-items:center;gap:7px;padding:25px 0 45px}
 [data-hf-page="find-a-trainer"] .pagination button {width:34px;height:34px;border:1px solid var(--line);background:white;border-radius:9px;font-size:10px}
 [data-hf-page="find-a-trainer"] .pagination button.active, [data-hf-page="find-a-trainer"] .pagination button:hover {background:var(--orange);color:white;border-color:var(--orange)}

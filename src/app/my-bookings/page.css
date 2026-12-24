@@ -64,7 +64,7 @@
 [data-hf-page="my-bookings"] .price {font-size:25px;font-weight:800;letter-spacing:-.8px}
 [data-hf-page="my-bookings"] .ref {color:#8b857e;font-size:10px;margin-bottom:4px}
 [data-hf-page="my-bookings"] .booking-side .btn {font-size:12px;padding:10px}
-[data-hf-page="my-bookings"] .empty {display:none;background:white;border:1px dashed #e1d3c5;border-radius:18px;padding:48px 20px;text-align:center}
+[data-hf-page="my-bookings"] .empty {background:white;border:1px dashed #e1d3c5;border-radius:18px;padding:48px 20px;text-align:center}
 [data-hf-page="my-bookings"] .empty .big {font-size:38px}
 [data-hf-page="my-bookings"] .empty h3 {margin:10px 0 5px}
 [data-hf-page="my-bookings"] .empty p {color:var(--muted)}

@@ -151,9 +151,9 @@ export function NoticeList() {
         <div className="empty" id="empty">Loading your notifications…</div>
       )}
       {error && <div className="empty" id="empty">{error}</div>}
-      {notices !== null && shown.length === 0 && (
+      {notices !== null && !error && shown.length === 0 && (
         <div className="empty" id="empty">
-          <strong>You&apos;re all caught up!</strong>
+          <strong>{unread === 0 ? "You're all caught up!" : 'Nothing here yet'}</strong>
           {rows.length === 0 ? 'Booking and payment updates will appear here.' : 'No notifications match this view.'}
         </div>
       )}

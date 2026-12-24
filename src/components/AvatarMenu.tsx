@@ -69,7 +69,10 @@ const ACCOUNT_LINKS: string[][] = [
   ['/dashboard', 'Dashboard'],
   ['/my-bookings', 'My Bookings'],
   ['/saved-trainers', 'Saved Trainers'],
-  ['/goals', 'Fitness Goals'],
+  // Hidden on the client's word, 24-12-2026: the page shows sample data only.
+  // To bring it back, restore this link here and in AccountSidebar.tsx, and
+  // rename `src/app/_goals` to `src/app/goals`.
+  // ['/goals', 'Fitness Goals'],
   ['/profile', 'My Profile'],
   ['/notifications', 'Notifications'],
   ['/billing', 'Billing History'],

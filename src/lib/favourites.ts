@@ -17,21 +17,28 @@ export interface SavedTrainer extends ProviderCard {
   savedAt: string;
 }
 
-/** Null when signed out — the page shows its sign-in prompt, not an error. */
-export async function listSaved(): Promise<SavedTrainer[] | null> {
+/** Signed out and failed are two different things to tell the customer. */
+export type SavedList =
+  | { state: 'ready'; rows: SavedTrainer[] }
+  | { state: 'signed-out' }
+  | { state: 'failed' };
+
+export async function listSaved(): Promise<SavedList> {
   const token = tokenStore.access;
-  if (!token) return null;
+  if (!token) return { state: 'signed-out' };
 
   const result = await apiGetResult<SavedTrainer[]>('/favourites', {
     token,
     revalidate: 0,
   });
 
-  return result.ok ? (result.data ?? []) : [];
+  return result.ok
+    ? { state: 'ready', rows: result.data ?? [] }
+    : { state: 'failed' };
 }
 
-/** The ids, so a search result can draw its heart already filled. */
-export async function savedIds(): Promise<string[]> {
+/** The ids, for `saved-store.ts` to fill the hearts. Null when the read failed. */
+export async function savedIds(): Promise<string[] | null> {
   const token = tokenStore.access;
   if (!token) return [];
 
@@ -40,7 +47,7 @@ export async function savedIds(): Promise<string[]> {
     revalidate: 0,
   });
 
-  return result.ok ? (result.data ?? []) : [];
+  return result.ok ? (result.data ?? []) : null;
 }
 
 /**

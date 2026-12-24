@@ -16,54 +16,24 @@
 //     profile is a real page and the name links to it.
 //   * **No emoji portrait.** The API has a photo URL or nothing; the initial
 //     stands in. Picking an emoji per trainer would be inventing a field.
-//   * **No "● Available for booking".** Availability is a slot-grid question
-//     and this endpoint does not answer it. Claiming it would be a guess the
-//     customer acts on.
+//   * **No "● Available for booking" on the card.** This endpoint does not
+//     answer it; the tab of that name asks the slot grid.
 
-import { useState } from 'react';
 import Link from 'next/link';
 import type { SavedTrainer } from '@/lib/favourites';
 import { SaveHeart } from '@/components/trainers/SaveHeart';
-
-const rupees = (value: number) => `₹${Math.round(value).toLocaleString('en-IN')}`;
+import { rupees } from './money';
 
 const initial = (name: string) => name.trim().charAt(0).toUpperCase() || '♡';
 
 export function SavedList({
-  initialRows,
-  signedIn,
+  rows,
+  onRemoved,
 }: {
-  initialRows: SavedTrainer[];
-  signedIn: boolean;
+  rows: SavedTrainer[];
+  /** Un-saving here takes the card away: a hollow heart reads as a failure. */
+  onRemoved: (id: string) => void;
 }) {
-  const [rows, setRows] = useState(initialRows);
-
-  if (!signedIn) {
-    return (
-      <div className="empty">
-        <div className="big">♡</div>
-        <h3>Sign in to see your saved trainers</h3>
-        <p>Your shortlist is kept with your account.</p>
-        <Link className="btn primary" href="/login?next=%2Fsaved-trainers">
-          Log in
-        </Link>
-      </div>
-    );
-  }
-
-  if (rows.length === 0) {
-    return (
-      <div className="empty">
-        <div className="big">♡</div>
-        <h3>Your shortlist is waiting</h3>
-        <p>Save a trainer from the search and they will appear here.</p>
-        <Link className="btn primary" href="/find-a-trainer">
-          Find your trainer
-        </Link>
-      </div>
-    );
-  }
-
   return (
     <div className="grid" id="grid">
       {rows.map((trainer) => (
@@ -72,14 +42,9 @@ export function SavedList({
             <SaveHeart
               instructorId={trainer.id}
               name={trainer.name}
-              initiallySaved
-              // Un-saving on this page should take the card away; leaving it
-              // sitting there with a hollow heart reads as a failed action.
-              onChange={(saved) =>
-                setRows((current) =>
-                  saved ? current : current.filter((row) => row.id !== trainer.id),
-                )
-              }
+              onChange={(saved) => {
+                if (!saved) onRemoved(trainer.id);
+              }}
             />
             <div className="portrait">{initial(trainer.name)}</div>
           </div>

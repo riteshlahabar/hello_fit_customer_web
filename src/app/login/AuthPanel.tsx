@@ -108,7 +108,7 @@ export function AuthPanel() {
     show(
       next === '/dashboard'
         ? 'Signed in. Taking you to your dashboard…'
-        : 'Signed in. Taking you back to your booking…',
+        : 'Signed in. Taking you back…',
     );
     router.push(next);
   };

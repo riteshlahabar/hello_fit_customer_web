@@ -26,12 +26,9 @@ import { starRow } from './bits';
 
 export function ProfileHero({
   provider,
-  savedHref,
   bookHref,
 }: {
   provider: ProviderProfile;
-  /** Where the sign-in bounce returns to — this profile. */
-  savedHref: string;
   bookHref: string;
 }) {
   const category = provider.services[0]?.category?.name;
@@ -55,6 +52,7 @@ export function ProfileHero({
         <span className="verified">
           <span>✓</span> Verified
         </span>
+        <SaveHeart instructorId={provider.id} name={provider.name} />
       </div>
 
       <div className="profile-main">
@@ -108,7 +106,6 @@ export function ProfileHero({
             name={provider.name}
             className="btn outline"
             label="Save Trainer"
-            next={savedHref}
           />
         </div>
       </div>

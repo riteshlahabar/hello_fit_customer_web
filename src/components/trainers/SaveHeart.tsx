@@ -13,60 +13,52 @@
 // worth more than the latency.
 //
 // Signed out, it sends the visitor to log in rather than silently doing
-// nothing. Saving needs an account and there is nowhere else to put that.
+// nothing, and back to the page they were on afterwards.
+//
+// The state is `saved-store.ts`, not this component's: the same trainer can
+// have two hearts on one page.
 
-import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { toggleSaved } from '@/lib/favourites';
-import { tokenStore } from '@/lib/auth';
+import { isSignedIn } from '@/lib/auth';
+import { loginHref } from '@/lib/category-flow';
+import { setSaved, useSaved } from '@/lib/saved-store';
 import { useToast } from '../Toast';
 
 export function SaveHeart({
   instructorId,
   name,
-  initiallySaved = false,
   onChange,
   className = 'heart',
   label,
-  next = '/find-a-trainer',
 }: {
   instructorId: string;
   name: string;
-  initiallySaved?: boolean;
   /** Lets a list drop the card when it is un-saved. */
   onChange?: (saved: boolean) => void;
   /**
-   * The design draws this control twice: a bare heart on the result card
-   * (`.heart`) and a labelled button on the trainer profile (`.btn outline`).
+   * The design draws this control twice: a bare heart on a photo (`.heart`)
+   * and a labelled button on the trainer profile (`.btn outline`).
    * Same behaviour, two skins — one component rather than two, so a fix to
    * the optimistic revert below cannot land on only one of them.
    */
   className?: string;
-  /** Text beside the heart. Omitted on the card, which is icon-only. */
+  /** Text beside the heart until it is saved. Omitted on a photo. */
   label?: string;
-  /** Where to return after signing in, when the visitor is signed out. */
-  next?: string;
 }) {
-  const [saved, setSaved] = useState(initiallySaved);
-  const [busy, setBusy] = useState(false);
+  const { saved, busy } = useSaved(instructorId);
   const router = useRouter();
   const showToast = useToast();
 
   async function toggle() {
-    if (!tokenStore.access) {
-      router.push(`/login?next=${encodeURIComponent(next)}`);
+    if (!isSignedIn()) {
+      const { pathname, search } = window.location;
+      router.push(loginHref(pathname + search));
       return;
     }
 
     const wanted = !saved;
-    setSaved(wanted);
-    setBusy(true);
 
-    const result = await toggleSaved(instructorId, saved);
-    setBusy(false);
-
-    if (result === null) {
-      setSaved(!wanted);
+    if (!(await setSaved(instructorId, wanted))) {
       showToast('Could not update your saved trainers. Please try again.');
       return;
     }
@@ -85,7 +77,7 @@ export function SaveHeart({
       onClick={() => void toggle()}
     >
       {saved ? '♥' : '♡'}
-      {label ? ` ${label}` : null}
+      {label ? ` ${saved ? 'Saved' : label}` : null}
     </button>
   );
 }

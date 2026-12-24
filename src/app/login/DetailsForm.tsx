@@ -80,7 +80,7 @@ export function DetailsForm({
     onMessage(
       next === '/dashboard'
         ? 'Account created. Taking you to your dashboard…'
-        : 'Account created. Taking you back to your booking…',
+        : 'Account created. Taking you back…',
     );
     router.push(next);
   };

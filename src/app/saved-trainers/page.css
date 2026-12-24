@@ -68,7 +68,7 @@
 [data-hf-page="saved-trainers"] .price small {font-size:10px;font-weight:500;color:#8d867e}
 [data-hf-page="saved-trainers"] .card-actions {display:flex;gap:7px}
 [data-hf-page="saved-trainers"] .card-actions .btn {padding:9px 12px;font-size:11px}
-[data-hf-page="saved-trainers"] .empty {display:none;background:white;border:1px dashed #e1d3c5;border-radius:18px;padding:52px 20px;text-align:center;grid-column:1/-1}
+[data-hf-page="saved-trainers"] .empty {background:white;border:1px dashed #e1d3c5;border-radius:18px;padding:52px 20px;text-align:center;grid-column:1/-1}
 [data-hf-page="saved-trainers"] .empty .big {font-size:42px}
 [data-hf-page="saved-trainers"] .empty h3 {margin:10px 0 5px}
 [data-hf-page="saved-trainers"] .empty p {color:var(--muted)}

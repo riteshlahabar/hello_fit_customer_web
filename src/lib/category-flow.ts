@@ -30,12 +30,16 @@ export const confirmedHref = (bookingId: string, categoryId?: string): string =>
 export const loginHref = (path: string): string =>
   `/login?next=${encodeURIComponent(path)}`;
 
+/** The pages with a heart on them, which asks for a sign-in. */
+const HEART_PAGES = ['/', '/find-a-trainer', '/trainer-profile', '/saved-trainers'];
+
 /**
- * Where a finished sign-in goes. Only the packages page is accepted: `next`
- * is text anyone can put in a link, and sending a customer wherever it says
- * would make our login page an open redirect.
+ * Where a finished sign-in goes. Only the packages page and the pages with a
+ * heart are accepted: `next` is text anyone can put in a link, and sending a
+ * customer wherever it says would make our login page an open redirect.
  */
 export function afterLoginPath(search: string): string {
   const next = new URLSearchParams(search).get('next') ?? '';
-  return next.startsWith('/packages?') ? next : '/dashboard';
+  const known = next.startsWith('/packages?') || HEART_PAGES.includes(next.split('?')[0]);
+  return known ? next : '/dashboard';
 }

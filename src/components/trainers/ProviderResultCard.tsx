@@ -40,15 +40,9 @@ export interface BookingContextProps {
 
 export function ProviderResultCard({
   provider,
-  initiallySaved = false,
-  onSavedChange,
   booking,
 }: {
   provider: ProviderCard;
-  /** Already in this customer's saved list — draws the heart filled. */
-  initiallySaved?: boolean;
-  /** Lets the Saved Trainers page drop a card when it is un-saved. */
-  onSavedChange?: (saved: boolean) => void;
   booking?: BookingContextProps;
 }) {
   const category = provider.categories[0]?.name;
@@ -79,12 +73,7 @@ export function ProviderResultCard({
           <span>✓</span> Verified
         </span>
         {category ? <span className="photo-category">{category.toUpperCase()}</span> : null}
-        <SaveHeart
-          instructorId={provider.id}
-          name={provider.name}
-          initiallySaved={initiallySaved}
-          onChange={onSavedChange}
-        />
+        <SaveHeart instructorId={provider.id} name={provider.name} />
       </div>
 
       <div className="trainer-info">

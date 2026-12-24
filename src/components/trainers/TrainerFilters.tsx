@@ -14,6 +14,8 @@
 // so a provider priced above ₹1500 is never hidden by a filter nobody touched.
 
 import type { ProviderFilters } from '@/lib/providers';
+import type { Place } from '@/lib/places';
+import { PlaceSelect } from './PlaceSelect';
 
 export interface FilterOption {
   id: string;
@@ -27,7 +29,7 @@ const RATINGS = [0, 4, 4.5, 4.8];
 interface Props {
   filters: ProviderFilters;
   categories: FilterOption[];
-  cities: FilterOption[];
+  places: Place[];
   onChange: (next: ProviderFilters) => void;
   onReset: () => void;
 }
@@ -39,7 +41,7 @@ interface Props {
  * nothing — a control that visibly does nothing is worse than no control.
  */
 
-export function TrainerFilters({ filters, categories, cities, onChange, onReset }: Props) {
+export function TrainerFilters({ filters, categories, places, onChange, onReset }: Props) {
   const toggleCategory = (id: string) => {
     const current = filters.categoryId ?? [];
     onChange({
@@ -76,23 +78,15 @@ export function TrainerFilters({ filters, categories, cities, onChange, onReset 
         </div>
       )}
 
-      {cities.length > 0 && (
+      {places.length > 0 && (
         <div className="filter-group">
-          <h3>City</h3>
-          <select
-            value={filters.cityId ?? ''}
-            aria-label="Filter by city"
-            onChange={(e) =>
-              onChange({ ...filters, cityId: e.target.value || undefined, page: 1 })
-            }
-          >
-            <option value="">All locations</option>
-            {cities.map((city) => (
-              <option key={city.id} value={city.id}>
-                {city.name}
-              </option>
-            ))}
-          </select>
+          <h3>City or area</h3>
+          <PlaceSelect
+            label="Filter by city or area"
+            filters={filters}
+            places={places}
+            onChange={onChange}
+          />
         </div>
       )}
 

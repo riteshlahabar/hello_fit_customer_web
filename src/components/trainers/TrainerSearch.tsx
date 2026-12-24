@@ -5,8 +5,7 @@
 //
 // A client component because every filter is interactive and the API is public
 // and uncached — a server render would freeze the first result set into the
-// page. The initial rows are still rendered on the server and passed in, so
-// the page is never briefly empty.
+// page. The first rows still come from the server, so it is never empty.
 //
 // **There is no static fallback.** If the API fails this shows the error, not
 // the demo's six invented trainers: a fake person with a Book button is worse
@@ -20,6 +19,7 @@ import {
   type ProviderSort,
   type SearchMeta,
 } from '@/lib/providers';
+import type { Place } from '@/lib/places';
 import { ProviderResultCard, type BookingContextProps } from './ProviderResultCard';
 import { TrainerFilters, type FilterOption } from './TrainerFilters';
 import { TrainerSearchPanel } from './TrainerSearchPanel';
@@ -29,20 +29,19 @@ interface Props {
   initialMeta: SearchMeta | null;
   initialError: string | null;
   categories: FilterOption[];
-  cities: FilterOption[];
+  places: Place[];
+  /** Left out while booking one service. */
+  services?: FilterOption[];
   /**
-   * Filters already applied by the server, from the URL — the homepage's
-   * category cards link here as `?categoryId=…`. They must seed this state,
-   * not just the server's first fetch: otherwise the sidebar renders with
-   * nothing ticked while the list is filtered, and the visitor's first click
-   * anywhere silently widens the search back out.
+   * Already applied by the server, from the home search box's link. They must
+   * seed this state too: otherwise the filters render unset, and the first
+   * click anywhere widens the search back out.
    */
   initialFilters?: ProviderFilters;
   /**
-   * Set when the visitor arrived from a package card, so the list is already
-   * narrowed to one service. It turns each card's primary button into
-   * "Select trainer", which carries service, package and trainer straight to
-   * the booking wizard (client, 21 Nov 2026).
+   * Set when the visitor arrived from a package card. It turns each card's
+   * primary button into "Select trainer", which carries service, package and
+   * trainer to the booking wizard (client, 21 Nov 2026).
    */
   booking?: BookingContextProps;
   /** The server sent no rows; search as soon as the page opens. */
@@ -56,7 +55,8 @@ export function TrainerSearch({
   initialMeta,
   initialError,
   categories,
-  cities,
+  places,
+  services,
   initialFilters,
   booking,
   fetchFirst = false,
@@ -69,8 +69,7 @@ export function TrainerSearch({
   const [error, setError] = useState(initialError);
   const [loading, setLoading] = useState(fetchFirst);
 
-  // The first render already has the server's rows; re-fetching them would
-  // make the page flash for no reason.
+  // The first render already has the server's rows.
   const firstRun = useRef(!fetchFirst);
 
   const run = useCallback(async (next: ProviderFilters) => {
@@ -99,7 +98,8 @@ export function TrainerSearch({
       <TrainerSearchPanel
         filters={filters}
         categories={categories}
-        cities={cities}
+        places={places}
+        services={services}
         onChange={setFilters}
       />
 
@@ -107,7 +107,7 @@ export function TrainerSearch({
         <TrainerFilters
           filters={filters}
           categories={categories}
-          cities={cities}
+          places={places}
           onChange={setFilters}
           // Reset clears what the visitor chose, not what they are booking:
           // dropping the service here would list trainers who do not teach it.

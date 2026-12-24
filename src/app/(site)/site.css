@@ -87,6 +87,7 @@
 [data-hf-page="home"] .search-field label {display:block;color:#999087;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
 [data-hf-page="home"] .search-field input {border:0;background:transparent;outline:0;width:100%;color:var(--ink);font-size:12px;font-weight:600}
 [data-hf-page="home"] .featured {background:#f7eee4}
+[data-hf-page="home"] .section-name {font-size:22px;font-weight:800;line-height:1.2;margin-bottom:10px}
 [data-hf-page="home"] .trainer-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 [data-hf-page="home"] .trainer-card {background:white;border:1px solid #eee4d9;border-radius:20px;overflow:hidden;transition:.25s}
 [data-hf-page="home"] .trainer-card:hover {transform:translateY(-4px);box-shadow:var(--shadow)}

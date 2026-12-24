@@ -160,6 +160,7 @@ export default async function Home() {
         <div className="container">
           <div className="section-head">
             <div>
+              <div className="section-name">Featured Trainer</div>
               <div className="eyebrow">A great place to start</div>
               <h2>
                 Meet your next

@@ -22,6 +22,7 @@ import { money, type Booking } from '@/data/bookings';
 import { getMyBookings } from '@/lib/bookings';
 import { byStart, sessionWindow } from '@/lib/clock';
 import { NextSessionCard } from './NextSessionCard';
+import { NextSessionHead } from './NextSessionHead';
 import { SessionCountLabels } from './SessionCountLabels';
 import { useNow } from './useNow';
 
@@ -73,31 +74,42 @@ export function LiveSections() {
     };
   }, [ended]);
 
-  if (bookings === null) return <div className="upcoming">Loading your sessions…</div>;
+  if (bookings === null) {
+    return (
+      <>
+        <NextSessionHead />
+        <div className="upcoming">Loading your sessions…</div>
+      </>
+    );
+  }
 
   const ahead = stillAhead(bookings, now);
   const next = ahead[0];
 
   if (!next) {
     return (
-      <div className="upcoming">
-        <div className="session-card">
-          <div className="session-top">
-            <span className="pill">
-              <span className="dot"></span> NO UPCOMING SESSION
-            </span>
-          </div>
-          <div>
-            <h3>Nothing booked yet</h3>
-            <p>Book a session and it will appear here with a countdown.</p>
+      <>
+        <NextSessionHead />
+        <div className="upcoming">
+          <div className="session-card">
+            <div className="session-top">
+              <span className="pill">
+                <span className="dot"></span> NO UPCOMING SESSION
+              </span>
+            </div>
+            <div>
+              <h3>Nothing booked yet</h3>
+              <p>Book a session and it will appear here with a countdown.</p>
+            </div>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
     <>
+      <NextSessionHead status={next.sessionStatus} />
       <div className="upcoming">
         <NextSessionCard booking={next} now={now} />
       </div>

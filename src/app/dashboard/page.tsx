@@ -56,13 +56,6 @@ export default function DashboardPage() {
             <LiveStats />
 
             <div className="section">
-              <div className="section-head">
-                <div>
-                  <h2>Your next session</h2>
-                  <p>You&apos;re one session closer to your goals.</p>
-                </div>
-                <span className="status confirmed">● Confirmed</span>
-              </div>
               <LiveSections />
 
               <div className="section">

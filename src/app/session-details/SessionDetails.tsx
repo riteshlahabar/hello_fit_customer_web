@@ -19,26 +19,11 @@ import Link from 'next/link';
 import { getBookingDetail } from '@/lib/booking';
 import { shownSession } from '@/lib/bookings';
 import { clockOf } from '@/lib/clock';
+import { STATUS_WORDS } from '@/lib/session-status';
 import type { BookingDetail } from '@/lib/booking';
 import { SessionCodes } from './SessionCodes';
 import { WorkoutGuide, ReadinessChecklist, EquipmentAndSafety } from './WorkoutGuide';
 import { formatBookingDate } from '@/data/bookings';
-
-const STATUS_WORDS: Record<string, string> = {
-  PENDING_PAYMENT: 'Awaiting payment',
-  CONFIRMED: 'Confirmed',
-  ASSIGNED: 'Trainer assigned',
-  EN_ROUTE: 'Trainer on the way',
-  IN_PROGRESS: 'In progress',
-  COMPLETED: 'Completed',
-  CANCELLED_BY_CUSTOMER: 'Cancelled by you',
-  CANCELLED_BY_TEACHER: 'Cancelled by the trainer',
-  CANCELLED_BY_ADMIN: 'Cancelled by HelloFit',
-  NO_SHOW_CUSTOMER: 'Marked as no-show',
-  NO_SHOW_TEACHER: 'Trainer did not attend',
-  REASSIGNMENT_NEEDED: 'Finding another trainer',
-  RESCHEDULE_REQUESTED: 'Reschedule requested',
-};
 
 const initialsOf = (name: string) =>
   name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('') || '—';

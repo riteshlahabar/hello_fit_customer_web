@@ -11,14 +11,13 @@
 //
 // * **"Member since"** — `ApiProfile` carries no `createdAt`, so there is no
 //   truthful value to show. The label stays, the date is UNKNOWN.
-// * **Saved trainers** — needs a favourites table, which does not exist and is
-//   not in the v3 PDF.
 // * **The monthly goal target** — needs goals/progress, also absent.
 //
 // A dash is the honest answer for "we do not know this yet". Inventing a
 // number, or deleting the client's tile, would both be worse.
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { savedCount } from '@/lib/favourites';
 import {
   GREETINGS,
   greetingBand,
@@ -87,6 +86,18 @@ export function LiveGoalCard() {
 
 export function LiveStats() {
   const { total, completed } = useIdentity();
+  const [saved, setSaved] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void savedCount().then((count) => {
+      if (!cancelled) setSaved(count);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <div className="stats">
       <div className="stat">
@@ -99,8 +110,7 @@ export function LiveStats() {
       </div>
       <div className="stat">
         <div className="stat-icon">♡</div>
-        {/* Favourites have no backend — see the file comment. */}
-        <div><small>Saved trainers</small><strong id="savedCount">{UNKNOWN}</strong></div>
+        <div><small>Saved trainers</small><strong id="savedCount">{saved ?? UNKNOWN}</strong></div>
       </div>
     </div>
   );

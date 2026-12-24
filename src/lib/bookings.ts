@@ -158,6 +158,7 @@ function toBooking(row: ApiBooking, until: ShownUntil): Booking {
     price: Number(row.payable),
     status,
     sessionCounts: countSessions(row.sessions),
+    sessionStatus: shown?.status,
     payment: row.paymentStatus === 'PAID' ? 'Paid' : row.paymentStatus === 'REFUNDED' ? 'Refunded' : 'Unpaid',
     emoji: emojiFor(service),
   };

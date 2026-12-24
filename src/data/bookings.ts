@@ -50,6 +50,8 @@ export type Booking = {
   status: BookingStatus;
   /** Over all the booking's sessions. Absent on the static rows below. */
   sessionCounts?: SessionCounts;
+  /** The shown session's own API status. Absent on the static rows below. */
+  sessionStatus?: string;
   payment: string;
   emoji: string;
 };

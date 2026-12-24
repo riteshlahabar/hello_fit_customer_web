@@ -1,0 +1,20 @@
+/* What the client's stylesheet (page.css) has no rule for: messages under a
+ * field, the failed send, and the "Message received" card. */
+
+[data-hf-page="support-tickets"] .field {align-content:start;min-width:0}
+[data-hf-page="support-tickets"] .field [aria-invalid="true"] {border-color:#c92e1c;background:#fff6f4}
+[data-hf-page="support-tickets"] .field-error {font-size:10px;line-height:1.6;font-weight:600;color:#c92e1c}
+[data-hf-page="support-tickets"] .field :disabled {opacity:.65;cursor:default}
+[data-hf-page="support-tickets"] .consent {font-size:10px;color:#72685f;line-height:1.7;margin:14px 0}
+[data-hf-page="support-tickets"] .send-failure {margin:0 0 14px;padding:12px 14px;border:1px solid #f4c4bd;border-radius:10px;background:#fff0ee;color:#a72a1b;font-size:11px;line-height:1.7}
+[data-hf-page="support-tickets"] .primary:disabled {opacity:.65;cursor:default}
+[data-hf-page="support-tickets"] .primary:focus-visible, [data-hf-page="support-tickets"] .secondary:focus-visible, [data-hf-page="support-tickets"] summary:focus-visible {outline:2px solid var(--orange);outline-offset:2px}
+[data-hf-page="support-tickets"] .hf-check {position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[data-hf-page="support-tickets"] .contact-card a, [data-hf-page="support-tickets"] .hours-row strong {overflow-wrap:anywhere}
+
+[data-hf-page="support-tickets"] .message-received .body {padding-top:30px;text-align:center}
+[data-hf-page="support-tickets"] .received-mark {width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:#e5f5e9;color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:800}
+[data-hf-page="support-tickets"] .message-received h2 {margin:0 0 8px;font-size:19px;outline:none}
+[data-hf-page="support-tickets"] .message-received p {margin:0 0 10px;font-size:11px;line-height:1.8;color:var(--muted)}
+[data-hf-page="support-tickets"] .message-received strong {color:var(--ink);font-size:14px}
+[data-hf-page="support-tickets"] .message-received .secondary {margin-top:8px}

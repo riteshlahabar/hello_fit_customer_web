@@ -1,0 +1,14 @@
+/* What the client's stylesheet (page.css) has no rule for: the "nothing found"
+ * card, the button that replaced the form, and a visible keyboard focus. */
+
+[data-hf-page="help"] .sectiontitle {scroll-margin-top:96px}
+[data-hf-page="help"] .search input::-webkit-search-cancel-button {filter:invert(1);margin-right:4px}
+[data-hf-page="help"] .search input:focus-visible {border-color:#ff927e}
+[data-hf-page="help"] .faq button:focus-visible, [data-hf-page="help"] .btn:focus-visible {outline:2px solid var(--orange);outline-offset:2px;border-radius:6px}
+[data-hf-page="help"] .faqgroup {align-self:start;min-width:0}
+[data-hf-page="help"] .faqnone {grid-column:1/-1}
+[data-hf-page="help"] .faqnone h3 {overflow-wrap:anywhere}
+[data-hf-page="help"] .faqnone p {color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 14px}
+[data-hf-page="help"] .faqnone a {color:var(--orange);font-weight:700}
+[data-hf-page="help"] .contactcall {align-self:start}
+[data-hf-page="help"] .contactitem small {overflow-wrap:anywhere}

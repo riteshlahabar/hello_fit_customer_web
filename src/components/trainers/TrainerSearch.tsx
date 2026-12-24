@@ -172,7 +172,7 @@ export function TrainerSearch({
             <div className="empty">
               {error
                 ? `We could not load trainers just now (${error}). Please try again.`
-                : booking
+                : booking && !(filters.q?.trim() || filters.cityId || filters.areaId || filters.maxPrice || filters.minRating)
                   ? `No trainer offers ${booking.serviceName} yet. Choose another service and we will show who teaches it.`
                   : 'No trainers match these filters yet. Try widening your search.'}
             </div>

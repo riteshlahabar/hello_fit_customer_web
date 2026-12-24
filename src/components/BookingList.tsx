@@ -180,8 +180,8 @@ export function BookingList({ bookings = allBookings }: { bookings?: Booking[] }
       {list.length === 0 && (
         <div className="empty">
           <div className="big">⌕</div>
-          <h3>No bookings found</h3>
-          <p>Try another search or filter, or book your next session.</p>
+          <h3>{bookings.length === 0 ? 'No bookings yet' : 'No bookings found'}</h3>
+          <p>{bookings.length === 0 ? 'Book your first session and it will appear here.' : 'Try another search or filter, or book your next session.'}</p>
           {/* The button says "Find a trainer" and reset the filters instead —
               the copy above already offers "another search or filter" through
               the controls, and this is the clause about booking. Linked to the

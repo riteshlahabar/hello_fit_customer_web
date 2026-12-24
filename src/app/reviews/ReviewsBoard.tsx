@@ -300,7 +300,7 @@ export function ReviewsBoard() {
 
         {!ready && !error && <div className="empty">Loading your reviews…</div>}
         {error && <div className="empty">{error}</div>}
-        {ready && shown.length === 0 && (
+        {ready && !error && shown.length === 0 && (
           <div className="empty" id="empty">
             {mine.length === 0
               ? 'You have not written a review yet.'

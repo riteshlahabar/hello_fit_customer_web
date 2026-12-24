@@ -56,7 +56,7 @@
 [data-hf-page="notifications"] .notice-actions {display:flex;gap:4px}
 [data-hf-page="notifications"] .mini-btn {border:0;background:transparent;color:#9a928b;border-radius:8px;padding:6px;font-size:13px}
 [data-hf-page="notifications"] .mini-btn:hover {background:#f4eee8;color:var(--orange)}
-[data-hf-page="notifications"] .empty {display:none;text-align:center;padding:42px 20px;color:#8c837b;font-size:12px}
+[data-hf-page="notifications"] .empty {text-align:center;padding:42px 20px;color:#8c837b;font-size:12px}
 [data-hf-page="notifications"] .empty strong {display:block;color:var(--ink);font-size:15px;margin-bottom:7px}
 [data-hf-page="notifications"] .settings-card {margin-bottom:20px}
 [data-hf-page="notifications"] .settings-section {padding:0 22px 19px}

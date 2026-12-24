@@ -22,6 +22,7 @@ import { money, type Booking } from '@/data/bookings';
 import { getMyBookings } from '@/lib/bookings';
 import { byStart, sessionWindow } from '@/lib/clock';
 import { NextSessionCard } from './NextSessionCard';
+import { SessionCountLabels } from './SessionCountLabels';
 import { useNow } from './useNow';
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -115,6 +116,7 @@ export function LiveSections() {
                 <small>
                   {b.trainer} · {b.time} · {b.location}
                 </small>
+                <SessionCountLabels counts={b.sessionCounts} />
               </div>
               <span className="status confirmed">{b.payment}</span>
               <div className="booking-price">{money(b.price)}</div>

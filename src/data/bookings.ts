@@ -1,3 +1,5 @@
+import type { SessionCounts } from '@/lib/session-counts';
+
 /**
  * Sample bookings, lifted from the demo's `bookings` array in hellofit-my-bookings.html.
  *
@@ -46,6 +48,8 @@ export type Booking = {
   location: string;
   price: number;
   status: BookingStatus;
+  /** Over all the booking's sessions. Absent on the static rows below. */
+  sessionCounts?: SessionCounts;
   payment: string;
   emoji: string;
 };

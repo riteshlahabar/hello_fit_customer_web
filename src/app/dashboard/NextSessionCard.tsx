@@ -12,6 +12,7 @@
 
 import { formatBookingDate, type Booking } from '@/data/bookings';
 import { sessionWindow } from '@/lib/clock';
+import { SessionCountLabels } from './SessionCountLabels';
 
 const pad = (value: number) => String(Math.floor(value)).padStart(2, '0');
 
@@ -44,6 +45,7 @@ export function NextSessionCard({ booking, now }: { booking: Booking; now: numbe
         <div>
           <h3>{booking.service}</h3>
           <p>{booking.duration} · {booking.location}</p>
+          <SessionCountLabels counts={booking.sessionCounts} />
         </div>
         <div className="session-bottom">
           <div className="trainer-mini">

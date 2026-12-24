@@ -16,6 +16,7 @@
 import { useSyncExternalStore } from 'react';
 import { loadProfile } from './profile';
 import { getMyBookings } from './bookings';
+import { sumSessions } from './session-counts';
 import { isSignedIn } from './auth';
 
 /** No value yet — not zero, which would be a claim. */
@@ -24,6 +25,7 @@ export const UNKNOWN = '—';
 export interface Identity {
   name: string;
   initials: string;
+  /** Sessions, not bookings: a package of six is six (client, 24-12-2026). */
   total: string;
   completed: string;
   /** False until the fetch resolves, so the menu can offer Log in instead. */
@@ -81,13 +83,13 @@ async function load() {
     ? [profile.form.firstName, profile.form.lastName].filter(Boolean).join(' ').trim()
     : '';
 
-  const rows = bookings.bookings;
+  const sessions = sumSessions(bookings.bookings);
 
   publish({
     name: name || UNKNOWN,
     initials: name ? initialsOf(name) : UNKNOWN,
-    total: String(rows.length),
-    completed: String(rows.filter((b) => b.status === 'completed').length),
+    total: String(sessions.total),
+    completed: String(sessions.completed),
     signedIn: !profile.unauthorised,
     ready: true,
   });

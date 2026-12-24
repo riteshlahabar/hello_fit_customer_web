@@ -75,6 +75,15 @@
 [data-hf-page="dashboard"] .status {border-radius:99px;padding:6px 9px;font-size:10px;font-weight:700;white-space:nowrap}
 [data-hf-page="dashboard"] .confirmed {background:#e8f5ed;color:#277a4c}
 [data-hf-page="dashboard"] .pending {background:#fff2d9;color:#966a16}
+/* Session counts of a package (client, 24-12-2026). `.cancelled` is My Bookings' own pair. */
+[data-hf-page="dashboard"] .cancelled {background:#fce9e6;color:#b53a2d}
+[data-hf-page="dashboard"] .total {background:#efe6dd;color:#625d57}
+[data-hf-page="dashboard"] .session-counts {margin-top:9px;position:relative;z-index:1}
+[data-hf-page="dashboard"] .count-labels {display:flex;flex-wrap:wrap;gap:6px}
+[data-hf-page="dashboard"] .session-counts .progress {height:5px;margin:9px 0 0;max-width:270px}
+[data-hf-page="dashboard"] .session-counts .progress span {background:var(--green)}
+[data-hf-page="dashboard"] .session-card .session-counts {margin-top:15px}
+[data-hf-page="dashboard"] .session-card .progress {background:#ffffff2e;max-width:none}
 [data-hf-page="dashboard"] .booking-price {font-size:12px;font-weight:700;white-space:nowrap}
 [data-hf-page="dashboard"] .actions {display:flex;gap:8px;justify-content:flex-end}
 [data-hf-page="dashboard"] .small-btn {border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:10px;font-weight:700;color:#625d57}

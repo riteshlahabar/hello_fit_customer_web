@@ -16,6 +16,7 @@ import { apiGetResult } from './api';
 import { tokenStore } from './auth';
 import { confirmedHref } from './category-flow';
 import { sessionCode } from './session-code';
+import { countSessions, isSessionLeft } from './session-counts';
 import { istToday, istWallClock } from './timezone';
 import type { Booking, BookingStatus } from '@/data/bookings';
 
@@ -44,16 +45,6 @@ interface ApiBooking {
   sessions: ApiSession[];
 }
 
-/** Session statuses that mean the booking is over, one way or another. */
-const DONE = new Set(['COMPLETED']);
-const DEAD = new Set([
-  'CANCELLED_BY_CUSTOMER',
-  'CANCELLED_BY_TEACHER',
-  'CANCELLED_BY_ADMIN',
-  'NO_SHOW_CUSTOMER',
-  'NO_SHOW_TEACHER',
-]);
-
 type Occurrence = Pick<ApiSession, 'status' | 'sessionDate' | 'fromMinute' | 'toMinute'>;
 
 /**
@@ -61,8 +52,6 @@ type Occurrence = Pick<ApiSession, 'status' | 'sessionDate' | 'fromMinute' | 'to
  * its code is read out once it has ended. `end`: until it ends, for countdowns.
  */
 export type ShownUntil = 'day' | 'end';
-
-const over = (session: Occurrence) => DONE.has(session.status) || DEAD.has(session.status);
 
 /** Chronological, the way the customer reads a package. */
 const byWhen = (a: Occurrence, b: Occurrence) =>
@@ -94,17 +83,17 @@ export function shownSession<T extends Occurrence>(
   until: ShownUntil = 'day',
 ): T | undefined {
   const ordered = [...sessions].sort(byWhen);
-  const open = ordered.filter((session) => !over(session));
+  const open = ordered.filter((session) => isSessionLeft(session.status));
   return open.find((session) => ahead(session, until)) ?? open.at(-1) ?? ordered.at(-1);
 }
 
 function rollUpStatus(sessions: ApiSession[]): BookingStatus {
-  if (sessions.length === 0) return 'cancelled';
+  const { pending, completed } = countSessions(sessions);
 
   // A package is "upcoming" while any occurrence still has life in it —
   // one completed session does not finish the booking.
-  if (sessions.some((s) => !DONE.has(s.status) && !DEAD.has(s.status))) return 'upcoming';
-  if (sessions.some((s) => DONE.has(s.status))) return 'completed';
+  if (pending > 0) return 'upcoming';
+  if (completed > 0) return 'completed';
   return 'cancelled';
 }
 
@@ -169,6 +158,8 @@ function toBooking(row: ApiBooking, until: ShownUntil): Booking {
     location: row.address?.label ?? 'At your home',
     price: Number(row.payable),
     status,
+    sessionCounts: countSessions(row.sessions),
+    sessionStatus: shown?.status,
     payment: row.paymentStatus === 'PAID' ? 'Paid' : row.paymentStatus === 'REFUNDED' ? 'Refunded' : 'Unpaid',
     emoji: emojiFor(service),
   };

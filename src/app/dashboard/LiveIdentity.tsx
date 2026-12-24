@@ -17,7 +17,7 @@
 // number, or deleting the client's tile, would both be worse.
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { savedCount } from '@/lib/favourites';
+import { listSaved } from '@/lib/favourites';
 import {
   GREETINGS,
   greetingBand,
@@ -90,8 +90,9 @@ export function LiveStats() {
 
   useEffect(() => {
     let cancelled = false;
-    void savedCount().then((count) => {
-      if (!cancelled) setSaved(count);
+    // The rows the Saved Trainers page shows, so the two numbers agree.
+    void listSaved().then((list) => {
+      if (!cancelled && list.state === 'ready') setSaved(list.rows.length);
     });
     return () => {
       cancelled = true;

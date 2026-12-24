@@ -50,16 +50,6 @@ export async function savedIds(): Promise<string[] | null> {
   return result.ok ? (result.data ?? []) : null;
 }
 
-/** How many are saved, or null when the read failed: "0" would be a claim. */
-export async function savedCount(): Promise<number | null> {
-  const token = tokenStore.access;
-  if (!token) return null;
-
-  const result = await apiGetResult<string[]>('/favourites/ids', { token, revalidate: 0 });
-
-  return result.ok ? (result.data ?? []).length : null;
-}
-
 /**
  * Toggle. Returns the new state, or `null` when the call failed so the caller
  * can put the heart back rather than lie about what was saved.

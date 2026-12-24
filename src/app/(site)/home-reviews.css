@@ -1,0 +1,33 @@
+/* The home page's review slider. The card itself is the client's own
+   `.testimonial-*` design in site.css; this adds the row it slides in, the
+   letter in place of a photo, and equal heights. Breakpoints are site.css's. */
+[data-hf-page="home"] .review-slider {--gap:18px;--show:3;margin-top:30px}
+[data-hf-page="home"] .review-track {position:relative;display:flex;gap:var(--gap);margin:0;padding:0 0 12px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+[data-hf-page="home"] .review-track::-webkit-scrollbar {display:none}
+[data-hf-page="home"] .review-slide {flex:0 0 calc((100% - var(--gap)*(var(--show) - 1))/var(--show));min-width:0;scroll-snap-align:start}
+
+/* One or two reviews fill the row instead of leaving empty columns. */
+[data-hf-page="home"] .review-slider[data-count="2"] {--show:2}
+[data-hf-page="home"] .review-slider[data-count="1"] {--show:1;max-width:640px}
+
+[data-hf-page="home"] .review-slide .testimonial-card {display:flex;flex-direction:column;height:100%}
+[data-hf-page="home"] .review-slide .testimonial-card p {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}
+[data-hf-page="home"] .review-slide .testimonial-person {margin-top:auto}
+[data-hf-page="home"] .review-slide .testimonial-person > div {min-width:0;overflow-wrap:anywhere}
+[data-hf-page="home"] .testimonial-letter {flex:none;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:var(--orange);color:#fff;font-size:17px;font-weight:700}
+
+[data-hf-page="home"] .review-arrows {display:none;justify-content:flex-end;gap:10px;margin-top:8px}
+[data-hf-page="home"] .review-arrows button {width:44px;height:44px;border:1px solid #eadfd3;border-radius:50%;background:#fffaf4;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+[data-hf-page="home"] .review-arrows button:hover {border-color:var(--orange);color:var(--orange)}
+[data-hf-page="home"] .review-arrows button:focus-visible {outline:2px solid var(--orange);outline-offset:2px}
+[data-hf-page="home"] .review-slider[data-count="many"] .review-arrows {display:flex}
+
+@media(max-width:950px) {
+[data-hf-page="home"] .review-slider:not([data-count="1"]) {--show:2}
+[data-hf-page="home"] .review-slider[data-count="3"] .review-arrows {display:flex}
+}
+@media(max-width:700px) {
+[data-hf-page="home"] .review-slider {--gap:13px}
+[data-hf-page="home"] .review-slider:not([data-count="1"]) {--show:1}
+[data-hf-page="home"] .review-slider[data-count="2"] .review-arrows {display:flex}
+}

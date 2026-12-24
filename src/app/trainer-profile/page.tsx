@@ -105,7 +105,6 @@ export default async function TrainerProfilePage({
   // Inside the category flow, back to the list the health answers narrowed.
   const listHref =
     category && service ? `/find-a-trainer?${carried.slice(1)}` : '/find-a-trainer';
-  const savedHref = `/trainer-profile?id=${provider.id}${carried}`;
 
   return (
     <div data-hf-page="trainer-profile">
@@ -117,11 +116,7 @@ export default async function TrainerProfilePage({
             <span>{provider.name}</span>
           </div>
 
-          <ProfileHero
-            provider={provider}
-            bookHref={bookHref}
-            savedHref={savedHref}
-          />
+          <ProfileHero provider={provider} bookHref={bookHref} />
 
           <div className="main-layout">
             <div className="main-column">

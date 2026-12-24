@@ -7,6 +7,8 @@ import type { SessionCounts } from '@/lib/session-counts';
  * page below it changes very little when the API is wired — swap the import for a fetch.
  */
 
+import type { SessionCode } from '@/lib/session-code';
+
 export type BookingStatus = 'upcoming' | 'completed' | 'cancelled';
 
 export type Booking = {
@@ -40,8 +42,8 @@ export type Booking = {
    */
   fromMinute?: number;
   toMinute?: number;
-  /** The shown session's code for the trainer. Absent once it is over. */
-  sessionCode?: string;
+  /** The shown session's Start OTP or End OTP. Absent once it is over. */
+  sessionCode?: SessionCode;
   /** Where the unanswered health questions are. Absent when none are due. */
   questionsHref?: string;
   duration: string;

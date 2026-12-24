@@ -167,8 +167,9 @@ export interface BookingDetail {
     fromMinute: number;
     toMinute: number;
     status: string;
-    /** Read through `sessionCode()`, which knows when it still matters. */
+    /** Start OTP and End OTP. Read through `sessionCode()`, which knows which is due. */
     checkInOtp: string | null;
+    checkOutOtp?: string | null;
     instructor: { id: string; name: string; ratingAvg: string | null } | null;
   }[];
   addons: { addon: { name: string } }[];

@@ -28,6 +28,7 @@ interface ApiSession {
   toMinute: number;
   status: string;
   checkInOtp?: string | null;
+  checkOutOtp?: string | null;
   instructor?: { id: string; name: string } | null;
 }
 

@@ -2,7 +2,7 @@
  * Homepage content, lifted from the client demo's hardcoded markup.
  *
  * What is left here is **design copy with no field behind it** — the trust
- * strip, the about points, the How-it-works steps, the testimonials. It is the
+ * strip, the about points, the How-it-works steps. It is the
  * client's approved wording, not stand-in data.
  *
  * The two arrays that *were* stand-in data have gone live: categories read
@@ -101,40 +101,6 @@ export const steps: Step[] = [
     no: '03',
     title: 'Book a time that works',
     body: 'Select your session details and follow the booking and payment steps.',
-  },
-];
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  image: string;
-};
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      'Finding a yoga instructor who could work around my schedule felt so much easier. I love being able to explore options that fit my routine.',
-    name: 'Priya S.',
-    role: 'Yoga session customer',
-    image:
-      'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&q=80',
-  },
-  {
-    quote:
-      'The experience feels straightforward. I can compare trainer profiles, understand the session options, and decide what works best for me.',
-    name: 'Rohit M.',
-    role: 'Personal training customer',
-    image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80',
-  },
-  {
-    quote:
-      'I wanted a fitness routine that suited my goals and lifestyle. HelloFit’s approach makes taking that first step feel less complicated.',
-    name: 'Anjali K.',
-    role: 'Fitness services customer',
-    image:
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80',
   },
 ];
 

@@ -39,7 +39,7 @@ export function TrainerCard({ trainer }: { trainer: ProviderCard }) {
           sizes="(max-width:950px) 100vw, 33vw"
         />
         {category ? <span className="tag">{category.toUpperCase()}</span> : null}
-        <SaveHeart instructorId={trainer.id} name={trainer.name} next="/" />
+        <SaveHeart instructorId={trainer.id} name={trainer.name} />
       </div>
 
       <div className="trainer-info">

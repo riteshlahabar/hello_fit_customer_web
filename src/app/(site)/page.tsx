@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { HeroSearch } from '@/components/HeroSearch';
 import { TrainerCard } from '@/components/TrainerCard';
 import { HeroBanner } from './HeroBanner';
-import { aboutPoints, steps, testimonials, trustItems } from '@/data/home';
+import { HomeReviews } from './HomeReviews';
+import { aboutPoints, steps, trustItems } from '@/data/home';
 import { getApiCategories, getCategories, getServices } from '@/lib/catalog';
 import { packagesHref } from '@/lib/category-flow';
 import { getHomeBanner } from '@/lib/content';
+import { getHomeReviews } from '@/lib/home-reviews';
 import { topProviders } from '@/lib/providers';
 
 // Server component: the category grid is fetched before render, so the
@@ -22,13 +24,14 @@ export default async function Home() {
   // three invented people until 13 Nov 2026 (Phase 5).
   // `banner` is the hero copy the admin panel edits (PDF 6.11, 02-12-2026);
   // it falls back to `data/home.ts` so a content outage cannot blank the page.
-  const [categories, searchCategories, services, featured, banner] =
+  const [categories, searchCategories, services, featured, banner, reviews] =
     await Promise.all([
       getCategories(),
       getApiCategories(),
       getServices(),
       topProviders(3),
       getHomeBanner(),
+      getHomeReviews(),
     ]);
 
   return (
@@ -273,51 +276,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Testimonials --------------------------------------------------------- */}
-      <section className="testimonials" id="testimonials">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">Real stories, real motivation</div>
-              <h2>
-                What our clients
-                <br />
-                <span style={{ color: 'var(--orange)' }}>say about HelloFit.</span>
-              </h2>
-            </div>
-            <p>
-              Every fitness journey is personal. Here&rsquo;s the kind of experience we want
-              every HelloFit customer to have.
-            </p>
-          </div>
-
-          <div className="testimonial-grid">
-            {testimonials.map((testimonial) => (
-              <article className="testimonial-card" key={testimonial.name}>
-                <div className="testimonial-stars">★★★★★</div>
-                <p>&ldquo;{testimonial.quote}&rdquo;</p>
-                <div className="testimonial-person">
-                  <Image
-                    src={testimonial.image}
-                    alt="Customer portrait"
-                    width={46}
-                    height={46}
-                  />
-                  <div>
-                    <strong>{testimonial.name}</strong>
-                    <small>{testimonial.role}</small>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p style={{ fontSize: 10, color: '#8b8178', margin: '18px 0 0' }}>
-            Note: These are placeholder testimonial examples for the design prototype.
-            Replace them with approved customer feedback before launch.
-          </p>
-        </div>
-      </section>
+      {/* Real reviews an admin ticked; nothing at all when there are none ------ */}
+      <HomeReviews reviews={reviews} />
     </main>
   );
 }

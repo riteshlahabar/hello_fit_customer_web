@@ -26,6 +26,19 @@ export function istWallClock(instant: Date): Date {
   return new Date(instant.getTime() + IST_OFFSET_MS);
 }
 
+/**
+ * The real instant of an IST wall-clock time, the inverse of the above.
+ * `minuteOfDay` counts from midnight and may run past it.
+ */
+export function instantFromIst(
+  year: number,
+  monthIndex: number,
+  day: number,
+  minuteOfDay = 0,
+): Date {
+  return new Date(Date.UTC(year, monthIndex, day) + minuteOfDay * 60_000 - IST_OFFSET_MS);
+}
+
 /** Today in India, as `YYYY-MM-DD` — the key every slot grid is keyed by. */
 export function istToday(now: Date = new Date()): string {
   return istDateKey(now);

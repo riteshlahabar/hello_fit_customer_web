@@ -10,7 +10,7 @@
 // shift a session by an hour the way a time-zone conversion can.
 
 import type { Booking } from '@/data/bookings';
-import { istDateKey, istToday } from './timezone';
+import { instantFromIst, istDateKey, istToday } from './timezone';
 
 /** `480` → `08:00 AM`. */
 export function clockOf(minute: number): string {
@@ -41,8 +41,8 @@ export function minutesOfDuration(printed: string): number {
 }
 
 /**
- * The local instant, in ms, at `minute` minutes past midnight on calendar
- * day `iso`.
+ * The instant, in ms, at `minute` minutes past midnight **in India** on
+ * calendar day `iso`, whatever zone the reader's device is set to.
  *
  * Built part by part, never `new Date(iso)`: an ISO date string parses as UTC
  * midnight and lands on the day before in any UTC+ zone — the trap
@@ -50,7 +50,7 @@ export function minutesOfDuration(printed: string): number {
  */
 export function instantOf(iso: string, minute: number): number {
   const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d, Math.floor(minute / 60), minute % 60).getTime();
+  return instantFromIst(y, m - 1, d, minute).getTime();
 }
 
 /**

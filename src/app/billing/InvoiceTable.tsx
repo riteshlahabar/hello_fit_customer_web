@@ -19,9 +19,9 @@ import { ReceiptButton } from '@/components/ReceiptButton';
 import {
   listInvoices,
   rupees,
-  shortDate,
   type Invoice,
 } from '@/lib/billing';
+import { ddMmYyyyOfInstant } from '@/lib/clock';
 
 const COLUMNS = 6;
 
@@ -29,7 +29,7 @@ function csv(rows: Invoice[]): string {
   const head = ['Invoice', 'Date', 'Description', 'Booking', 'Taxable', 'Total'];
   const body = rows.map((row) => [
     row.invoiceNo,
-    shortDate(row.issuedAt),
+    ddMmYyyyOfInstant(row.issuedAt),
     row.description,
     row.bookingCode,
     row.taxableValue,
@@ -131,7 +131,7 @@ export function InvoiceTable() {
                 <td>
                   <strong>{row.invoiceNo}</strong>
                 </td>
-                <td>{shortDate(row.issuedAt)}</td>
+                <td>{ddMmYyyyOfInstant(row.issuedAt)}</td>
                 <td>{row.description}</td>
                 <td>{rupees(row.total)}</td>
                 <td>

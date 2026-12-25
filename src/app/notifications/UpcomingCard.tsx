@@ -12,7 +12,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getMyBookings } from '@/lib/bookings';
-import { formatBookingDate } from '@/data/bookings';
+import { ddMmYyyy } from '@/lib/clock';
 import type { Booking } from '@/data/bookings';
 
 export function UpcomingCard() {
@@ -66,7 +66,7 @@ export function UpcomingCard() {
           <>
             <div className="session-top">
               <span className="eyebrow" style={{ letterSpacing: '1px' }}>
-                {formatBookingDate(next.date)} · {next.time}
+                {ddMmYyyy(next.date)} · {next.time}
               </span>
               <span className="pill">{next.payment === 'Paid' ? 'Confirmed' : next.payment}</span>
             </div>

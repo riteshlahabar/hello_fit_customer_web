@@ -18,12 +18,11 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getBookingDetail } from '@/lib/booking';
 import { shownSession } from '@/lib/bookings';
-import { clockOf } from '@/lib/clock';
+import { clockOf, ddMmYyyy } from '@/lib/clock';
 import { STATUS_WORDS } from '@/lib/session-status';
 import type { BookingDetail } from '@/lib/booking';
 import { SessionCodes } from './SessionCodes';
 import { WorkoutGuide, ReadinessChecklist, EquipmentAndSafety } from './WorkoutGuide';
-import { formatBookingDate } from '@/data/bookings';
 
 const initialsOf = (name: string) =>
   name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('') || '—';
@@ -138,7 +137,7 @@ export function SessionDetails() {
 
       <section className="stats">
         <div className="stat"><small>Duration</small><strong>{minutes} min</strong><em>Warm-up to cooldown</em></div>
-        <div className="stat"><small>Date</small><strong style={{ fontSize: '17px' }}>{session ? formatBookingDate(session.sessionDate.slice(0, 10)) : '—'}</strong><em>{session ? `${clockOf(session.fromMinute)} – ${clockOf(session.toMinute)}` : ''}</em></div>
+        <div className="stat"><small>Date</small><strong style={{ fontSize: '17px' }}>{session ? ddMmYyyy(session.sessionDate.slice(0, 10)) : '—'}</strong><em>{session ? `${clockOf(session.fromMinute)} – ${clockOf(session.toMinute)}` : ''}</em></div>
         <div className="stat"><small>Location</small><strong style={{ fontSize: '17px' }}>{booking?.address?.label ?? '—'}</strong><em>{booking?.address?.pincode ?? ''}</em></div>
         <div className="stat"><small>Session status</small><strong id="sessionStatus" style={{ fontSize: '17px' }}>{session ? STATUS_WORDS[session.status] ?? session.status : '—'}</strong><em id="statusNote">{booking?.paymentStatus === 'PAID' ? 'Payment received' : 'Awaiting payment'}</em></div>
       </section>
@@ -161,7 +160,7 @@ export function SessionDetails() {
                 <span style={{ fontSize: '19px' }}>📅</span>
                 <div>
                   <div style={{ fontSize: '11px', fontWeight: '800' }}>
-                    {session ? formatBookingDate(session.sessionDate.slice(0, 10)) : '—'}
+                    {session ? ddMmYyyy(session.sessionDate.slice(0, 10)) : '—'}
                   </div>
                   <div style={{ fontSize: '10px', color: 'var(--muted)', marginTop: '3px' }}>
                     {session ? `${clockOf(session.fromMinute)} – ${clockOf(session.toMinute)}` : ''}

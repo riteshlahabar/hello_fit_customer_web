@@ -20,7 +20,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { loadReviews, ratingSummary, submitReview } from '@/lib/reviews';
 import type { Criterion, MyReview, PendingSession } from '@/lib/reviews';
-import { formatBookingDate } from '@/data/bookings';
+import { ddMmYyyy } from '@/lib/clock';
 
 const STARS = [1, 2, 3, 4, 5];
 
@@ -203,7 +203,7 @@ export function ReviewsBoard() {
                   <option value="">Choose session</option>
                   {sessions.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.service} · {formatBookingDate(s.sessionDate)}
+                      {s.service} · {ddMmYyyy(s.sessionDate)}
                     </option>
                   ))}
                 </select>
@@ -279,7 +279,7 @@ export function ReviewsBoard() {
                 <div className="reviewavatar">{initialsOf(review.trainer)}</div>
                 <div className="reviewwho">
                   <strong>{review.trainer}</strong>
-                  <small>{review.service} · {review.date ? formatBookingDate(review.date) : 'Session'}</small>
+                  <small>{review.service} · {review.date ? ddMmYyyy(review.date) : 'Session'}</small>
                 </div>
               </div>
               <div className="reviewstars">{starString(review.rating)}</div>

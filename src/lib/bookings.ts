@@ -15,7 +15,7 @@ import { tokenStore } from './auth';
 import { confirmedHref } from './category-flow';
 import { sessionCode } from './session-code';
 import { countSessions, isSessionLeft } from './session-counts';
-import { istToday, istWallClock } from './timezone';
+import { istDateKey, istToday, istWallClock } from './timezone';
 import type { Booking, BookingStatus } from '@/data/bookings';
 
 interface ApiSession {
@@ -132,8 +132,9 @@ function toBooking(row: ApiBooking, until: ShownUntil): Booking {
 
   // `sessionDate` is a date column; the API serialises it as an ISO instant,
   // so only the day part is taken. Never `new Date(...)` on it — that is the
-  // off-by-one in the backend's calendar.ts note.
-  const date = (shown?.sessionDate ?? row.createdAt).slice(0, 10);
+  // off-by-one in the backend's calendar.ts note. `createdAt` is a real
+  // instant, so its day is the Indian one, not the UTC one.
+  const date = shown ? shown.sessionDate.slice(0, 10) : istDateKey(new Date(row.createdAt));
 
   const minutes =
     shown && shown.toMinute > shown.fromMinute

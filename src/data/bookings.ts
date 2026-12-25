@@ -80,12 +80,4 @@ export const statusLabel: Record<BookingStatus, string> = {
   cancelled: 'Cancelled',
 };
 
-/** "2026-11-02" -> "2 Nov 2026". Split on the string, never `new Date('2026-11-02')`:
- *  that parses as UTC midnight and shifts a day backwards in any UTC+ timezone. */
-export function formatBookingDate(iso: string): string {
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${d} ${months[m - 1]} ${y}`;
-}
-
 export const money = (n: number) => `₹${n.toLocaleString('en-IN')}`;

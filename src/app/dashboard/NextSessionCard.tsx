@@ -10,8 +10,8 @@
 // instant it is handed. Choosing *which* session is `LiveSections`' job, and
 // the ticking clock is `useNow`'s.
 
-import { formatBookingDate, type Booking } from '@/data/bookings';
-import { sessionWindow } from '@/lib/clock';
+import type { Booking } from '@/data/bookings';
+import { ddMmYyyy, sessionWindow } from '@/lib/clock';
 import { SessionCountLabels } from './SessionCountLabels';
 
 const pad = (value: number) => String(Math.floor(value)).padStart(2, '0');
@@ -61,7 +61,7 @@ export function NextSessionCard({ booking, now }: { booking: Booking; now: numbe
       <div className="countdown">
         <div className="countdown-head">
           <strong>{started ? 'Session is underway' : 'Session starts in'}</strong>
-          <span>{formatBookingDate(booking.date).toUpperCase()}</span>
+          <span>{ddMmYyyy(booking.date)}</span>
         </div>
         <div className="count-grid">
           <div className="count-cell">
@@ -81,7 +81,7 @@ export function NextSessionCard({ booking, now }: { booking: Booking; now: numbe
           <div className="detail-line">
             <span>◷</span>
             <span>
-              <b>{formatBookingDate(booking.date)}</b>
+              <b>{ddMmYyyy(booking.date)}</b>
               <br />
               {booking.time}
             </span>

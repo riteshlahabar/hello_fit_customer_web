@@ -22,9 +22,9 @@ import {
   listRefunds,
   refundTone,
   rupees,
-  shortDate,
   type Refund,
 } from '@/lib/billing';
+import { ddMmYyyyOfInstant } from '@/lib/clock';
 
 const PILL: Record<string, string> = {
   ok: 'processed',
@@ -116,7 +116,7 @@ export function RefundList() {
                 Booking: <strong>{refund.bookingCode}</strong>
               </span>
               <span>
-                Raised: <strong>{shortDate(refund.requestedAt)}</strong>
+                Raised: <strong>{ddMmYyyyOfInstant(refund.requestedAt)}</strong>
               </span>
               {refund.slabApplied && (
                 <span>
@@ -125,7 +125,7 @@ export function RefundList() {
               )}
               {refund.processedAt && (
                 <span>
-                  Settled: <strong>{shortDate(refund.processedAt)}</strong>
+                  Settled: <strong>{ddMmYyyyOfInstant(refund.processedAt)}</strong>
                 </span>
               )}
             </div>

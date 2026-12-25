@@ -10,7 +10,7 @@
 // shift a session by an hour the way a time-zone conversion can.
 
 import type { Booking } from '@/data/bookings';
-import { istToday } from './timezone';
+import { istDateKey, istToday } from './timezone';
 
 /** `480` → `08:00 AM`. */
 export function clockOf(minute: number): string {
@@ -107,24 +107,27 @@ export function weekdayOf(iso: string): number {
  *
  * `dd-mm-yyyy` is the project rule for a date a person reads, so `long`
  * carries it alongside the weekday rather than the locale's own order.
+ * Built and read in UTC, so the reader's zone cannot move the day.
  */
 export function dateParts(iso: string) {
   const [y, m, d] = iso.split('-').map(Number);
-  const when = new Date(y, m - 1, d);
+  const when = new Date(Date.UTC(y, m - 1, d));
+  const weekday = when.toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' }).toUpperCase();
   const day = String(d).padStart(2, '0');
   const month = String(m).padStart(2, '0');
 
   return {
-    weekday: when.toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase(),
+    weekday,
     day,
-    monthName: when.toLocaleDateString('en-IN', { month: 'short' }).toUpperCase(),
+    monthName: when.toLocaleDateString('en-IN', { month: 'short', timeZone: 'UTC' }).toUpperCase(),
     /** "SAT, 21-11-2026" — rule 4, `state/date-format.md`. */
-    long: `${when.toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase()}, ${day}-${month}-${y}`,
+    long: `${weekday}, ${day}-${month}-${y}`,
   };
 }
 
 /**
- * `2026-11-21` → `21-11-2026`. Rule 4, with no weekday attached.
+ * `2026-11-21` → `21-11-2026`. Rule 4, with no weekday attached. For a
+ * calendar day; an instant goes through `ddMmYyyyOfInstant` below.
  *
  * `dateParts().long` already prints the rule's order, but it leads with the
  * weekday because every caller so far was a session date, where the day of
@@ -134,4 +137,14 @@ export function dateParts(iso: string) {
 export function ddMmYyyy(iso: string): string {
   const [y, m, d] = iso.split('-');
   return y && m && d ? `${d}-${m}-${y}` : '';
+}
+
+/**
+ * `2026-12-24T18:45:00.000Z` → `25-12-2026`: the Indian day an instant falls
+ * on, for a timestamp such as an invoice's. Never for a session date, which is
+ * already a day. Unreadable → empty.
+ */
+export function ddMmYyyyOfInstant(iso: string): string {
+  const instant = new Date(iso);
+  return Number.isNaN(instant.getTime()) ? '' : ddMmYyyy(istDateKey(instant));
 }

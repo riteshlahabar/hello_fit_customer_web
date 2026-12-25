@@ -14,7 +14,7 @@
 //   * **The bars are counts, not invented percentages.** A provider with four
 //     reviews shows four; `distribution` is keyed by star.
 
-import { shortDate } from '@/lib/billing';
+import { ddMmYyyyOfInstant } from '@/lib/clock';
 import type { ProviderReviewsPayload } from '@/lib/provider-profile';
 import { starRow } from './bits';
 
@@ -82,7 +82,7 @@ export function ProfileReviews({
             <div>
               <strong>Verified customer</strong>
               <small>
-                {review.publishedAt ? shortDate(review.publishedAt) : 'Recent'}
+                {review.publishedAt ? ddMmYyyyOfInstant(review.publishedAt) : 'Recent'}
               </small>
             </div>
           </div>

@@ -4,11 +4,11 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   bookings as allBookings,
-  formatBookingDate,
   statusLabel,
   type Booking,
   type BookingStatus,
 } from "@/data/bookings";
+import { ddMmYyyy } from '@/lib/clock';
 import { BookingActions } from './BookingActions';
 import { QuestionsDue } from './QuestionsDue';
 
@@ -138,7 +138,7 @@ export function BookingList({ bookings = allBookings }: { bookings?: Booking[] }
               <div className="details">
                 <div className="detail">
                   <label>Session date</label>
-                  <strong>{formatBookingDate(b.date)}</strong>
+                  <strong>{ddMmYyyy(b.date)}</strong>
                 </div>
                 <div className="detail">
                   <label>Time</label>

@@ -1,0 +1,64 @@
+/* "Session ends at 09:00 AM" — derived, never a second control. */
+[data-hf-page="booking"] .session-span {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: var(--ink);
+}
+
+[data-hf-page="booking"] .session-span small { color: var(--muted); font-size: 9px; }
+
+/* Add-a-new-address, inside the location step. */
+[data-hf-page="booking"] .add-address {
+  margin-top: 12px;
+  background: white;
+  border: 1px dashed #d9cabb;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 11px;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+
+[data-hf-page="booking"] .add-address:hover { border-color: var(--orange); color: var(--orange); }
+
+[data-hf-page="booking"] .address-form {
+  margin-top: 13px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fffaf4;
+}
+
+[data-hf-page="booking"] .address-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+/* Step 4 restates the three panels behind it, which can no longer be seen. */
+[data-hf-page="booking"] .review-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #f0e7de;
+}
+
+[data-hf-page="booking"] .review-facts dt {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+[data-hf-page="booking"] .review-facts dd { margin: 0; font-size: 12px; font-weight: 700; }
+[data-hf-page="booking"] .review-facts dd small { display: block; font-size: 9px; font-weight: 400; color: #83796e; margin-top: 2px; }
+
+[data-hf-page="booking"] .review-note { font-size: 9px; color: var(--muted); margin: 12px 0 0; }
+
+[data-hf-page="booking"] .date-option:disabled { opacity: 0.4; cursor: not-allowed; }

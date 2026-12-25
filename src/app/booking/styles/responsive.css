@@ -1,0 +1,66 @@
+@media(max-width:1000px) {
+[data-hf-page="booking"] .nav-links {gap:13px}
+[data-hf-page="booking"] .layout {grid-template-columns:minmax(0,1fr) 300px}
+[data-hf-page="booking"] .service-grid {grid-template-columns:1fr}
+[data-hf-page="booking"] .service-option {display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center}
+[data-hf-page="booking"] .service-icon {margin:0}
+[data-hf-page="booking"] .service-option p {min-height:0;margin:4px 0 0}
+[data-hf-page="booking"] .service-option .radio {top:10px;right:10px}
+[data-hf-page="booking"] .service-option strong {padding-right:15px}
+[data-hf-page="booking"] .service-price {grid-column:3;grid-row:1}
+[data-hf-page="booking"] .footer-grid {grid-template-columns:1.2fr 1fr 1fr}
+[data-hf-page="booking"] .footer-col:last-child {grid-column:2}
+}
+@media(max-width:760px) {
+[data-hf-page="booking"] .container {width:calc(100% - 30px)}
+[data-hf-page="booking"] .nav {height:66px}
+[data-hf-page="booking"] .brand {min-width:0}
+[data-hf-page="booking"] .brand img {width:38px;height:38px}
+[data-hf-page="booking"] .brand-text strong {font-size:23px}
+[data-hf-page="booking"] .nav-links {display:none;position:absolute;left:0;right:0;top:66px;background:var(--ivory);padding:8px 20px 18px;box-shadow:0 14px 20px #0001;flex-direction:column;align-items:stretch;gap:0}
+[data-hf-page="booking"] .nav-links.open {display:flex}
+[data-hf-page="booking"] .nav-links a {padding:12px 3px}
+[data-hf-page="booking"] .nav-links a.active:after {display:none}
+[data-hf-page="booking"] .nav-actions .login {display:none}
+[data-hf-page="booking"] .nav-actions .btn {padding:10px 12px}
+[data-hf-page="booking"] .hamb {display:block}
+[data-hf-page="booking"] .intro {align-items:start;flex-direction:column;gap:12px}
+[data-hf-page="booking"] .steps {grid-template-columns:repeat(2,1fr)}
+[data-hf-page="booking"] .layout {grid-template-columns:1fr}
+[data-hf-page="booking"] .summary-card {position:static;order:-1}
+[data-hf-page="booking"] .service-grid {grid-template-columns:1fr 1fr}
+[data-hf-page="booking"] .service-option {display:block}
+[data-hf-page="booking"] .service-icon {margin-bottom:10px}
+[data-hf-page="booking"] .service-option .radio {top:10px;right:10px}
+[data-hf-page="booking"] .service-option p {min-height:32px}
+[data-hf-page="booking"] .service-price {margin-top:8px}
+[data-hf-page="booking"] .location-options {grid-template-columns:1fr}
+[data-hf-page="booking"] .location-option {display:grid;grid-template-columns:35px 1fr;align-items:center;gap:8px}
+[data-hf-page="booking"] .location-option .loc-icon {grid-row:span 2;margin:0}
+[data-hf-page="booking"] .date-grid {grid-template-columns:repeat(3,1fr)}
+[data-hf-page="booking"] .time-grid {grid-template-columns:repeat(2,1fr)}
+[data-hf-page="booking"] .footer-grid {grid-template-columns:1fr 1fr;gap:23px 16px}
+[data-hf-page="booking"] .footer-brand {grid-column:1/-1}
+[data-hf-page="booking"] .footer-col:last-child {grid-column:auto}
+[data-hf-page="booking"] .footer-bottom {flex-direction:column;gap:4px}
+}
+@media(max-width:430px) {
+[data-hf-page="booking"] .announcement {font-size:8px}
+[data-hf-page="booking"] .nav-actions {gap:3px}
+[data-hf-page="booking"] .nav-actions .btn {font-size:10px;padding:9px 10px}
+[data-hf-page="booking"] .steps {gap:7px}
+[data-hf-page="booking"] .step {padding:10px;gap:7px}
+[data-hf-page="booking"] .step strong {font-size:9px}
+[data-hf-page="booking"] .step small {font-size:8px}
+[data-hf-page="booking"] .panel {padding:16px}
+[data-hf-page="booking"] .service-grid {grid-template-columns:1fr}
+[data-hf-page="booking"] .service-option {display:grid;grid-template-columns:38px 1fr auto}
+[data-hf-page="booking"] .service-icon {margin:0}
+[data-hf-page="booking"] .service-option p {min-height:0}
+[data-hf-page="booking"] .service-price {margin-top:0}
+[data-hf-page="booking"] .field-grid {grid-template-columns:1fr}
+[data-hf-page="booking"] .field.full {grid-column:auto}
+[data-hf-page="booking"] .summary-card {padding:17px}
+[data-hf-page="booking"] .bottom-actions .btn {padding-inline:14px}
+[data-hf-page="booking"] .footer-grid {gap:20px 13px}
+}

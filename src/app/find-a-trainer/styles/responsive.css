@@ -1,0 +1,57 @@
+@media(max-width:1000px) {
+[data-hf-page="find-a-trainer"] .nav-links {gap:14px}
+[data-hf-page="find-a-trainer"] .brand {min-width:165px}
+[data-hf-page="find-a-trainer"] .search-panel {grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-hf-page="find-a-trainer"] .search-panel .btn {grid-column:1/-1}
+[data-hf-page="find-a-trainer"] .content-layout {grid-template-columns:210px 1fr}
+[data-hf-page="find-a-trainer"] .trainer-list {gap:12px}
+[data-hf-page="find-a-trainer"] .trainer-card .photo {height:160px}
+[data-hf-page="find-a-trainer"] .footer-grid {grid-template-columns:1.2fr 1fr 1fr}
+[data-hf-page="find-a-trainer"] .footer-col:last-child {grid-column:2}
+}
+@media(max-width:720px) {
+[data-hf-page="find-a-trainer"] .container {width:calc(100% - 30px)}
+[data-hf-page="find-a-trainer"] .nav {height:66px}
+[data-hf-page="find-a-trainer"] .brand img {width:38px;height:38px}
+[data-hf-page="find-a-trainer"] .brand-text strong {font-size:23px}
+[data-hf-page="find-a-trainer"] .nav-links {display:none;position:absolute;left:0;right:0;top:66px;background:var(--ivory);padding:8px 20px 18px;box-shadow:0 14px 20px #0001;flex-direction:column;align-items:stretch;gap:0}
+[data-hf-page="find-a-trainer"] .nav-links.open {display:flex}
+[data-hf-page="find-a-trainer"] .nav-links a {padding:12px 3px}
+[data-hf-page="find-a-trainer"] .nav-links a.active:after {display:none}
+[data-hf-page="find-a-trainer"] .nav-actions .login {display:none}
+[data-hf-page="find-a-trainer"] .nav-actions .btn {padding:10px 13px}
+[data-hf-page="find-a-trainer"] .hamb {display:block}
+[data-hf-page="find-a-trainer"] .page-hero {grid-template-columns:1fr;padding:27px 23px;gap:20px}
+[data-hf-page="find-a-trainer"] .page-hero:before {background:linear-gradient(90deg,rgba(22,22,20,.95),rgba(22,22,20,.65)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80') center/cover}
+[data-hf-page="find-a-trainer"] .hero-side {justify-self:start;max-width:100%;width:100%}
+[data-hf-page="find-a-trainer"] .search-panel {grid-template-columns:1fr;padding:11px}
+[data-hf-page="find-a-trainer"] .search-panel .btn {grid-column:auto}
+[data-hf-page="find-a-trainer"] .content-layout {grid-template-columns:1fr}
+[data-hf-page="find-a-trainer"] .filters-panel {position:static}
+[data-hf-page="find-a-trainer"] .filters-panel.collapsed .filter-group {display:none}
+[data-hf-page="find-a-trainer"] .filters-panel.collapsed .filters-top {margin:0}
+[data-hf-page="find-a-trainer"] .results-head {align-items:start;flex-direction:column}
+[data-hf-page="find-a-trainer"] .sort {width:100%;justify-content:space-between}
+[data-hf-page="find-a-trainer"] .trainer-list {grid-template-columns:1fr}
+[data-hf-page="find-a-trainer"] .trainer-card {display:grid;grid-template-columns:40% 60%}
+[data-hf-page="find-a-trainer"] .trainer-card .photo {height:100%;min-height:235px}
+[data-hf-page="find-a-trainer"] .trainer-info {padding:13px}
+[data-hf-page="find-a-trainer"] .trainer-bio {min-height:0}
+[data-hf-page="find-a-trainer"] .card-bottom .btn {padding:9px}
+[data-hf-page="find-a-trainer"] .cta {padding:25px 22px;display:block}
+[data-hf-page="find-a-trainer"] .cta .btn {margin-top:18px}
+[data-hf-page="find-a-trainer"] .footer-grid {grid-template-columns:1fr 1fr;gap:23px 16px}
+[data-hf-page="find-a-trainer"] .footer-brand {grid-column:1/-1}
+[data-hf-page="find-a-trainer"] .footer-col:last-child {grid-column:auto}
+[data-hf-page="find-a-trainer"] .footer-bottom {flex-direction:column;gap:4px}
+}
+@media(max-width:400px) {
+[data-hf-page="find-a-trainer"] .announcement {font-size:8px}
+[data-hf-page="find-a-trainer"] .nav-actions {gap:4px}
+[data-hf-page="find-a-trainer"] .nav-actions .btn {font-size:10px;padding:9px 11px}
+[data-hf-page="find-a-trainer"] .trainer-card {grid-template-columns:1fr}
+[data-hf-page="find-a-trainer"] .trainer-card .photo {height:190px;min-height:0}
+[data-hf-page="find-a-trainer"] .trainer-bio {min-height:0}
+[data-hf-page="find-a-trainer"] .mini-stats {gap:12px}
+[data-hf-page="find-a-trainer"] .mini-stats b {font-size:15px}
+}

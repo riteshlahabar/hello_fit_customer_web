@@ -1,0 +1,68 @@
+@media(max-width:950px) {
+[data-hf-page="home"] .nav-links {gap:16px}
+[data-hf-page="home"] .hero-grid {gap:20px}
+[data-hf-page="home"] .hero-art {min-height:420px}
+[data-hf-page="home"] .category-grid {grid-template-columns:repeat(2,1fr)}
+[data-hf-page="home"] .search-panel {grid-template-columns:1fr 1fr}
+[data-hf-page="home"] .search-field:nth-child(2) {border-right:0}
+[data-hf-page="home"] .search-panel .btn {grid-column:1/-1}
+[data-hf-page="home"] .how-grid {gap:35px}
+[data-hf-page="home"] .footer-grid {grid-template-columns:1.4fr 1fr 1fr}
+[data-hf-page="home"] .footer-col:last-child {grid-column:2}
+}
+@media(max-width:700px) {
+[data-hf-page="home"] .container {width:min(100% - 30px,520px)}
+[data-hf-page="home"] .announcement {font-size:9px}
+[data-hf-page="home"] .nav {min-height:70px}
+[data-hf-page="home"] .menu-toggle {display:block}
+[data-hf-page="home"] .nav-links {display:none;position:absolute;top:70px;left:0;right:0;background:var(--ivory);padding:18px 22px 22px;flex-direction:column;align-items:stretch;gap:16px;border-bottom:1px solid var(--line)}
+[data-hf-page="home"] .nav-links.open {display:flex}
+[data-hf-page="home"] .nav-actions .btn-ghost {display:none}
+[data-hf-page="home"] .nav-actions .btn {padding:10px 13px;font-size:10px}
+[data-hf-page="home"] .brand-word {font-size:25px}
+[data-hf-page="home"] .brand-mark {width:31px;height:31px}
+[data-hf-page="home"] .hero {padding:40px 0 50px}
+[data-hf-page="home"] .hero-grid {grid-template-columns:1fr;gap:18px}
+[data-hf-page="home"] h1 {font-size:57px;max-width:490px}
+[data-hf-page="home"] .hero-copy {font-size:12px}
+[data-hf-page="home"] .hero-art {min-height:390px;margin-top:8px}
+[data-hf-page="home"] .hero-photo {inset:12px 20px 5px 32px}
+[data-hf-page="home"] .sun-disc {width:100px;height:100px;right:0}
+[data-hf-page="home"] .rating-card {top:70px}
+[data-hf-page="home"] .booking-card {bottom:22px}
+[data-hf-page="home"] .trust-grid {grid-template-columns:1fr 1fr;gap:20px 8px}
+[data-hf-page="home"] .trust-item {justify-content:flex-start;border:0;padding-left:8px}
+[data-hf-page="home"] section {padding:60px 0}
+[data-hf-page="home"] .section-head {display:block}
+[data-hf-page="home"] .section-head p {margin-top:13px}
+[data-hf-page="home"] .section-head .text-link {display:inline-block;margin-top:16px}
+[data-hf-page="home"] .category-grid {gap:11px}
+[data-hf-page="home"] .category-card {min-height:205px;border-radius:16px}
+[data-hf-page="home"] .category-content {left:13px;bottom:14px}
+[data-hf-page="home"] .category-content h3 {font-size:21px}
+[data-hf-page="home"] .category-content p {font-size:9px}
+[data-hf-page="home"] .circle-arrow {width:29px;height:29px;right:11px;bottom:14px}
+[data-hf-page="home"] .search-panel {grid-template-columns:1fr;padding:10px;gap:0}
+[data-hf-page="home"] .search-field {border-right:0;border-bottom:1px solid var(--line);padding:12px}
+[data-hf-page="home"] .search-panel .btn {margin:10px}
+[data-hf-page="home"] .trainer-grid {grid-template-columns:1fr;gap:16px}
+[data-hf-page="home"] .trainer-image {height:250px}
+[data-hf-page="home"] .trainer-card {max-width:440px;width:100%;margin:auto}
+[data-hf-page="home"] .how-grid {grid-template-columns:1fr;gap:30px}
+[data-hf-page="home"] .how-visual {min-height:340px}
+[data-hf-page="home"] .steps {gap:20px}
+[data-hf-page="home"] .quote-band {padding-bottom:60px}
+[data-hf-page="home"] .quote-box {padding:30px 25px;display:block}
+[data-hf-page="home"] .quote-box .btn {margin-top:22px}
+[data-hf-page="home"] .quote-box:after {right:-5%;font-size:160px}
+[data-hf-page="home"] .footer-grid {grid-template-columns:1fr 1fr;gap:28px 18px}
+[data-hf-page="home"] .footer-brand {grid-column:1/-1}
+[data-hf-page="home"] .footer-col:last-child {grid-column:auto}
+[data-hf-page="home"] .footer-bottom {display:block;line-height:2}
+}
+@media(max-width:390px) {
+[data-hf-page="home"] h1 {font-size:48px}
+[data-hf-page="home"] .nav-actions .btn-primary {padding:9px 11px}
+[data-hf-page="home"] .category-card {min-height:180px}
+[data-hf-page="home"] .category-content h3 {font-size:18px}
+}

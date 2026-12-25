@@ -1,0 +1,12 @@
+[data-hf-page="home"] footer {background:var(--ink);color:white;padding:56px 0 22px}
+[data-hf-page="home"] .footer-grid {display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:42px}
+[data-hf-page="home"] .footer-brand .brand-word {font-size:30px}
+[data-hf-page="home"] .footer-brand p {max-width:280px;color:#b9b3aa;font-size:11px;margin-top:18px}
+[data-hf-page="home"] .socials {display:flex;gap:9px;margin-top:18px}
+[data-hf-page="home"] .socials a {width:31px;height:31px;border:1px solid #4a4944;border-radius:50%;display:grid;place-items:center;font-size:11px}
+[data-hf-page="home"] .footer-col h4 {font-size:11px;margin:4px 0 17px;letter-spacing:.08em;text-transform:uppercase}
+[data-hf-page="home"] .footer-col a {display:block;color:#b9b3aa;font-size:11px;margin:10px 0}
+[data-hf-page="home"] .footer-col a:hover {color:#ff8a77}
+[data-hf-page="home"] .footer-bottom {border-top:1px solid #3c3b36;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#aaa49b;font-size:10px}
+[data-hf-page="home"] .toast {position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:white;border-radius:999px;padding:12px 18px;font-size:12px;box-shadow:var(--shadow);transition:.25s;z-index:100}
+[data-hf-page="home"] .toast.show {opacity:1;transform:translate(-50%,0)}

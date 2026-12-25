@@ -1,0 +1,67 @@
+[data-hf-page="checkout"] .checkout-hero {padding:28px 0 20px}
+[data-hf-page="checkout"] .checkout-hero h1 {font:400 clamp(40px,5vw,58px)/1 Anton,sans-serif;text-transform:uppercase;margin:10px 0}
+[data-hf-page="checkout"] .checkout-hero h1 span {color:var(--orange)}
+[data-hf-page="checkout"] .checkout-hero p {color:var(--muted);font-size:11px;max-width:650px}
+[data-hf-page="checkout"] .progress {display:flex;align-items:center;gap:9px;margin:24px 0}
+[data-hf-page="checkout"] .progress-step {display:flex;align-items:center;gap:8px;font-size:10px;color:#8e8378;white-space:nowrap}
+[data-hf-page="checkout"] .progress-step b {width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#eee4da}
+[data-hf-page="checkout"] .progress-step.done b, [data-hf-page="checkout"] .progress-step.active b {background:var(--orange);color:white}
+[data-hf-page="checkout"] .progress-step.active {color:var(--ink);font-weight:700}
+[data-hf-page="checkout"] .progress-line {height:1px;background:#dfd1c4;flex:1;min-width:12px}
+[data-hf-page="checkout"] .checkout-layout {display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start;margin-bottom:55px}
+[data-hf-page="checkout"] .checkout-card {background:white;border:1px solid var(--line);border-radius:18px;padding:23px;margin-bottom:17px;box-shadow:0 7px 24px #16161404}
+[data-hf-page="checkout"] .checkout-card h2 {font:400 24px Anton,sans-serif;text-transform:uppercase;margin:0 0 5px}
+[data-hf-page="checkout"] .muted {font-size:10px;color:var(--muted)}
+[data-hf-page="checkout"] .payment-methods {display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+[data-hf-page="checkout"] .payment-method {border:1px solid var(--line);border-radius:12px;padding:14px;background:#fffaf5;text-align:left;display:flex;gap:10px;align-items:center}
+[data-hf-page="checkout"] .payment-method.selected {border:2px solid var(--orange);padding:13px;background:#fff3ef}
+[data-hf-page="checkout"] .pay-icon {width:38px;height:38px;border-radius:10px;background:#f4e8dc;display:grid;place-items:center;font-size:19px}
+[data-hf-page="checkout"] .payment-method strong {display:block;font-size:11px}
+[data-hf-page="checkout"] .payment-method small {display:block;font-size:9px;color:var(--muted);margin-top:3px}
+[data-hf-page="checkout"] .method-check {margin-left:auto;color:var(--orange);font-size:16px}
+[data-hf-page="checkout"] .payment-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+[data-hf-page="checkout"] .field label {display:block;font-size:10px;font-weight:600;margin-bottom:6px}
+[data-hf-page="checkout"] .field input, [data-hf-page="checkout"] .field select {width:100%;border:1px solid #e5dacf;border-radius:10px;background:#fffaf5;padding:12px;font-size:11px;outline:none;color:var(--ink)}
+[data-hf-page="checkout"] .field input:focus, [data-hf-page="checkout"] .field select:focus {border-color:var(--orange);box-shadow:0 0 0 3px #e33e2914}
+[data-hf-page="checkout"] .field.full {grid-column:1/-1}
+[data-hf-page="checkout"] .upi-options {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+[data-hf-page="checkout"] .upi-chip {border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:white;font-size:10px}
+[data-hf-page="checkout"] .upi-chip.selected {border-color:var(--orange);background:#fff3ef;color:var(--orange)}
+[data-hf-page="checkout"] .notice {background:#f4f8f1;border:1px solid #d8e6d1;color:#4f704e;border-radius:11px;padding:12px;font-size:10px;line-height:1.6;margin-top:15px}
+[data-hf-page="checkout"] .order-summary {background:white;border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:96px;box-shadow:var(--shadow)}
+[data-hf-page="checkout"] .order-summary h2 {font:400 25px Anton,sans-serif;text-transform:uppercase;margin:0 0 16px}
+[data-hf-page="checkout"] .summary-trainer {display:flex;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+[data-hf-page="checkout"] .avatar {width:56px;height:56px;border-radius:12px;object-fit:cover;background:#f0dfd1}
+[data-hf-page="checkout"] .summary-trainer strong {font-size:11px;display:block}
+[data-hf-page="checkout"] .summary-trainer small {font-size:9px;color:var(--muted);display:block}
+[data-hf-page="checkout"] .order-line {display:flex;justify-content:space-between;gap:12px;font-size:10px;margin:12px 0;color:#71685f}
+[data-hf-page="checkout"] .order-line strong {color:var(--ink);text-align:right}
+[data-hf-page="checkout"] .order-total {border-top:1px dashed #d8c8b8;padding-top:14px;margin-top:15px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+[data-hf-page="checkout"] .order-total strong {font-size:24px;color:var(--orange)}
+[data-hf-page="checkout"] .pay-button {width:100%;margin-top:16px}
+[data-hf-page="checkout"] .secure-note {font-size:9px;text-align:center;color:#63806a;margin-top:12px}
+[data-hf-page="checkout"] .fine-print {font-size:9px;color:var(--muted);line-height:1.7;margin-top:13px}
+[data-hf-page="checkout"] .coupon-row {display:flex;gap:8px;margin-top:14px}
+[data-hf-page="checkout"] .coupon-row input {min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:11px;font-size:10px}
+[data-hf-page="checkout"] .coupon-row button {border:1px solid var(--orange);color:var(--orange);background:white;border-radius:9px;padding:0 13px;font-size:10px;font-weight:700}
+[data-hf-page="checkout"] .back-row {display:flex;justify-content:space-between;align-items:center;margin:0 0 30px}
+[data-hf-page="checkout"] .text-btn {border:0;background:none;font-weight:700;font-size:10px;color:#71685f}
+[data-hf-page="checkout"] .toast {position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:12px 18px;border-radius:12px;font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:100}
+[data-hf-page="checkout"] .toast.show {opacity:1;transform:translate(-50%,0)}
+[data-hf-page="checkout"] .secure-pill {background:#eaf3e9;color:#58765c;border-radius:999px;padding:8px 11px;font-size:9px;white-space:nowrap}
+@media(max-width:850px) {
+[data-hf-page="checkout"] .checkout-layout {grid-template-columns:1fr}
+[data-hf-page="checkout"] .order-summary {position:static}
+[data-hf-page="checkout"] .checkout-hero {padding-top:20px}
+}
+@media(max-width:560px) {
+[data-hf-page="checkout"] .container {width:calc(100% - 28px)}
+[data-hf-page="checkout"] .checkout-card {padding:17px}
+[data-hf-page="checkout"] .payment-methods {grid-template-columns:1fr}
+[data-hf-page="checkout"] .payment-fields {grid-template-columns:1fr}
+[data-hf-page="checkout"] .progress-step {font-size:0;gap:0}
+[data-hf-page="checkout"] .progress-step b {font-size:10px}
+[data-hf-page="checkout"] .progress-line {min-width:5px}
+[data-hf-page="checkout"] .back-row {align-items:flex-start;gap:10px}
+[data-hf-page="checkout"] .secure-pill {white-space:normal;text-align:center}
+}

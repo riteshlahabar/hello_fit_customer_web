@@ -8,7 +8,7 @@ import { settleSlot, settleStep } from '../src/app/booking/settle.ts';
 
 const row = (fromMinute) => ({ fromMinute, toMinute: fromMinute + 60, fromTime: '', toTime: '', availableInstructors: 0 });
 const choices = {
-  trainerId: 't', serviceId: 's', packageId: 'p', categoryId: 'c', addressId: 'a',
+  trainerId: 't', trainerFirst: true, serviceId: 's', packageId: 'p', categoryId: 'c', addressId: 'a',
   notes: 'ring & wait', date: '2026-12-30', slot: row(540), step: 3,
 };
 const read = (link) => readBookingLink(new URLSearchParams(link.split('?')[1] ?? ''));
@@ -22,7 +22,7 @@ test('an empty booking is the bare page', () => {
 });
 
 test('checkout goes back to the review step', () => {
-  const back = read(backToBooking('service=s&package=p&address=a&date=2026-12-30&from=540&to=600&notes=ring+%26+wait&trainer=t&category=c'));
+  const back = read(backToBooking('service=s&package=p&address=a&date=2026-12-30&from=540&to=600&notes=ring+%26+wait&trainer=t&first=trainer&category=c'));
   assert.deepEqual(back, { ...choices, step: 4 });
   assert.equal(backToBooking(''), '/booking');
 });

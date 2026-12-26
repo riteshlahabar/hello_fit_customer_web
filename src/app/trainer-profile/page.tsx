@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { categoryParam } from '@/lib/category-flow';
+import { categoryParam, trainerFirstParam } from '@/lib/category-flow';
 import { getProvider, getProviderReviews } from '@/lib/provider-profile';
 import { ProfileHero } from './ProfileHero';
 import { ProfileTabs } from './ProfileTabs';
@@ -59,9 +59,10 @@ export default async function TrainerProfilePage({
     service?: string;
     package?: string;
     category?: string;
+    first?: string;
   }>;
 }) {
-  const { id, service, package: packageId, category } = await searchParams;
+  const { id, service, package: packageId, category, first } = await searchParams;
 
   if (!id) return <NotFound reason="No trainer selected" />;
 
@@ -91,7 +92,9 @@ export default async function TrainerProfilePage({
   const bookBase =
     `/booking?trainer=${provider.id}` +
     (packageId ? `&package=${packageId}` : '') +
-    categoryParam(category);
+    categoryParam(category) +
+    // Opened with no service chosen, the trainer is the first choice.
+    trainerFirstParam(!service || first === 'trainer');
 
   /** One row of the profile's service list — that service, this trainer. */
   const serviceHref = (serviceId: string) => `${bookBase}&service=${serviceId}`;

@@ -13,6 +13,14 @@ export const categoryParam = (categoryId?: string): string =>
   categoryId ? `&category=${encodeURIComponent(categoryId)}` : '';
 
 /**
+ * Marks a booking whose trainer was chosen before its service. Both kinds
+ * carry the same trainer and service, but only this one takes the trainer
+ * back to the packages page: the other chose the service first, and is still
+ * free to pick anyone who teaches it.
+ */
+export const trainerFirstParam = (first: boolean): string => (first ? '&first=trainer' : '');
+
+/**
  * The packages page, on a category and optionally one of its services.
  * `trainerId` is a trainer chosen before the service: the page then offers
  * what that trainer teaches, and hands the trainer on to the booking.

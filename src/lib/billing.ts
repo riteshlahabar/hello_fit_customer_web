@@ -77,6 +77,25 @@ export async function listRefunds(): Promise<Refund[] | null> {
   return result.ok ? result.data : [];
 }
 
+/**
+ * Every refund, past the API's page size, for sums that must be right. Null
+ * when any part could not be read: a sum of some of them would be wrong.
+ */
+export async function listAllRefunds(): Promise<Refund[] | null> {
+  const token = tokenStore.access;
+  if (!token) return null;
+
+  const rows: Refund[] = [];
+  for (let page = 1, pages = 1; page <= pages; page += 1) {
+    const result = await apiGetResult<Refund[]>(`/app/customer/refunds?page=${page}`, { token });
+    if (!result.ok) return null;
+
+    rows.push(...result.data);
+    pages = (result.meta as { pages?: number } | undefined)?.pages ?? 1;
+  }
+  return rows;
+}
+
 export const rupees = (value: number) =>
   `₹${value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 

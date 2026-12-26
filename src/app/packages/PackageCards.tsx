@@ -29,7 +29,7 @@
 // page after it, all the way to `POST /bookings`.
 
 import { useRouter } from 'next/navigation';
-import { categoryParam } from '@/lib/category-flow';
+import { categoryParam, trainerFirstParam } from '@/lib/category-flow';
 import type { Package } from '@/lib/packages';
 import { caption, plural, rupees, terms } from './package-card.text';
 
@@ -131,7 +131,7 @@ export function PackageCards({
             onClick={() =>
               router.push(
                 serviceId
-                  ? `${trainerId ? `/booking?trainer=${trainerId}&` : '/find-a-trainer?'}service=${serviceId}&package=${pack.id}${categoryParam(categoryId)}`
+                  ? `${trainerId ? `/booking?trainer=${trainerId}&` : '/find-a-trainer?'}service=${serviceId}&package=${pack.id}${categoryParam(categoryId)}${trainerFirstParam(Boolean(trainerId))}`
                   : '/find-a-trainer',
               )
             }

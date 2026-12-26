@@ -17,10 +17,13 @@
 import { ChosenTrainer } from './ChosenTrainer';
 import { ChosenService } from './ChosenService';
 import type { ApiService } from '@/lib/catalog';
+import { trainerFirstParam } from '@/lib/category-flow';
 import type { Package } from '@/lib/packages';
 
 export function ServiceStep({
   trainerId,
+  trainerFirst,
+  packagesTrainerId,
   categoryId,
   changeTrainerHref,
   loading,
@@ -30,6 +33,10 @@ export function ServiceStep({
   onPackage,
 }: {
   trainerId: string;
+  /** The trainer was chosen before the service. */
+  trainerFirst: boolean;
+  /** The trainer the packages page keeps, or blank. */
+  packagesTrainerId: string;
   /** Set inside the category flow, blank otherwise. */
   categoryId: string;
   changeTrainerHref: string;
@@ -47,7 +54,11 @@ export function ServiceStep({
           changeHref={changeTrainerHref}
           // Inside the flow the profile must lead back into it, so it takes
           // the same service, package and category as the trainer list.
-          profileQuery={categoryId ? changeTrainerHref.split('?')[1] : undefined}
+          profileQuery={
+            categoryId
+              ? `${changeTrainerHref.split('?')[1] ?? ''}${trainerFirstParam(trainerFirst)}`
+              : undefined
+          }
         />
       ) : (
         <p className="muted">
@@ -60,7 +71,7 @@ export function ServiceStep({
       ) : (
         <ChosenService
           service={service}
-          trainerId={trainerId}
+          trainerId={packagesTrainerId}
           categoryId={categoryId}
           packages={packages}
           packageId={packageId}

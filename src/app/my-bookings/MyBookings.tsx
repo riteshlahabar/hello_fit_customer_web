@@ -28,6 +28,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BookingList } from '@/components/BookingList';
 import { money } from '@/data/bookings';
+import { listAllRefunds, type Refund } from '@/lib/billing';
 import { getMyBookings } from '@/lib/bookings';
 import { totalSpent } from '@/lib/total-spent';
 import type { Booking } from '@/data/bookings';
@@ -35,13 +36,15 @@ import type { Booking } from '@/data/bookings';
 export function MyBookings() {
   const router = useRouter();
   const [bookings, setBookings] = useState<Booking[] | null>(null);
+  /** Null when they could not be read, so what was spent is not known. */
+  const [refunds, setRefunds] = useState<Refund[] | null>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     void (async () => {
-      const result = await getMyBookings();
+      const [result, given] = await Promise.all([getMyBookings(), listAllRefunds()]);
       if (cancelled) return;
 
       if (result.unauthorised) {
@@ -50,6 +53,7 @@ export function MyBookings() {
       }
 
       setError(result.error ?? null);
+      setRefunds(given);
       setBookings(result.bookings);
     })();
 
@@ -64,7 +68,7 @@ export function MyBookings() {
     upcoming: rows.filter((b) => b.status === 'upcoming').length,
     completed: rows.filter((b) => b.status === 'completed').length,
     cancelled: rows.filter((b) => b.status === 'cancelled').length,
-    spent: totalSpent(rows),
+    spent: refunds ? totalSpent(rows, refunds) : null,
   };
 
   return (
@@ -96,7 +100,7 @@ export function MyBookings() {
             <span>Total spent</span>
             <span className="stat-icon">₹</span>
           </div>
-          <strong id="statSpent">{money(stats.spent)}</strong>
+          <strong id="statSpent">{stats.spent === null ? '—' : money(stats.spent)}</strong>
           <small>Across your bookings</small>
         </div>
         <div className="stat">

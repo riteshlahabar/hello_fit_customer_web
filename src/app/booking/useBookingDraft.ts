@@ -30,6 +30,8 @@ const DAYS_AHEAD = 14;
 
 export interface RawDraft {
   trainerId: string;
+  /** The trainer was chosen before the service. */
+  trainerFirst: boolean;
   serviceId: string;
   packageId: string;
   /** Set inside the category flow, blank otherwise. */
@@ -48,7 +50,7 @@ export function useBookingDraft() {
   const params = useSearchParams();
 
   const linked = readBookingLink(new URLSearchParams(params));
-  const { trainerId, serviceId, categoryId } = linked;
+  const { trainerId, trainerFirst, serviceId, categoryId } = linked;
 
   const [step, setStep] = useState<StepNumber>(linked.step);
   const [packageId, setPackageId] = useState(linked.packageId);
@@ -86,6 +88,7 @@ export function useBookingDraft() {
 
   const raw: RawDraft = {
     trainerId,
+    trainerFirst,
     serviceId,
     packageId,
     categoryId,

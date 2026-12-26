@@ -11,6 +11,8 @@ import type { StepNumber } from './steps';
 
 export interface LinkedChoices {
   trainerId: string;
+  /** The trainer was chosen before the service (`trainerFirstParam`). */
+  trainerFirst: boolean;
   serviceId: string;
   packageId: string;
   categoryId: string;
@@ -44,6 +46,7 @@ export function readBookingLink(query: URLSearchParams): LinkedChoices {
 
   return {
     trainerId: query.get('trainer') ?? '',
+    trainerFirst: query.get('first') === 'trainer',
     serviceId: query.get('service') ?? '',
     packageId: query.get('package') ?? '',
     categoryId: query.get('category') ?? '',
@@ -62,6 +65,7 @@ export function bookingLink(choices: LinkedChoices): string {
   };
 
   set('trainer', choices.trainerId);
+  set('first', choices.trainerFirst ? 'trainer' : '');
   set('service', choices.serviceId);
   set('package', choices.packageId);
   set('category', choices.categoryId);

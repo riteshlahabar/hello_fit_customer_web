@@ -30,6 +30,8 @@ export interface Resolved {
   draft: Draft;
   complete: boolean;
   changeTrainerHref: string;
+  /** The trainer the packages page keeps, blank when the service came first. */
+  packagesTrainerId: string;
 }
 
 export function resolveDraft(
@@ -69,6 +71,7 @@ export function resolveDraft(
         (livePackageId ? `&package=${livePackageId}` : '') +
         categoryParam(raw.categoryId)
       : '/find-a-trainer',
+    packagesTrainerId: raw.serviceId && !raw.trainerFirst ? '' : raw.trainerId,
   };
 }
 
@@ -88,6 +91,7 @@ export function checkoutQuery(raw: RawDraft, resolved: Resolved): string {
     // survive the hand-off: dropped here, the customer would pick a trainer,
     // see only that trainer's times, and then be assigned somebody else.
     ...(raw.trainerId ? { trainer: raw.trainerId } : {}),
+    ...(raw.trainerFirst ? { first: 'trainer' } : {}),
     ...(raw.categoryId ? { category: raw.categoryId } : {}),
   }).toString();
 }

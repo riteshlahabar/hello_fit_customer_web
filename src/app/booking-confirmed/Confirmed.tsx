@@ -5,7 +5,7 @@
 // from the server's own record of the booking — the demo showed a fixed
 // HF-261103-4827 for ₹540 paid by UPI.
 //
-// The headline follows `paymentStatus`, not the fact that the customer
+// The headline follows `paymentStatus` and the refunds (`confirmation-text.ts`), not the fact that the customer
 // arrived on this page: a booking still PENDING_PAYMENT says so, because the
 // spec forbids confirming on the strength of a client-side payment response
 // alone. It names no page to pay from: My Bookings has no pay button.
@@ -15,7 +15,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getBookingDetail } from '@/lib/booking';
 import type { BookingDetail } from '@/lib/booking';
+import { listAllRefunds, type Refund } from '@/lib/billing';
 import { BookingFacts } from './BookingFacts';
+import { confirmationText } from './confirmation-text';
 
 /**
  * Tells the stylesheet how tall the card is. It stays in view beside the
@@ -35,6 +37,7 @@ export function Confirmed() {
   const bookingId = params.get('booking') ?? '';
 
   const [booking, setBooking] = useState<BookingDetail | null>(null);
+  const [refunds, setRefunds] = useState<Refund[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -48,7 +51,7 @@ export function Confirmed() {
     let cancelled = false;
 
     void (async () => {
-      const result = await getBookingDetail(bookingId);
+      const [result, given] = await Promise.all([getBookingDetail(bookingId), listAllRefunds()]);
       if (cancelled) return;
 
       if (result.unauthorised) {
@@ -57,6 +60,7 @@ export function Confirmed() {
       }
 
       setError(result.error ?? null);
+      setRefunds(given ?? []);
       setBooking(result.booking ?? null);
     })();
 
@@ -91,9 +95,7 @@ export function Confirmed() {
     );
   }
 
-  const paid = booking.paymentStatus === 'PAID';
-  // The API's word for a booking whose hold ended before it was paid.
-  const released = booking.paymentStatus === 'FAILED';
+  const says = confirmationText(booking, refunds);
 
   return (
     <div className="side">
@@ -107,16 +109,10 @@ export function Confirmed() {
             </div>
             <div>
               <div className="eyebrow">You&apos;re one step closer</div>
-              <h1>{paid ? 'Booking confirmed!' : 'Booking created'}</h1>
+              <h1>{says.title}</h1>
             </div>
           </div>
-          <p>
-            {paid
-              ? 'Your session is in the calendar. The details are below so you can get ready with confidence.'
-              : released
-                ? 'It was not paid in time, so the session is not confirmed.'
-                : 'Your slot is held for a short while. The session is confirmed once the payment is complete.'}
-          </p>
+          <p>{says.lead}</p>
           <div className="ref-pill">
             <span>BOOKING ID</span>
             <strong id="bookingId">{booking.code}</strong>
@@ -134,26 +130,14 @@ export function Confirmed() {
 
         <div className="card-body">
           <div className="notice">
-            <div className="symbol">{paid ? '✓' : '!'}</div>
+            <div className="symbol">{says.symbol}</div>
             <div>
-              <strong>
-                {paid
-                  ? 'Payment successful · Booking confirmed'
-                  : released
-                    ? 'Payment not completed · Slot released'
-                    : `Payment ${booking.paymentStatus.toLowerCase()} · Awaiting payment`}
-              </strong>
-              <p>
-                {paid
-                  ? 'A receipt is recorded against this booking in your account.'
-                  : released
-                    ? 'Please make a new booking.'
-                    : 'If it is not paid in time, the slot is released and you can book again.'}
-              </p>
+              <strong>{says.notice}</strong>
+              <p>{says.noticeText}</p>
             </div>
           </div>
 
-          <BookingFacts booking={booking} paid={paid} />
+          <BookingFacts booking={booking} says={says} />
 
           <div className="actions">
             <Link className="btn" href="/my-bookings">My bookings</Link>

@@ -24,6 +24,7 @@ import {
   rupees,
   type Refund,
 } from '@/lib/billing';
+import { REFUND_WORDS, refundDestination } from '@/lib/booking-refunds';
 import { ddMmYyyyOfInstant } from '@/lib/clock';
 
 const PILL: Record<string, string> = {
@@ -31,21 +32,6 @@ const PILL: Record<string, string> = {
   bad: 'rejected',
   wait: 'review',
 };
-
-const WORDING: Record<Refund['status'], string> = {
-  PENDING: 'Awaiting review',
-  APPROVED: 'Approved',
-  PROCESSING: 'Being processed',
-  COMPLETED: 'Refunded',
-  REJECTED: 'Declined',
-  FAILED: 'Could not be processed',
-};
-
-function destination(refund: Refund): string {
-  return refund.mode === 'WALLET'
-    ? 'Credited to your HelloFit wallet'
-    : 'Returned to your original payment method';
-}
 
 export function RefundList() {
   const [rows, setRows] = useState<Refund[] | null>(null);
@@ -104,11 +90,11 @@ export function RefundList() {
                   {refund.service ?? 'Session'} · {refund.bookingCode}
                 </h3>
                 <p>
-                  {rupees(refund.amount)} · {destination(refund)}
+                  {rupees(refund.amount)} · {refundDestination(refund)}
                 </p>
               </div>
               <span className={`status ${PILL[refundTone(refund.status)]}`}>
-                {WORDING[refund.status]}
+                {REFUND_WORDS[refund.status]}
               </span>
             </div>
             <div className="request-meta">

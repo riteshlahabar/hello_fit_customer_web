@@ -10,7 +10,7 @@ export const loginFromHere = (): string =>
   loginHref(window.location.pathname + window.location.search);
 
 /** What to book, as opposed to one customer's own address, time and note. */
-const SHARED = ['trainer', 'service', 'package', 'category'];
+const SHARED = ['trainer', 'service', 'package', 'category', 'first'];
 
 /**
  * Where this sign-in goes. A booking opens as it was only for the customer who

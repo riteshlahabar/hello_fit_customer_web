@@ -48,7 +48,7 @@ export function ChosenService({
   onPackage,
 }: {
   service: ApiService | null;
-  /** A trainer chosen before any service, from their profile. */
+  /** A trainer chosen before the service, whom the packages page keeps. Or blank. */
   trainerId: string;
   /** Set inside the category flow, blank otherwise. */
   categoryId: string;
@@ -81,7 +81,7 @@ export function ChosenService({
             {service.category?.name ?? 'Session'} · {service.durationMin} minutes per session
           </small>
         </div>
-        <Link className="text-link" href={packagesHref(categoryId)}>
+        <Link className="text-link" href={packagesHref(categoryId, undefined, trainerId)}>
           Change service
         </Link>
       </div>
@@ -104,7 +104,7 @@ export function ChosenService({
             </>
           )}
         </div>
-        <Link className="text-link" href={packagesHref(categoryId, service.slug)}>
+        <Link className="text-link" href={packagesHref(categoryId, service.slug, trainerId)}>
           Change package
         </Link>
       </div>
@@ -112,7 +112,7 @@ export function ChosenService({
       {packages.length === 0 ? (
         <p className="muted">
           No package is published for {service.name} yet, so it cannot be booked.{' '}
-          <Link href={packagesHref(categoryId)}>Choose another service</Link>.
+          <Link href={packagesHref(categoryId, undefined, trainerId)}>Choose another service</Link>.
         </p>
       ) : (
         <div className="package-options">

@@ -68,6 +68,8 @@ export function BookingWizard() {
             {raw.step === 1 ? (
               <ServiceStep
                 trainerId={raw.trainerId}
+                trainerFirst={raw.trainerFirst}
+                packagesTrainerId={resolved.packagesTrainerId}
                 categoryId={raw.categoryId}
                 changeTrainerHref={resolved.changeTrainerHref}
                 loading={data.services === null}
@@ -125,12 +127,7 @@ export function BookingWizard() {
               onClick={() =>
                 raw.step === 1
                   ? router.push(
-                      packagesHref(
-                        raw.categoryId,
-                        undefined,
-                        // Chosen first, from the profile: still theirs.
-                        raw.serviceId ? undefined : raw.trainerId,
-                      ),
+                      packagesHref(raw.categoryId, undefined, resolved.packagesTrainerId),
                     )
                   : go((raw.step - 1) as StepNumber)
               }

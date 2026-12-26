@@ -3,13 +3,14 @@
 
 import { clockOf, ddMmYyyy } from '@/lib/clock';
 import type { BookingDetail } from '@/lib/booking';
+import type { ConfirmationText } from './confirmation-text';
 
 const money = (n: number | string) => `₹${Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
 
 const initialsOf = (name: string) =>
   name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('') || '—';
 
-export function BookingFacts({ booking, paid }: { booking: BookingDetail; paid: boolean }) {
+export function BookingFacts({ booking, says }: { booking: BookingDetail; says: ConfirmationText }) {
   const first = booking.sessions[0];
   const trainer = first?.instructor;
 
@@ -78,8 +79,7 @@ export function BookingFacts({ booking, paid }: { booking: BookingDetail; paid: 
         )}
         <div className="price-row total">
           <span>
-            {paid ? 'Total paid' : 'Total payable'}{' '}
-            <span className="payment-badge">{paid ? '✓ Paid' : 'Awaiting payment'}</span>
+            {says.totalLabel} <span className="payment-badge">{says.badge}</span>
           </span>
           <span>{money(booking.payable)}</span>
         </div>

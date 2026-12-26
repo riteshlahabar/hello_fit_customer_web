@@ -27,7 +27,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
-import { afterLoginPath } from '@/lib/category-flow';
+import { nextAfterLogin } from '@/lib/after-login';
 import { refreshIdentity } from '@/lib/identity';
 import { loadProfile } from '@/lib/profile';
 import { DetailsForm } from './DetailsForm';
@@ -104,7 +104,7 @@ export function AuthPanel() {
     refreshIdentity();
 
     // Back to the booking they came from, when there was one.
-    const next = afterLoginPath(window.location.search);
+    const next = nextAfterLogin(window.location.search);
     show(
       next === '/dashboard'
         ? 'Signed in. Taking you to your dashboard…'

@@ -14,7 +14,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { afterLoginPath } from '@/lib/category-flow';
+import { nextAfterLogin } from '@/lib/after-login';
 import { refreshIdentity } from '@/lib/identity';
 import { saveProfile, splitName, type ProfileForm } from '@/lib/profile';
 
@@ -76,7 +76,7 @@ export function DetailsForm({
     // The name was blank a moment ago and the identity cache still says so.
     refreshIdentity();
 
-    const next = afterLoginPath(window.location.search);
+    const next = nextAfterLogin(window.location.search);
     onMessage(
       next === '/dashboard'
         ? 'Account created. Taking you to your dashboard…'

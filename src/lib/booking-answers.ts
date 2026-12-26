@@ -6,9 +6,15 @@
 // medical facts: a link gets shared, logged and kept in history, and
 // `localStorage` would leave them on a shared computer. They go when the tab
 // closes, when the customer signs out and when the booking is confirmed.
+//
+// A login that expires on its own keeps them, so the customer does not answer
+// twice. `owned-storage` ties them to that customer: nobody else can read
+// them, and they are deleted when somebody else signs in.
 
-import { useMemo, useSyncExternalStore } from 'react';
+import { useMemo } from 'react';
 import type { AnswerValues, QuestionAnswer } from './answer-rules';
+import { keepOnlyFor, readOwned, removeOwned, useOwned, writeOwned } from './owned-storage';
+import { forgetUnpaid } from './unpaid-booking';
 
 const KEY = 'hf_booking_answers';
 
@@ -25,18 +31,6 @@ export interface HeldAnswers {
   tiers: string[] | null;
 }
 
-/** Used when the browser blocks storage, so the flow still works in the page. */
-let memory: string | null = null;
-const listeners = new Set<() => void>();
-
-function readRaw(): string | null {
-  try {
-    return sessionStorage.getItem(KEY) ?? memory;
-  } catch {
-    return memory;
-  }
-}
-
 function parse(raw: string | null, categoryId: string): HeldAnswers | null {
   if (!raw) return null;
   try {
@@ -48,42 +42,23 @@ function parse(raw: string | null, categoryId: string): HeldAnswers | null {
 }
 
 export function holdAnswers(held: HeldAnswers): void {
-  const raw = JSON.stringify(held);
-  memory = raw;
-  try {
-    sessionStorage.setItem(KEY, raw);
-  } catch {
-    /* held in memory */
-  }
-  listeners.forEach((tell) => tell());
+  // An unpaid booking carries the answers it was made with, not these.
+  forgetUnpaid();
+  writeOwned(KEY, JSON.stringify(held));
 }
 
-export function clearAnswers(): void {
-  memory = null;
-  try {
-    sessionStorage.removeItem(KEY);
-  } catch {
-    /* nothing stored */
-  }
-  listeners.forEach((tell) => tell());
-}
+export const clearAnswers = () => removeOwned(KEY);
 
-export const heldAnswers = (categoryId: string) => parse(readRaw(), categoryId);
+/** Deletes the answers unless they are `owner`'s. */
+export const keepAnswersFor = (owner: string | null) => keepOnlyFor(owner, KEY);
 
-const subscribe = (tell: () => void) => {
-  listeners.add(tell);
-  return () => {
-    listeners.delete(tell);
-  };
-};
-
-const NOT_READ_YET = 'pending';
+export const heldAnswers = (categoryId: string) => parse(readOwned(KEY), categoryId);
 
 /** Null = not answered. Undefined = still rendering on the server. */
 export function useHeldAnswers(categoryId: string): HeldAnswers | null | undefined {
-  const raw = useSyncExternalStore(subscribe, readRaw, () => NOT_READ_YET);
+  const raw = useOwned(KEY);
   return useMemo(
-    () => (raw === NOT_READ_YET ? undefined : parse(raw, categoryId)),
+    () => (raw === undefined ? undefined : parse(raw, categoryId)),
     [raw, categoryId],
   );
 }

@@ -18,66 +18,17 @@
 'use client';
 
 import { apiSend } from './api';
-import { clearAnswers } from './booking-answers';
 import { setSessionRefresher } from './session-expiry';
+import { tokenStore, type TokenPair } from './token-store';
 
-const ACCESS_KEY = 'hf_customer_access_token';
-const REFRESH_KEY = 'hf_customer_refresh_token';
+export { tokenStore };
 
 /** The OTP is six digits — `otp.service.ts:8`, `OTP_LENGTH = 6`. */
 export const OTP_LENGTH = 6;
 
-interface TokenPair {
-  accessToken: string;
-  refreshToken: string;
-}
-
 interface VerifyResponse extends TokenPair {
   user?: { id: string; isNewAccount?: boolean };
 }
-
-/**
- * `localStorage` throws in a few real situations — Safari private mode, a
- * browser set to block site data — and an auth helper that throws takes the
- * whole page with it. Every access is guarded.
- */
-export const tokenStore = {
-  get access(): string | null {
-    try {
-      return localStorage.getItem(ACCESS_KEY);
-    } catch {
-      return null;
-    }
-  },
-
-  get refresh(): string | null {
-    try {
-      return localStorage.getItem(REFRESH_KEY);
-    } catch {
-      return null;
-    }
-  },
-
-  save(tokens: TokenPair) {
-    try {
-      localStorage.setItem(ACCESS_KEY, tokens.accessToken);
-      localStorage.setItem(REFRESH_KEY, tokens.refreshToken);
-    } catch {
-      // Signed in for this page view only. Better than failing the login.
-    }
-  },
-
-  clear() {
-    // Health answers belong to whoever was signed in.
-    clearAnswers();
-    try {
-      localStorage.removeItem(ACCESS_KEY);
-      localStorage.removeItem(REFRESH_KEY);
-    } catch {
-      /* nothing to clear */
-    }
-  },
-};
 
 export const isSignedIn = () => Boolean(tokenStore.access);
 
@@ -122,17 +73,22 @@ export async function verifyOtp(mobile: string, code: string) {
 }
 
 /**
- * Swaps an expired access token for a fresh pair. Clears both on failure, so
+ * Swaps an expired access token for a fresh pair. Drops both on failure, so
  * a dead refresh token logs the customer out rather than looping.
  */
 export async function refreshSession(): Promise<boolean> {
   const refreshToken = tokenStore.refresh;
-  if (!refreshToken) return false;
+  if (!refreshToken) {
+    tokenStore.expire();
+    return false;
+  }
 
   const result = await apiSend<TokenPair>('/auth/refresh', 'POST', { refreshToken });
 
   if (!result.ok) {
-    tokenStore.clear();
+    // Not `clear`: the customer did not leave, so a booking they are in the
+    // middle of has to be there when they sign in again.
+    tokenStore.expire();
     return false;
   }
 

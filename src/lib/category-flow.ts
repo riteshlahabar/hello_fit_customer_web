@@ -12,11 +12,20 @@
 export const categoryParam = (categoryId?: string): string =>
   categoryId ? `&category=${encodeURIComponent(categoryId)}` : '';
 
-/** The packages page, on a category and optionally one of its services. */
-export function packagesHref(categoryId?: string, serviceSlug?: string): string {
+/**
+ * The packages page, on a category and optionally one of its services.
+ * `trainerId` is a trainer chosen before the service: the page then offers
+ * what that trainer teaches, and hands the trainer on to the booking.
+ */
+export function packagesHref(
+  categoryId?: string,
+  serviceSlug?: string,
+  trainerId?: string,
+): string {
   const params = new URLSearchParams();
   if (categoryId) params.set('category', categoryId);
   if (serviceSlug) params.set('service', serviceSlug);
+  if (trainerId) params.set('trainer', trainerId);
 
   const query = params.toString();
   return query ? `/packages?${query}` : '/packages';
@@ -30,16 +39,24 @@ export const confirmedHref = (bookingId: string, categoryId?: string): string =>
 export const loginHref = (path: string): string =>
   `/login?next=${encodeURIComponent(path)}`;
 
-/** The pages with a heart on them, which asks for a sign-in. */
-const HEART_PAGES = ['/', '/find-a-trainer', '/trainer-profile', '/saved-trainers'];
+/** The pages with a heart on them, which asks for a sign-in, and the booking. */
+const RETURN_PAGES = [
+  '/',
+  '/find-a-trainer',
+  '/trainer-profile',
+  '/saved-trainers',
+  '/booking',
+  '/checkout',
+];
 
 /**
- * Where a finished sign-in goes. Only the packages page and the pages with a
- * heart are accepted: `next` is text anyone can put in a link, and sending a
- * customer wherever it says would make our login page an open redirect.
+ * Where a finished sign-in goes. Only the packages page and the pages above
+ * are accepted, by their exact path: `next` is text anyone can put in a link,
+ * and sending a customer wherever it says would make our login page an open
+ * redirect.
  */
 export function afterLoginPath(search: string): string {
   const next = new URLSearchParams(search).get('next') ?? '';
-  const known = next.startsWith('/packages?') || HEART_PAGES.includes(next.split('?')[0]);
+  const known = next.startsWith('/packages?') || RETURN_PAGES.includes(next.split('?')[0]);
   return known ? next : '/dashboard';
 }

@@ -33,6 +33,19 @@ const LOGIN_URL = '/login?expired=1';
  */
 let leaving = false;
 
+/** Pages that are part of a booking: signing in again returns to them. */
+const RETURN_PAGES = ['/packages', '/booking', '/checkout'];
+
+/**
+ * The page's own way back, for a page whose choices are not in its address.
+ * The booking steps are one page, so its URL alone would reopen step 1.
+ */
+let returnPath: (() => string) | null = null;
+
+export function setReturnPath(read: (() => string) | null): void {
+  returnPath = read;
+}
+
 /**
  * Send the customer to the login screen because their session is over.
  *
@@ -50,12 +63,12 @@ export function redirectToLogin(): void {
   if (window.location.pathname === '/login') return;
 
   leaving = true;
-  // The packages page asks for a sign-in half way through a booking, so the
-  // customer comes back to it. `/login` accepts no other page.
+  // A session can end half way through a booking, so the customer comes back
+  // to it. `/login` checks the path again before it uses it.
   const { pathname, search } = window.location;
   const back =
-    pathname === '/packages' && search
-      ? `&next=${encodeURIComponent(pathname + search)}`
+    RETURN_PAGES.includes(pathname) && search
+      ? `&next=${encodeURIComponent(returnPath?.() ?? pathname + search)}`
       : '';
 
   window.location.replace(LOGIN_URL + back);

@@ -8,9 +8,9 @@
 //     service that profile row named, which may not be the one being booked;
 //     dropping it turns a certain 404 on the quote into a visible choice in
 //     step 1.
-//   * **`address` falls back to the customer's first saved one.** Location is
-//     step 2 as of 23 Nov 2026, so the time step always has an address to
-//     query with; the fallback is what makes a returning customer's default
+//   * **`addressId` falls back to the customer's first saved one**, in
+//     `useBookingData`. Location is step 2 as of 23 Nov 2026, so the time
+//     step always has an address to query with; the fallback is what makes a returning customer's default
 //     address already selected when they get there, and changing it re-runs
 //     `GET /slots`.
 
@@ -34,12 +34,17 @@ export interface Resolved {
 
 export function resolveDraft(
   raw: RawDraft,
-  data: { services: ApiService[] | null; packages: Package[]; addresses: ApiAddress[] },
+  data: {
+    services: ApiService[] | null;
+    packages: Package[];
+    addresses: ApiAddress[];
+    addressId: string;
+  },
 ): Resolved {
   const service = data.services?.find((row) => row.id === raw.serviceId) ?? null;
   const pack = data.packages.find((row) => row.id === raw.packageId) ?? null;
   const livePackageId = pack ? raw.packageId : '';
-  const addressId = raw.addressId || data.addresses[0]?.id || '';
+  const { addressId } = data;
   const address = data.addresses.find((row) => row.id === addressId) ?? null;
 
   const draft: Draft = {

@@ -10,6 +10,9 @@
 // avoids a cycle — the data hook needs the ids to query with, and the derived
 // values need the data to resolve against.
 //
+// The first values come from the link (`bookingLink.ts`): a customer sent back
+// from checkout or from the login page finds the booking as they left it.
+//
 // `serviceId` and `trainerId` are read-only here. Changing either is a
 // navigation, not a field: the trainer comes from the list and the service
 // from the package page, and both links are built with the other choices
@@ -18,6 +21,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { nextDays } from '@/lib/clock';
+import { readBookingLink } from './bookingLink';
 import type { Slot } from '@/lib/slots';
 import type { StepNumber } from './steps';
 
@@ -43,16 +47,15 @@ export interface RawDraft {
 export function useBookingDraft() {
   const params = useSearchParams();
 
-  const trainerId = params.get('trainer') ?? '';
-  const serviceId = params.get('service') ?? '';
-  const categoryId = params.get('category') ?? '';
+  const linked = readBookingLink(new URLSearchParams(params));
+  const { trainerId, serviceId, categoryId } = linked;
 
-  const [step, setStep] = useState<StepNumber>(1);
-  const [packageId, setPackageId] = useState(params.get('package') ?? '');
-  const [date, setDate] = useState('');
-  const [slot, setSlot] = useState<Slot | null>(null);
-  const [addressId, setAddressId] = useState('');
-  const [notes, setNotes] = useState('');
+  const [step, setStep] = useState<StepNumber>(linked.step);
+  const [packageId, setPackageId] = useState(linked.packageId);
+  const [date, setDate] = useState(linked.date);
+  const [slot, setSlot] = useState<Slot | null>(linked.slot);
+  const [addressId, setAddressId] = useState(linked.addressId);
+  const [notes, setNotes] = useState(linked.notes);
   const [error, setError] = useState<string | null>(null);
 
   const days = useMemo(() => nextDays(DAYS_AHEAD), []);
@@ -62,6 +65,12 @@ export function useBookingDraft() {
   const chooseDate = useCallback((iso: string) => {
     setDate(iso);
     setSlot(null);
+  }, []);
+
+  // With its day: the first open one shows without being clicked.
+  const chooseSlot = useCallback((iso: string, picked: Slot) => {
+    setDate(iso);
+    setSlot(picked);
   }, []);
 
   // The times offered are the ones that fit the whole package.
@@ -93,7 +102,7 @@ export function useBookingDraft() {
     raw,
     setStep,
     choosePackage,
-    setSlot,
+    chooseSlot,
     setNotes,
     setError,
     chooseDate,

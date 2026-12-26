@@ -22,24 +22,20 @@
 // other way round, the start-time grid was empty for anyone with no saved
 // address, because `GET /slots` is computed against the session address.
 //
-// Three files behind this one: `useBookingDraft` holds the raw choices,
+// `useWizard` is behind this one: `useBookingDraft` holds the raw choices,
 // `useBookingData` does the reading, `resolveDraft` turns the two into what
 // the panels render. This file is the panels.
 
-import { useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { packagesHref } from '@/lib/category-flow';
-import type { ApiAddress } from '@/lib/profile';
 import { ServiceStep } from './ServiceStep';
 import { WhenPanel } from './WhenPanel';
 import { WherePanel } from './WherePanel';
 import { ReviewPanel } from './ReviewPanel';
 import { SummaryCard } from './SummaryCard';
 import { StepStrip } from './StepStrip';
-import { useBookingData } from './useBookingData';
-import { useBookingDraft } from './useBookingDraft';
-import { checkoutQuery, resolveDraft } from './resolveDraft';
-import { blockedReason, canReach, type StepNumber } from './steps';
+import { useWizard } from './useWizard';
+import type { StepNumber } from './steps';
 
 const ICONS: Record<StepNumber, string> = { 1: '✳', 2: '⌖', 3: '▦', 4: '✓' };
 
@@ -52,38 +48,11 @@ const HEADS: Record<StepNumber, { title: string; blurb: string }> = {
 
 export function BookingWizard() {
   const router = useRouter();
-  const draft = useBookingDraft();
-  const data = useBookingData({ ...draft.raw, preferredAddressId: draft.raw.addressId });
-  const raw = useMemo(() => ({ ...draft.raw, date: data.date }), [draft.raw, data.date]);
-
-  const resolved = resolveDraft(raw, data);
-
-  const go = useCallback(
-    (next: StepNumber) => {
-      if (!canReach(next, resolved.draft)) return draft.setError(blockedReason(resolved.draft));
-      draft.setError(null);
-      draft.setStep(next);
-    },
-    [draft, resolved.draft],
-  );
-
-  const toCheckout = useCallback(() => {
-    const query = checkoutQuery(raw, resolved);
-    if (!resolved.complete || !query) return draft.setError(blockedReason(resolved.draft));
-    router.push(`/checkout?${query}`);
-  }, [raw, resolved, draft, router]);
-
-  const onAdded = useCallback(
-    (saved: ApiAddress) => {
-      data.setAddresses((current) => [...current, saved]);
-      draft.chooseAddress(saved.id);
-    },
-    [data, draft],
-  );
+  const { raw, draft, data, resolved, top, go, toCheckout, onAdded } = useWizard();
 
   return (
     <>
-      <StepStrip step={raw.step} draft={resolved.draft} onPick={go} />
+      <StepStrip ref={top} step={raw.step} draft={resolved.draft} onPick={go} />
 
       <div className="layout">
         <div className="booking-main">
@@ -128,7 +97,7 @@ export function BookingWizard() {
                 onDate={draft.chooseDate}
                 slots={data.slots}
                 slot={raw.slot}
-                onSlot={draft.setSlot}
+                onSlot={(slot) => draft.chooseSlot(raw.date, slot)}
                 loading={data.slotsLoading}
                 note={data.slotsNote}
               />
@@ -155,7 +124,14 @@ export function BookingWizard() {
               className="back-link"
               onClick={() =>
                 raw.step === 1
-                  ? router.push(packagesHref(raw.categoryId))
+                  ? router.push(
+                      packagesHref(
+                        raw.categoryId,
+                        undefined,
+                        // Chosen first, from the profile: still theirs.
+                        raw.serviceId ? undefined : raw.trainerId,
+                      ),
+                    )
                   : go((raw.step - 1) as StepNumber)
               }
             >

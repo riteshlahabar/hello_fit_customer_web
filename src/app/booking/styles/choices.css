@@ -1,6 +1,11 @@
 /* --- 21-11-2026: the step strip became a tab control, and step 1 now states
    the trainer, service and package instead of re-listing every service. --- */
 
+/* A new step opens here, clear of the sticky header (76px, 66px on a phone). */
+[data-hf-page="booking"] .steps {
+  scroll-margin-top: 90px;
+}
+
 [data-hf-page="booking"] .step {
   width: 100%;
   text-align: left;

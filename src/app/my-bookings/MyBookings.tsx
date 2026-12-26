@@ -29,6 +29,7 @@ import { useRouter } from 'next/navigation';
 import { BookingList } from '@/components/BookingList';
 import { money } from '@/data/bookings';
 import { getMyBookings } from '@/lib/bookings';
+import { totalSpent } from '@/lib/total-spent';
 import type { Booking } from '@/data/bookings';
 
 export function MyBookings() {
@@ -63,10 +64,7 @@ export function MyBookings() {
     upcoming: rows.filter((b) => b.status === 'upcoming').length,
     completed: rows.filter((b) => b.status === 'completed').length,
     cancelled: rows.filter((b) => b.status === 'cancelled').length,
-    // Cancelled bookings are refunded, so they are not money spent.
-    spent: rows
-      .filter((b) => b.status !== 'cancelled')
-      .reduce((total, b) => total + b.price, 0),
+    spent: totalSpent(rows),
   };
 
   return (

@@ -18,6 +18,7 @@ export function CategoryFlow({
   categoryName,
   services,
   pickedSlug,
+  trainer,
   children,
 }: {
   categoryId: string;
@@ -25,17 +26,22 @@ export function CategoryFlow({
   /** Every service of the category, before the answers narrow them. */
   services: ApiService[];
   pickedSlug?: string;
+  /** Chosen before the service, from their profile. */
+  trainer?: { id: string; name: string };
   children?: ReactNode;
 }) {
   const router = useRouter();
   const held = useHeldAnswers(categoryId);
   const [editing, setEditing] = useState(false);
+  const trainerId = trainer?.id;
 
   // The questions are for signed-in customers only, and the token is in
   // `localStorage`, so this cannot be decided on the server.
   useEffect(() => {
-    if (!isSignedIn()) router.replace(loginHref(packagesHref(categoryId, pickedSlug)));
-  }, [router, categoryId, pickedSlug]);
+    if (!isSignedIn()) {
+      router.replace(loginHref(packagesHref(categoryId, pickedSlug, trainerId)));
+    }
+  }, [router, categoryId, pickedSlug, trainerId]);
 
   if (held === undefined) return <p className="trial-note">Loading…</p>;
 
@@ -49,7 +55,9 @@ export function CategoryFlow({
         onDone={() => {
           setEditing(false);
           // New answers may not allow the service picked under the old ones.
-          if (editing && pickedSlug) router.push(packagesHref(categoryId), { scroll: false });
+          if (editing && pickedSlug) {
+            router.push(packagesHref(categoryId, undefined, trainerId), { scroll: false });
+          }
         }}
       />
     );
@@ -61,6 +69,7 @@ export function CategoryFlow({
       categoryName={categoryName}
       services={services}
       pickedSlug={pickedSlug}
+      trainer={trainer}
       held={held}
       onEditAnswers={() => setEditing(true)}
     >

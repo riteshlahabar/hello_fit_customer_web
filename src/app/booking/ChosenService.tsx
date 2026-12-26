@@ -41,12 +41,15 @@ function terms(pack: Package): string {
 
 export function ChosenService({
   service,
+  trainerId,
   categoryId,
   packages,
   packageId,
   onPackage,
 }: {
   service: ApiService | null;
+  /** A trainer chosen before any service, from their profile. */
+  trainerId: string;
   /** Set inside the category flow, blank otherwise. */
   categoryId: string;
   /** Packages sold on this service — `GET /packages?serviceId=`. */
@@ -57,8 +60,11 @@ export function ChosenService({
   if (!service) {
     return (
       <p className="muted">
-        No service chosen yet. <Link href="/packages">Pick a service and a package</Link> to
-        start.
+        No service chosen yet.{' '}
+        <Link href={packagesHref(categoryId, undefined, trainerId)}>
+          Pick a service and a package
+        </Link>{' '}
+        to start.
       </p>
     );
   }

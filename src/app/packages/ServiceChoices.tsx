@@ -16,6 +16,7 @@ export function ServiceChoices({
   categoryName,
   services,
   pickedSlug,
+  trainer,
   held,
   onEditAnswers,
   children,
@@ -24,6 +25,8 @@ export function ServiceChoices({
   categoryName: string;
   services: ApiService[];
   pickedSlug?: string;
+  /** Chosen before the service, from their profile. */
+  trainer?: { id: string; name: string };
   held: HeldAnswers;
   onEditAnswers: () => void;
   children?: ReactNode;
@@ -34,14 +37,14 @@ export function ServiceChoices({
     let cancelled = false;
 
     void (async () => {
-      const rows = await matchServices(services, held);
+      const rows = await matchServices(services, held, trainer);
       if (!cancelled) setMatched(rows);
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [services, held]);
+  }, [services, held, trainer]);
 
   if (!matched) return <p className="trial-note">Finding services that suit you…</p>;
 
@@ -61,6 +64,14 @@ export function ServiceChoices({
             : `No ${categoryName} service matches your answers right now.`}{' '}
           You can pick another category above.
         </p>
+        {trainer ? (
+          <p className="hfq-note">
+            This list is only for {trainer.name}.{' '}
+            <Link href={packagesHref(categoryId)}>
+              <u>See services with other trainers</u>
+            </Link>
+          </p>
+        ) : null}
         {services.length === 0 ? null : editAnswers}
       </section>
     );
@@ -86,7 +97,7 @@ export function ServiceChoices({
                 key={service.id}
                 className={selected ? 'service-choice selected' : 'service-choice'}
                 aria-current={selected ? 'true' : undefined}
-                href={packagesHref(categoryId, service.slug)}
+                href={packagesHref(categoryId, service.slug, trainer?.id)}
                 scroll={false}
               >
                 <strong>{service.name}</strong>

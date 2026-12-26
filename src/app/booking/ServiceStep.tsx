@@ -60,6 +60,7 @@ export function ServiceStep({
       ) : (
         <ChosenService
           service={service}
+          trainerId={trainerId}
           categoryId={categoryId}
           packages={packages}
           packageId={packageId}

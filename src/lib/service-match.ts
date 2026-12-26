@@ -33,10 +33,13 @@ function inTiers(name: string, tiers: string[]): boolean {
  * shown here never opens an empty trainer list. A failed search keeps its
  * service: the trainer page reports the fault, rather than a service silently
  * vanishing.
+ *
+ * With a trainer already chosen, it is that trainer who has to be allowed.
  */
 export async function matchServices(
   services: ApiService[],
   held: HeldAnswers,
+  trainer?: { id: string; name: string },
 ): Promise<ApiService[]> {
   const { tiers, restrictIds } = held;
   if (tiers === null) return services;
@@ -47,9 +50,13 @@ export async function matchServices(
       const found = await searchProviders({
         serviceId: service.id,
         questionIds: restrictIds,
-        limit: 1,
+        // 48 is the most the API returns; the name keeps the list short.
+        ...(trainer ? { q: trainer.name, limit: 48 } : { limit: 1 }),
       });
-      return Boolean(found.error) || found.rows.length > 0;
+      if (found.error) return true;
+      return trainer
+        ? found.rows.some((row) => row.id === trainer.id)
+        : found.rows.length > 0;
     }),
   );
   return fitting.filter((_, index) => offered[index]);

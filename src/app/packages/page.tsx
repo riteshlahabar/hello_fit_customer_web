@@ -5,6 +5,7 @@ import { CategoryFlow } from './CategoryFlow';
 import { CategoryPicker } from './CategoryPicker';
 import { getApiCategories, getServices } from '@/lib/catalog';
 import { listPackages } from '@/lib/packages';
+import { getProvider } from '@/lib/provider-profile';
 import './page.css';
 
 /**
@@ -29,6 +30,10 @@ import './page.css';
  * **Category first since 15-12-2026** (client): category → health questions →
  * the services the answers allow → packages. A link carrying only a service
  * enters at its category, so no link reaches the packages past the questions.
+ *
+ * **`?trainer=` is a trainer chosen first**, from their profile. The page then
+ * offers only what they teach, and the package goes straight to the booking
+ * with them instead of to the trainer list.
  */
 
 export const metadata: Metadata = {
@@ -38,16 +43,27 @@ export const metadata: Metadata = {
 export default async function PackagesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; service?: string }>;
+  searchParams: Promise<{ category?: string; service?: string; trainer?: string }>;
 }) {
-  const { category: categoryId, service: slug } = await searchParams;
+  const { category: categoryId, service: slug, trainer: trainerId } = await searchParams;
 
   // revalidate 0: a category or service added in the panel must be pickable
   // at once.
-  const [categories, allServices] = await Promise.all([
+  const [everyCategory, everyService, provider] = await Promise.all([
     getApiCategories(0),
     getServices(undefined, 0),
+    trainerId ? getProvider(trainerId) : null,
   ]);
+
+  // A trainer who is no longer public is dropped, and the page is as usual.
+  const trainer = provider ? { id: provider.id, name: provider.name } : undefined;
+  const taught = new Set(provider?.services.map((row) => row.id));
+  const allServices = provider
+    ? everyService.filter((row) => taught.has(row.id))
+    : everyService;
+  const categories = provider
+    ? everyCategory.filter((row) => allServices.some((s) => s.category?.id === row.id))
+    : everyCategory;
 
   const asked = slug ? allServices.find((row) => row.slug === slug) : undefined;
   const category = categories.find(
@@ -94,7 +110,7 @@ export default async function PackagesPage({
           <p>Flexible options for every stage of your fitness journey.</p>
         </section>
 
-        <CategoryPicker categories={categories} selected={category?.id} />
+        <CategoryPicker categories={categories} selected={category?.id} trainer={trainer} />
 
         {category ? (
           <CategoryFlow
@@ -103,11 +119,13 @@ export default async function PackagesPage({
             categoryName={category.name}
             services={services}
             pickedSlug={picked?.slug}
+            trainer={trainer}
           >
             {picked ? (
               <PackageCards
                 packages={packages}
                 categoryId={category.id}
+                trainerId={trainer?.id}
                 serviceId={picked.id}
                 serviceName={picked.name}
                 // The rate the percent was applied to, stated on the card

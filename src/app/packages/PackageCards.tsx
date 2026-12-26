@@ -36,6 +36,7 @@ import { caption, plural, rupees, terms } from './package-card.text';
 export function PackageCards({
   packages,
   categoryId,
+  trainerId,
   serviceId,
   serviceName,
   serviceBasePrice,
@@ -43,6 +44,8 @@ export function PackageCards({
   packages: Package[];
   /** Keeps the booking inside the category flow. */
   categoryId?: string;
+  /** A trainer already chosen, so the trainer list is skipped. */
+  trainerId?: string;
   /** The picked service, handed on to the trainer search and the booking. */
   serviceId?: string;
   /** Set once a service is picked — the rate the percent was applied to. */
@@ -128,7 +131,7 @@ export function PackageCards({
             onClick={() =>
               router.push(
                 serviceId
-                  ? `/find-a-trainer?service=${serviceId}&package=${pack.id}${categoryParam(categoryId)}`
+                  ? `${trainerId ? `/booking?trainer=${trainerId}&` : '/find-a-trainer?'}service=${serviceId}&package=${pack.id}${categoryParam(categoryId)}`
                   : '/find-a-trainer',
               )
             }

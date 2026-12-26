@@ -15,9 +15,12 @@ import { packagesHref } from '@/lib/category-flow';
 export function CategoryPicker({
   categories,
   selected,
+  trainer,
 }: {
   categories: ApiCategory[];
   selected?: string;
+  /** Chosen before the service; only their categories are listed. */
+  trainer?: { id: string; name: string };
 }) {
   const router = useRouter();
 
@@ -30,7 +33,9 @@ export function CategoryPicker({
       <select
         id="package-category"
         value={selected ?? ''}
-        onChange={(event) => router.push(packagesHref(event.target.value), { scroll: false })}
+        onChange={(event) =>
+          router.push(packagesHref(event.target.value, undefined, trainer?.id), { scroll: false })
+        }
       >
         <option value="" disabled>
           Select a category…
@@ -43,8 +48,8 @@ export function CategoryPicker({
       </select>
 
       <p className="service-picker-note">
-        A few health questions come next, so we can show the services and
-        trainers that are right for you.
+        {trainer ? `You are booking with ${trainer.name}. ` : ''}A few health
+        questions come next, so we can show the services and trainers that are right for you.
       </p>
     </div>
   );

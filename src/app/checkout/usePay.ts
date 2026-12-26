@@ -76,10 +76,8 @@ export function usePay(input: PayInput) {
       setPaying(false);
       return setStatus(found.reason);
     }
-    if (found.kind === 'paid') {
-      setPaying(false);
-      return confirmed(found.bookingId);
-    }
+    // Paid: it stays busy until the confirmed page opens, never an error.
+    if (found.kind === 'paid') return confirmed(found.bookingId);
 
     const { booking } = found;
     const problem = await collectPayment({
@@ -91,9 +89,9 @@ export function usePay(input: PayInput) {
       onStatus: setStatus,
     });
 
+    if (!problem) return confirmed(booking.bookingId);
     setPaying(false);
-    if (problem) return setStatus(problem);
-    confirmed(booking.bookingId);
+    setStatus(problem);
   }, [input, confirmed, router]);
 
   return { pay, paying, status };

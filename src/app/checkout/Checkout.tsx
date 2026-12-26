@@ -22,6 +22,7 @@ import { BackToBooking } from './BackToBooking';
 import { PaymentMethods, type Method } from './PaymentMethods';
 import { BillingDetails } from './BillingDetails';
 import { OrderSummary } from './OrderSummary';
+import { PayStatus } from './PayStatus';
 import { useCheckoutData } from './useCheckoutData';
 import { usePay } from './usePay';
 
@@ -81,6 +82,14 @@ export function Checkout() {
     who: data.who,
   });
 
+  /** Which Pay was pressed: its answer belongs where the customer is looking. */
+  const [pressed, setPressed] = useState<'form' | 'summary'>('form');
+  const payFrom = (button: typeof pressed) => {
+    setPressed(button);
+    void pay();
+  };
+  const answer = <PayStatus text={status} failed={!paying} />;
+
   const total = data.quote ? money(data.quote.payable) : '—';
 
   return (
@@ -93,7 +102,7 @@ export function Checkout() {
           <BackToBooking className="text-btn">← Back to booking</BackToBooking>
           <button
             className="btn primary"
-            onClick={() => void pay()}
+            onClick={() => payFrom('form')}
             disabled={paying || !data.quote}
           >
             {paying ? (
@@ -106,11 +115,7 @@ export function Checkout() {
           </button>
         </div>
 
-        {status ? (
-          <p className="muted" style={{ marginTop: '10px' }}>
-            {status}
-          </p>
-        ) : null}
+        {pressed === 'form' ? answer : null}
       </div>
 
       <aside>
@@ -127,7 +132,8 @@ export function Checkout() {
           onApply={() => setApplied(coupon.trim())}
           couponNote={data.couponNote}
           paying={paying}
-          onPay={() => void pay()}
+          onPay={() => payFrom('summary')}
+          payStatus={pressed === 'summary' ? answer : null}
         />
 
         <div className="checkout-card" style={{ marginTop: '15px' }}>

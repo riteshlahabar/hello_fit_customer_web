@@ -11,6 +11,7 @@
 //
 // Split out of `Checkout.tsx` under the 200-line rule.
 
+import type { ReactNode } from 'react';
 import { clockOf, dateParts } from '@/lib/clock';
 import type { ApiService } from '@/lib/catalog';
 import type { ApiAddress } from '@/lib/profile';
@@ -39,6 +40,7 @@ export function OrderSummary({
   couponNote,
   paying,
   onPay,
+  payStatus,
 }: {
   service: ApiService | null;
   pack: Package | null;
@@ -53,6 +55,8 @@ export function OrderSummary({
   couponNote: string | null;
   paying: boolean;
   onPay: () => void;
+  /** What this button's payment is doing, or why it stopped. */
+  payStatus: ReactNode;
 }) {
   const total = quote ? money(quote.payable) : '—';
 
@@ -150,6 +154,7 @@ export function OrderSummary({
           </>
         )}
       </button>
+      {payStatus}
 
       <div className="secure-note">✓ Verified server-side before your booking is confirmed</div>
       <p className="fine-print">

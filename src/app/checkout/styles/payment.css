@@ -39,6 +39,8 @@
 [data-hf-page="checkout"] .order-total {border-top:1px dashed #d8c8b8;padding-top:14px;margin-top:15px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
 [data-hf-page="checkout"] .order-total strong {font-size:24px;color:var(--orange)}
 [data-hf-page="checkout"] .pay-button {width:100%;margin-top:16px}
+[data-hf-page="checkout"] .pay-status {margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted);scroll-margin:14px}
+[data-hf-page="checkout"] .pay-status.failed {font-weight:600;color:#c4281a}
 [data-hf-page="checkout"] .secure-note {font-size:9px;text-align:center;color:#63806a;margin-top:12px}
 [data-hf-page="checkout"] .fine-print {font-size:9px;color:var(--muted);line-height:1.7;margin-top:13px}
 [data-hf-page="checkout"] .coupon-row {display:flex;gap:8px;margin-top:14px}

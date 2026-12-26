@@ -98,8 +98,10 @@
 [data-hf-page="reviews"] .brand {font-size:19px}
 [data-hf-page="reviews"] .brand img {width:38px;height:38px}
 [data-hf-page="reviews"] .toolbar {align-items:flex-start;flex-direction:column}
-[data-hf-page="reviews"] .filters {width:100%}
-[data-hf-page="reviews"] .filters select {flex:1;min-width:0}
+[data-hf-page="reviews"] .filters {width:100%;flex-wrap:wrap}
+/* Three in one row cut their text on a phone: the trainer has a row of its own. */
+[data-hf-page="reviews"] .filters select {flex:1 1 40%;min-width:0}
+[data-hf-page="reviews"] .filters select:first-child {flex-basis:100%}
 [data-hf-page="reviews"] .writeform {grid-template-columns:1fr}
 [data-hf-page="reviews"] .field.full, [data-hf-page="reviews"] .submitrow {grid-column:auto}
 [data-hf-page="reviews"] .submitrow {align-items:flex-start;flex-direction:column}

@@ -65,10 +65,26 @@ export function useWizard() {
   if (step !== chosen.step) draft.setStep(step);
 
   // If the login ends here, this is where the customer comes back to.
+  const link = bookingLink({ ...held, date: held.date || chosen.date, step });
   useEffect(() => {
-    setReturnPath(() => bookingLink({ ...held, date: held.date || chosen.date, step }));
+    setReturnPath(() => link);
     return () => setReturnPath(null);
-  }, [held, chosen.date, step]);
+  }, [link]);
+
+  // In the address bar too: a phone reloads a tab left open for long, which is
+  // when a login has ended. The note waits for the next choice, since browsers
+  // limit how often the address may change.
+  const latest = useRef(link);
+  useEffect(() => {
+    latest.current = link;
+  }, [link]);
+  const moved = [step, chosen.packageId, chosen.addressId, chosen.date, chosen.slot?.fromMinute].join('|');
+  const opened = useRef(moved);
+  useEffect(() => {
+    if (opened.current === moved) return;
+    opened.current = moved;
+    window.history.replaceState(null, '', latest.current);
+  }, [moved]);
 
   // Each step opens at its top. The button that opens it is under the panel,
   // so a phone was left looking at the footer.

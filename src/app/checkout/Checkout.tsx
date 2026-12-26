@@ -17,7 +17,8 @@
 
 import { useCallback, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import { unpaidFor, useUnpaid } from '@/lib/unpaid-booking';
+import { BackToBooking } from './BackToBooking';
 import { PaymentMethods, type Method } from './PaymentMethods';
 import { BillingDetails } from './BillingDetails';
 import { OrderSummary } from './OrderSummary';
@@ -46,9 +47,14 @@ export function Checkout() {
   /** Set when the customer answered the health questions on the way here. */
   const categoryId = params.get('category') ?? '';
 
+  const choice = { serviceId, packageId, addressId, sessionDate, fromMinute, trainerId };
+  /** Made by an earlier Pay and still holding the slot: Pay is for this one. */
+  const unpaid = useUnpaid(choice);
+
   const [method, setMethod] = useState<Method>('upi');
-  const [coupon, setCoupon] = useState('');
-  const [applied, setApplied] = useState('');
+  // Its coupon too, so a booking made again later is not made without it.
+  const [coupon, setCoupon] = useState(() => unpaidFor(choice)?.coupon ?? '');
+  const [applied, setApplied] = useState(coupon);
 
   const dropCoupon = useCallback(() => setApplied(''), []);
 
@@ -57,20 +63,17 @@ export function Checkout() {
     packageId,
     addressId,
     applied,
+    unpaid,
     onCouponRefused: dropCoupon,
   });
 
   const complete = Boolean(serviceId && addressId && sessionDate && fromMinute >= 0);
 
   const { pay, paying, status } = usePay({
+    ...choice,
     complete,
-    serviceId,
-    packageId,
-    addressId,
-    sessionDate,
-    fromMinute,
+    quote: data.quote,
     toMinute,
-    trainerId,
     categoryId,
     coupon: applied,
     notes,
@@ -87,9 +90,7 @@ export function Checkout() {
         <BillingDetails who={data.who} />
 
         <div className="back-row">
-          <Link className="text-btn" href="/booking">
-            ← Back to booking
-          </Link>
+          <BackToBooking className="text-btn">← Back to booking</BackToBooking>
           <button
             className="btn primary"
             onClick={() => void pay()}

@@ -8,18 +8,25 @@
 // the code. A refused coupon must not blank the price, so it is dropped and
 // the quote re-runs without it rather than leaving the summary empty.
 //
+// Once a booking is made its price is fixed, coupon included, so a retried
+// payment shows that price and asks for no other.
+//
 // Split out of `Checkout.tsx` under the 200-line rule.
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getQuote, type Quote } from '@/lib/booking';
+import { loginFromHere } from '@/lib/after-login';
 import { getAddresses } from '@/lib/addresses';
 import { getServices, type ApiService } from '@/lib/catalog';
 import { listPackages, type Package } from '@/lib/packages';
 import { loadProfile, type ApiAddress } from '@/lib/profile';
 import { getWalletBalance } from '@/lib/payments';
+import type { UnpaidBooking } from '@/lib/unpaid-booking';
 
 const money = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+
+const PRICE_FIXED = 'Your slot is already held at this price, so a code cannot be added now.';
 
 export function useCheckoutData(params: {
   serviceId: string;
@@ -27,6 +34,8 @@ export function useCheckoutData(params: {
   addressId: string;
   /** The coupon the customer has applied, blank for none. */
   applied: string;
+  /** The booking an earlier Pay made, when it is still to be paid. */
+  unpaid: UnpaidBooking | null;
   onCouponRefused: () => void;
 }) {
   const router = useRouter();
@@ -39,7 +48,8 @@ export function useCheckoutData(params: {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [couponNote, setCouponNote] = useState<string | null>(null);
 
-  const { serviceId, packageId, addressId, applied, onCouponRefused } = params;
+  const { serviceId, packageId, addressId, applied, unpaid, onCouponRefused } = params;
+  const priced = unpaid !== null;
 
   useEffect(() => {
     let cancelled = false;
@@ -58,7 +68,7 @@ export function useCheckoutData(params: {
       if (cancelled) return;
 
       if (profile.unauthorised) {
-        router.replace('/login');
+        router.replace(loginFromHere());
         return;
       }
 
@@ -82,7 +92,7 @@ export function useCheckoutData(params: {
   }, [router, serviceId, packageId, addressId]);
 
   useEffect(() => {
-    if (!serviceId) return;
+    if (!serviceId || priced) return;
 
     let cancelled = false;
 
@@ -115,7 +125,15 @@ export function useCheckoutData(params: {
     return () => {
       cancelled = true;
     };
-  }, [serviceId, packageId, applied, onCouponRefused]);
+  }, [serviceId, packageId, applied, priced, onCouponRefused]);
 
-  return { service, pack, address, who, wallet, quote, couponNote };
+  return {
+    service,
+    pack,
+    address,
+    who,
+    wallet,
+    quote: unpaid?.quote ?? quote,
+    couponNote: unpaid && applied !== unpaid.coupon ? PRICE_FIXED : couponNote,
+  };
 }

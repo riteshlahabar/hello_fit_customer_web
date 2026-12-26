@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { BackToBooking } from './BackToBooking';
 import { Checkout } from './Checkout';
 import './page.css';
 
@@ -25,7 +26,7 @@ export default function CheckoutPage() {
       <main>
         <div className="container">
           <div className="checkout-hero">
-            <div className="breadcrumb"><Link href="/">Home</Link> / <Link href="/booking">Booking</Link> / <span>Checkout &amp; Payment</span></div>
+            <div className="breadcrumb"><Link href="/">Home</Link> / <Suspense fallback={<Link href="/booking">Booking</Link>}><BackToBooking>Booking</BackToBooking></Suspense> / <span>Checkout &amp; Payment</span></div>
             <div className="eyebrow">Almost there</div>
             <h1>SECURE YOUR <span>SESSION.</span></h1>
             <p>Review your HelloFit booking, choose how to pay, and get ready to move.</p>

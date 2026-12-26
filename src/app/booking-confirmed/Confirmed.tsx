@@ -6,9 +6,9 @@
 // HF-261103-4827 for ₹540 paid by UPI.
 //
 // The headline follows `paymentStatus`, not the fact that the customer
-// arrived on this page: a booking still PENDING_PAYMENT says so and offers
-// the way back to checkout, because the spec forbids confirming on the
-// strength of a client-side payment response alone.
+// arrived on this page: a booking still PENDING_PAYMENT says so, because the
+// spec forbids confirming on the strength of a client-side payment response
+// alone. It names no page to pay from: My Bookings has no pay button.
 
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -92,6 +92,8 @@ export function Confirmed() {
   }
 
   const paid = booking.paymentStatus === 'PAID';
+  // The API's word for a booking whose hold ended before it was paid.
+  const released = booking.paymentStatus === 'FAILED';
 
   return (
     <div className="side">
@@ -111,7 +113,9 @@ export function Confirmed() {
           <p>
             {paid
               ? 'Your session is in the calendar. The details are below so you can get ready with confidence.'
-              : 'Your slot is held while the payment is completed. Finish paying to confirm the session.'}
+              : released
+                ? 'It was not paid in time, so the session is not confirmed.'
+                : 'Your slot is held for a short while. The session is confirmed once the payment is complete.'}
           </p>
           <div className="ref-pill">
             <span>BOOKING ID</span>
@@ -133,12 +137,18 @@ export function Confirmed() {
             <div className="symbol">{paid ? '✓' : '!'}</div>
             <div>
               <strong>
-                {paid ? 'Payment successful · Booking confirmed' : `Payment ${booking.paymentStatus.toLowerCase()} · Awaiting payment`}
+                {paid
+                  ? 'Payment successful · Booking confirmed'
+                  : released
+                    ? 'Payment not completed · Slot released'
+                    : `Payment ${booking.paymentStatus.toLowerCase()} · Awaiting payment`}
               </strong>
               <p>
                 {paid
                   ? 'A receipt is recorded against this booking in your account.'
-                  : 'The slot is held for a short while. You can complete the payment from My Bookings.'}
+                  : released
+                    ? 'Please make a new booking.'
+                    : 'If it is not paid in time, the slot is released and you can book again.'}
               </p>
             </div>
           </div>
